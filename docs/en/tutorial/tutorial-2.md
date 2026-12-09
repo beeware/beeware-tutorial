@@ -25,11 +25,21 @@ This file does two things:
 The more interesting file is `app.py` - this contains the logic that creates our application window:
 
 ```python
+"""
+My first application
+"""
+
 import toga
 
 
 class HelloWorld(toga.App):
     def startup(self):
+        """Construct and show the Toga application.
+
+        Usually, you would add your application to a main content box.
+        We then create a main window (with a name matching the app), and
+        show the main window.
+        """
         main_box = toga.Box()
 
         self.main_window = toga.MainWindow(title=self.formal_name)
@@ -43,7 +53,7 @@ def main():
 
 Let's go through this line by line.
 
-First, we import the `toga` widget toolkit.
+The file starts with a docstring describing the app; the content of this docstring is the description you provided when you ran `briefcase new`. Then, we import the `toga` widget toolkit.
 
 ```python
 import toga
@@ -61,10 +71,13 @@ Next, we define a `startup()` method:
 
 ```python
     def startup(self):
+        """Construct and show the Toga application.
+        ...
+        """
         main_box = toga.Box()
 ```
 
-The first thing the startup method does is to define a main box. Toga's layout scheme behaves similar to HTML. You build an application by constructing a collection of boxes, each of which contains other boxes, or actual widgets. You then apply styles to these boxes to define how they will consume the available window space.
+After a docstring describing the purpose of the method, the first thing the startup method does is to define a main box. Toga's layout scheme behaves similar to HTML. You build an application by constructing a collection of boxes, each of which contains other boxes, or actual widgets. You then apply styles to these boxes to define how they will consume the available window space.
 
 In this application, we define a single box, but we don't put anything into it.
 
@@ -107,6 +120,10 @@ Let's do something more interesting with our `HelloWorld` app.
 Modify `app.py` so that it looks like this:
 
 ```python
+"""
+My first application
+"""
+
 import toga
 from toga.style.pack import COLUMN, ROW
 
@@ -223,6 +240,8 @@ Now that we've made these changes we can see what they look like by starting the
 ```console
 (beeware-venv) $ briefcase dev
 
+[helloworld] Activating dev environment...
+
 [helloworld] Starting in dev mode...
 ===========================================================================
 ```
@@ -234,6 +253,8 @@ Now that we've made these changes we can see what they look like by starting the
 ```console
 (beeware-venv) $ briefcase dev
 
+[helloworld] Activating dev environment...
+
 [helloworld] Starting in dev mode...
 ===========================================================================
 ```
@@ -244,6 +265,8 @@ Now that we've made these changes we can see what they look like by starting the
 
 ```doscon
 (beeware-venv) C:\...>briefcase dev
+
+[helloworld] Activating dev environment...
 
 [helloworld] Starting in dev mode...
 ===========================================================================

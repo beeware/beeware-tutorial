@@ -84,10 +84,10 @@ Removing unneeded app bundle content... done
 (beeware-venv) $ briefcase update
 
 [helloworld] Finalizing application configuration...
-Targeting ubuntu:jammy (Vendor base debian)
+Targeting ubuntu:noble (Vendor base debian)
 Determining glibc version... done
-Targeting glibc 2.35
-Targeting Python3.10
+Targeting glibc 2.39
+Targeting Python3.12
 
 [helloworld] Updating application code...
 Installing src/helloworld... done
@@ -170,7 +170,9 @@ Removing unneeded app bundle content... done
 
 [helloworld] Application updated.
 
-[helloworld] Building application...
+[helloworld] Building App...
+
+[helloworld] Ad-hoc signing app...
 ...
 
 [helloworld] Built build/helloworld/macos/app/Hello World.app
@@ -186,10 +188,10 @@ Removing unneeded app bundle content... done
 (beeware-venv) $ briefcase run -u
 
 [helloworld] Finalizing application configuration...
-Targeting ubuntu:jammy (Vendor base debian)
+Targeting ubuntu:noble (Vendor base debian)
 Determining glibc version... done
-Targeting glibc 2.35
-Targeting Python3.10
+Targeting glibc 2.39
+Targeting Python3.12
 
 [helloworld] Updating application code...
 Installing src/helloworld... done
@@ -202,7 +204,7 @@ Removing unneeded app bundle content... done
 [helloworld] Building application...
 ...
 
-[helloworld] Built build/helloworld/linux/ubuntu/jammy/helloworld-0.0.1/usr/bin/helloworld
+[helloworld] Built build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/bin/helloworld
 
 [helloworld] Starting app...
 ```

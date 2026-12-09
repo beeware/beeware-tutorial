@@ -14,7 +14,7 @@ First, run the `create` command. This downloads an Android app template and adds
 (beeware-venv) $ briefcase create android
 
 [helloworld] Generating application template...
-Using app template: https://github.com/beeware/briefcase-android-gradle-template.git, branch v0.3.18
+Using app template: https://github.com/beeware/briefcase-android-gradle-template.git, branch v0.4.8
 ...
 
 [helloworld] Installing support package...
@@ -43,7 +43,7 @@ Removing unneeded app bundle content... done
 (beeware-venv) $ briefcase create android
 
 [helloworld] Generating application template...
-Using app template: https://github.com/beeware/briefcase-android-gradle-template.git, branch v0.3.18
+Using app template: https://github.com/beeware/briefcase-android-gradle-template.git, branch v0.4.8
 ...
 
 [helloworld] Installing support package...
@@ -72,7 +72,7 @@ Removing unneeded app bundle content... done
 (beeware-venv) C:\...>briefcase create android
 
 [helloworld] Generating application template...
-Using app template: https://github.com/beeware/briefcase-android-gradle-template.git, branch v0.3.18
+Using app template: https://github.com/beeware/briefcase-android-gradle-template.git, branch v0.4.8
 ...
 
 [helloworld] Installing support package...
@@ -108,6 +108,7 @@ We can then use Briefcase's `build` command to compile this into an Android APK 
 
 [helloworld] Updating app metadata...
 Setting main module... done
+Setting packages to extract... done
 
 [helloworld] Building Android APK...
 Starting a Gradle Daemon
@@ -128,6 +129,7 @@ Building... done
 
 [helloworld] Updating app metadata...
 Setting main module... done
+Setting packages to extract... done
 
 [helloworld] Building Android APK...
 Starting a Gradle Daemon
@@ -148,6 +150,7 @@ Building... done
 
 [helloworld] Updating app metadata...
 Setting main module... done
+Setting packages to extract... done
 
 [helloworld] Building Android APK...
 Starting a Gradle Daemon
@@ -171,7 +174,7 @@ During the `briefcase build android` step, Gradle (the Android platform build to
 
 We're now ready to run our application. You can use Briefcase's `run` command to run the app on an Android device. Let's start by running on an Android emulator.
 
-To run your application, run `briefcase run android`. When you do this, Briefcase will create and boot a new virtual device. When the device is booting, you will see the Android logo:
+To run your application, run `briefcase run android`. When you do this, Briefcase will create a new virtual device named `beePhone-31` (a small phone running Android 12 - API level 31), and boot that device. On subsequent runs, Briefcase will reuse this device. When the device is booting, you will see the Android logo:
 
 ![Android virtual device booting](../../images/android/tutorial-5-booting.png)
 
@@ -267,13 +270,15 @@ Once these steps have been completed, your device should appear in the list of a
 ```console
 (beeware-venv) $ briefcase run android -d
 
-Select device:
+-- Android device ------------------------------------------------------------
+
+Select Android device to use:
 
   1) Pixel 3a (94ZZY0LNE8)
   2) @beePhone-31 (emulator)
   3) Create a new Android emulator
 
->
+Android device:
 ```
 
 ///
@@ -283,13 +288,15 @@ Select device:
 ```console
 (beeware-venv) $ briefcase run android -d
 
-Select device:
+-- Android device ------------------------------------------------------------
+
+Select Android device to use:
 
   1) Pixel 3a (94ZZY0LNE8)
   2) @beePhone-31 (emulator)
   3) Create a new Android emulator
 
->
+Android device:
 ```
 
 ///
@@ -299,13 +306,15 @@ Select device:
 ```doscon
 (beeware-venv) C:\...>briefcase run android -d
 
-Select device:
+-- Android device ------------------------------------------------------------
+
+Select Android device to use:
 
   1) Pixel 3a (94ZZY0LNE8)
   2) @beePhone-31 (emulator)
   3) Create a new Android emulator
 
->
+Android device:
 ```
 
 ///

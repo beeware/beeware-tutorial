@@ -35,20 +35,24 @@ Let's run our updated app in Briefcase developer mode to check that our change h
 
 ```console
 (beeware-venv) $ briefcase dev
+
+[helloworld] Activating dev environment...
+
+[helloworld] Starting in dev mode...
+===========================================================================
 Traceback (most recent call last):
-File ".../venv/bin/briefcase", line 5, in <module>
-    from briefcase.__main__ import main
-File ".../venv/lib/python3.13/site-packages/briefcase/__main__.py", line 3, in <module>
-    from .cmdline import parse_cmdline
-File ".../venv/lib/python3.13/site-packages/briefcase/cmdline.py", line 6, in <module>
-    from briefcase.commands import DevCommand, NewCommand, UpgradeCommand
-File ".../venv/lib/python3.13/site-packages/briefcase/commands/__init__.py", line 1, in <module>
-    from .build import BuildCommand  # noqa
-File ".../venv/lib/python3.13/site-packages/briefcase/commands/build.py", line 5, in <module>
-    from .base import BaseCommand, full_options
-File ".../venv/lib/python3.13/site-packages/briefcase/commands/base.py", line 14, in <module>
+  File "<string>", line 1, in <module>
+    import runpy, sys;sys.path.pop(0);sys.argv.extend([]);runpy.run_module("helloworld", run_name="__main__", alter_sys=True)
+  File "<frozen runpy>", line 231, in run_module
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/brutus/beeware-tutorial/helloworld/src/helloworld/__main__.py", line 1, in <module>
+    from helloworld.app import main
+  File "/Users/brutus/beeware-tutorial/helloworld/src/helloworld/app.py", line 5, in <module>
     import faker
 ModuleNotFoundError: No module named 'faker'
+
+Problem running app helloworld (return code 1).
 ```
 
 ///
@@ -57,20 +61,24 @@ ModuleNotFoundError: No module named 'faker'
 
 ```console
 (beeware-venv) $ briefcase dev
+
+[helloworld] Activating dev environment...
+
+[helloworld] Starting in dev mode...
+===========================================================================
 Traceback (most recent call last):
-File ".../venv/bin/briefcase", line 5, in <module>
-    from briefcase.__main__ import main
-File ".../venv/lib/python3.13/site-packages/briefcase/__main__.py", line 3, in <module>
-    from .cmdline import parse_cmdline
-File ".../venv/lib/python3.13/site-packages/briefcase/cmdline.py", line 6, in <module>
-    from briefcase.commands import DevCommand, NewCommand, UpgradeCommand
-File ".../venv/lib/python3.13/site-packages/briefcase/commands/__init__.py", line 1, in <module>
-    from .build import BuildCommand  # noqa
-File ".../venv/lib/python3.13/site-packages/briefcase/commands/build.py", line 5, in <module>
-    from .base import BaseCommand, full_options
-File ".../venv/lib/python3.13/site-packages/briefcase/commands/base.py", line 14, in <module>
+  File "<string>", line 1, in <module>
+    import runpy, sys;sys.path.pop(0);sys.argv.extend([]);runpy.run_module("helloworld", run_name="__main__", alter_sys=True)
+  File "<frozen runpy>", line 231, in run_module
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/brutus/beeware-tutorial/helloworld/src/helloworld/__main__.py", line 1, in <module>
+    from helloworld.app import main
+  File "/home/brutus/beeware-tutorial/helloworld/src/helloworld/app.py", line 5, in <module>
     import faker
 ModuleNotFoundError: No module named 'faker'
+
+Problem running app helloworld (return code 1).
 ```
 
 ///
@@ -79,20 +87,24 @@ ModuleNotFoundError: No module named 'faker'
 
 ```doscon
 (beeware-venv) C:\...>briefcase dev
+
+[helloworld] Activating dev environment...
+
+[helloworld] Starting in dev mode...
+===========================================================================
 Traceback (most recent call last):
-File "...\venv\bin\briefcase", line 5, in <module>
-    from briefcase.__main__ import main
-File "...\venv\lib\python3.13\site-packages\briefcase\__main__.py", line 3, in <module>
-    from .cmdline import parse_cmdline
-File "...\venv\lib\python3.13\site-packages\briefcase\cmdline.py", line 6, in <module>
-    from briefcase.commands import DevCommand, NewCommand, UpgradeCommand
-File "...\venv\lib\python3.13\site-packages\briefcase\commands\__init__.py", line 1, in <module>
-    from .build import BuildCommand  # noqa
-File "...\venv\lib\python3.13\site-packages\briefcase\commands\build.py", line 5, in <module>
-    from .base import BaseCommand, full_options
-File "...\venv\lib\python3.13\site-packages\briefcase\commands\base.py", line 14, in <module>
+  File "<string>", line 1, in <module>
+    import runpy, sys;sys.path.pop(0);sys.argv.extend([]);runpy.run_module("helloworld", run_name="__main__", alter_sys=True)
+  File "<frozen runpy>", line 231, in run_module
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\brutus\beeware-tutorial\helloworld\src\helloworld\__main__.py", line 1, in <module>
+    from helloworld.app import main
+  File "C:\Users\brutus\beeware-tutorial\helloworld\src\helloworld\app.py", line 5, in <module>
     import faker
 ModuleNotFoundError: No module named 'faker'
+
+Problem running app helloworld (return code 1).
 ```
 
 ///
@@ -124,11 +136,21 @@ In the root directory of your app, there is a file named `pyproject.toml`. This 
 ```toml
 [tool.briefcase.app.helloworld]
 formal_name = "Hello World"
-description = "A Tutorial app"
+description = "My first application"
 long_description = """More details about the app should go here.
 """
-sources = ["src/helloworld"]
-requires = []
+sources = [
+    "src/helloworld",
+]
+test_sources = [
+    "tests",
+]
+
+requires = [
+]
+test_requires = [
+    "pytest",
+]
 ```
 
 The `requires` option describes the dependencies of our application. It is a list of strings, specifying libraries (and, optionally, versions of libraries) that you want to be included with your app.
@@ -143,8 +165,8 @@ requires = [
 
 By adding this setting, we're telling Briefcase "when you build my app, run `pip install faker` into the application bundle". Anything that would be legal input to `pip install` can be used here - so, you could specify:
 
-- A specific library version (e.g., `"faker==37.3.0"`);
-- A range of library versions (e.g., `"faker>=37"`);
+- A specific library version (e.g., `"faker==40.69.0"`);
+- A range of library versions (e.g., `"faker>=40"`);
 - A path to a git repository (e.g., `"git+https://github.com/joke2k/faker/"`); or
 - A local file path (However - be warned: if you give your code to someone else, this path probably won't exist on their machine!)
 
@@ -161,9 +183,9 @@ Once you've added the new requirement, save `pyproject.toml`, and run `briefcase
 
 [helloworld] Activating dev environment...
 ...
-Recreating virtual environment (dev.cpython-313-darwin)... done
+Recreating virtual environment (venv-dev.cpython-313-darwin)... done
 
-[hello-world] Installing requirements...
+[helloworld] Installing requirements...
 ...
 
 [helloworld] Starting in dev mode...
@@ -187,9 +209,9 @@ When you enter a name and press the button, you should see a dialog that looks s
 
 [helloworld] Activating dev environment...
 ...
-Recreating virtual environment (dev.cpython-313-x86_64-linux-gnu)... done
+Recreating virtual environment (venv-dev.cpython-313-x86_64-linux-gnu)... done
 
-[hello-world] Installing requirements...
+[helloworld] Installing requirements...
 ...
 
 [helloworld] Starting in dev mode...
@@ -213,9 +235,9 @@ When you enter a name and press the button, you should see a dialog that looks s
 
 [helloworld] Activating dev environment...
 ...
-Recreating virtual environment (dev.cp313-win_amd64)... done
+Recreating virtual environment (venv-dev.cp313-win_amd64)... done
 
-[hello-world] Installing requirements...
+[helloworld] Installing requirements...
 ...
 
 [helloworld] Starting in dev mode...
@@ -278,7 +300,10 @@ Rebuild the app:
 ```console
 (beeware-venv) $ briefcase build
 
-[helloworld] Adhoc signing app...
+[helloworld] Building App...
+
+[helloworld] Ad-hoc signing app...
+
 [helloworld] Built build/helloworld/macos/app/Hello World.app
 ```
 
@@ -291,7 +316,19 @@ And finally, run the app:
 ===========================================================================
 ```
 
-However, when the app runs, you'll see an error in the console, plus a crash dialog:
+However, when the app runs, you'll see an error in the console:
+
+```console
+Application quit abnormally!
+Traceback (most recent call last):
+  File "Hello World.app/Contents/Resources/app/helloworld/__main__.py", line 1, in <module>
+    from helloworld.app import main
+  File "Hello World.app/Contents/Resources/app/helloworld/app.py", line 5, in <module>
+    import faker
+ModuleNotFoundError: No module named 'faker'
+```
+
+plus a crash dialog:
 
 ![Hello World Tutorial 7 app crash, on macOS](../images/macOS/tutorial-7-crash.png)
 
@@ -325,7 +362,7 @@ Rebuild the app:
 [helloworld] Building application...
 ...
 
-[helloworld] Built build/helloworld/linux/ubuntu/jammy/helloworld-0.0.1/usr/bin/helloworld
+[helloworld] Built build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/bin/helloworld
 ```
 
 And finally, run the app:
@@ -341,13 +378,13 @@ However, when the app runs, you'll see an error in the console:
 
 ```console
 Traceback (most recent call last):
-  File "/usr/lib/python3.13/runpy.py", line 194, in _run_module_as_main
+  File "/usr/lib/python3.12/runpy.py", line 198, in _run_module_as_main
     return _run_code(code, main_globals, None,
-  File "/usr/lib/python3.13/runpy.py", line 87, in _run_code
+  File "/usr/lib/python3.12/runpy.py", line 88, in _run_code
     exec(code, run_globals)
-  File "/home/brutus/beeware-tutorial/helloworld/build/linux/ubuntu/jammy/helloworld-0.0.1/usr/app/hello_world/__main__.py", line 1, in <module>
+  File "/home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/lib/helloworld/app/helloworld/__main__.py", line 1, in <module>
     from helloworld.app import main
-  File "/home/brutus/beeware-tutorial/helloworld/build/linux/ubuntu/jammy/helloworld-0.0.1/usr/app/hello_world/app.py", line 8, in <module>
+  File "/home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/lib/helloworld/app/helloworld/app.py", line 5, in <module>
     import faker
 ModuleNotFoundError: No module named 'faker'
 
@@ -375,7 +412,7 @@ Rebuild the app:
 (beeware-venv) C:\...>briefcase build
 ...
 
-[helloworld] Built build\helloworld\windows\app\src\Toga Test.exe
+[helloworld] Built build\helloworld\windows\app\src\Hello World.exe
 ```
 
 And finally, run the app:
@@ -420,7 +457,7 @@ Rebuild the app:
 [helloworld] Built build/helloworld/android/gradle/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-And finally, run the app (selecting a simulator when prompted):
+And finally, run the app:
 
 ```console
 (beeware-venv) $ briefcase run android
@@ -450,7 +487,7 @@ E/AndroidRuntime:   at java.lang.reflect.Method.invoke(Native Method)
 E/AndroidRuntime:   at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
 E/AndroidRuntime:   at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1003)
 E/AndroidRuntime: Caused by: com.chaquo.python.PyException: ModuleNotFoundError: No module named 'faker'
-E/AndroidRuntime:   at <python>.helloworld.app.<module>(app.py:8)
+E/AndroidRuntime:   at <python>.helloworld.app.<module>(app.py:5)
 E/AndroidRuntime:   at <python>.java.chaquopy.import_override(import.pxi:60)
 E/AndroidRuntime:   at <python>.__main__.<module>(__main__.py:1)
 E/AndroidRuntime:   at <python>.runpy._run_code(<frozen runpy>:88)
@@ -489,13 +526,14 @@ Rebuild the app:
 
 ```console
 (beeware-venv) $ briefcase build iOS
+Automatically selected iPhone 17e simulator on iOS 27.2
 
 [helloworld] Updating app metadata...
 ...
 [helloworld] Built build/helloworld/ios/xcode/build/Debug-iphonesimulator/Hello World.app
 ```
 
-And finally, run the app (selecting a simulator when prompted):
+And finally, run the app:
 
 ```console
 (beeware-venv) $ briefcase run iOS
@@ -505,15 +543,16 @@ And finally, run the app (selecting a simulator when prompted):
 ===========================================================================
 ```
 
-However, when the app runs, you'll see an error in the console
+However, when the app runs, you'll see an error in the console:
 
 ```console
+Application quit abnormally (Exit code 0)!
 Application has crashed!
 ========================
 Traceback (most recent call last):
   File "/Users/rkm/Library/Developer/CoreSimulator/Devices/FD7EA28A-6D72-4064-9D8A-53CC8308BB6F/data/Containers/Bundle/Application/D9DD590B-DA32-4EE1-8F78-78658379CAB7/Hello World.app/app/helloworld/__main__.py", line 1, in <module>
     from helloworld.app import main
-  File "/Users/rkm/Library/Developer/CoreSimulator/Devices/FD7EA28A-6D72-4064-9D8A-53CC8308BB6F/data/Containers/Bundle/Application/D9DD590B-DA32-4EE1-8F78-78658379CAB7/Hello World.app/app/helloworld/app.py", line 8, in <module>
+  File "/Users/rkm/Library/Developer/CoreSimulator/Devices/FD7EA28A-6D72-4064-9D8A-53CC8308BB6F/data/Containers/Bundle/Application/D9DD590B-DA32-4EE1-8F78-78658379CAB7/Hello World.app/app/helloworld/app.py", line 5, in <module>
     import faker
 ModuleNotFoundError: No module named 'faker'
 ```
@@ -530,14 +569,17 @@ We have - but only in the development environment. Each built application also h
 (beeware-venv) $ briefcase update -r
 
 [helloworld] Updating application code...
-Installing src/hello_world...
+Installing src/helloworld... done
+Recreating virtual environment (venv-macOS-arm64)... done
 
 [helloworld] Updating requirements...
+Installing app requirements for arm64...
 Collecting faker
-  Using cached faker-37.3.0-py3-none-any.whl.metadata (15 kB)
 ...
-Installing collected packages: tzdata, travertino, std-nslog, rubicon-objc, fonttools, toga-core, faker, toga-cocoa
-Successfully installed faker-37.3.0 fonttools-4.58.1 rubicon-objc-0.5.1 std-nslog-1.0.3 toga-cocoa-0.5.1 toga-core-0.5.1 travertino-0.5.1 tzdata-2025.2
+Installing collected packages: travertino, std-nslog, rubicon-objc, platformdirs, packaging, fonttools, faker, toga-core, toga-cocoa
+Successfully installed faker-40.69.0 fonttools-4.69.1 packaging-26.4 platformdirs-4.14.10 rubicon-objc-0.6.0 std-nslog-2.0.0 toga-cocoa-0.6.0 toga-core-0.6.0 travertino-0.6.0
+Installing app requirements for arm64... done
+...
 
 [helloworld] Removing unneeded app content...
 ...
@@ -553,20 +595,19 @@ Successfully installed faker-37.3.0 fonttools-4.58.1 rubicon-objc-0.5.1 std-nslo
 (beeware-venv) $ briefcase update -r
 
 [helloworld] Finalizing application configuration...
-Targeting ubuntu:jammy (Vendor base debian)
+Targeting ubuntu:noble (Vendor base debian)
 Determining glibc version... done
-Targeting glibc 2.35
-Targeting Python3.13
+Targeting glibc 2.39
+Targeting Python3.12
 
 [helloworld] Updating application code...
-Installing src/hello_world...
+Installing src/helloworld... done
 
 [helloworld] Updating requirements...
 Collecting faker
-  Using cached faker-37.3.0-py3-none-any.whl.metadata (15 kB)
 ...
-Installing collected packages: tzdata, travertino, std-nslog, rubicon-objc, fonttools, toga-core, faker, toga-cocoa
-Successfully installed faker-37.3.0 fonttools-4.58.1 rubicon-objc-0.5.1 std-nslog-1.0.3 toga-cocoa-0.5.1 toga-core-0.5.1 travertino-0.5.1 tzdata-2025.2
+Installing collected packages: ..., faker, toga-core, toga-gtk
+Successfully installed faker-40.69.0 ... toga-core-0.6.0 toga-gtk-0.6.0 travertino-0.6.0
 
 [helloworld] Removing unneeded app content...
 ...
@@ -582,14 +623,13 @@ Successfully installed faker-37.3.0 fonttools-4.58.1 rubicon-objc-0.5.1 std-nslo
 (beeware-venv) C:\...>briefcase update -r
 
 [helloworld] Updating application code...
-Installing src/helloworld...
+Installing src/helloworld... done
 
 [helloworld] Updating requirements...
 Collecting faker
-  Using cached faker-37.3.0-py3-none-any.whl.metadata (15 kB)
 ...
-Installing collected packages: tzdata, travertino, std-nslog, rubicon-objc, fonttools, toga-core, faker, toga-cocoa
-Successfully installed faker-37.3.0 fonttools-4.58.1 rubicon-objc-0.5.1 std-nslog-1.0.3 toga-cocoa-0.5.1 toga-core-0.5.1 travertino-0.5.1 tzdata-2025.2
+Installing collected packages: ..., faker, toga-core, toga-winforms
+Successfully installed faker-40.69.0 ... toga-core-0.6.0 toga-winforms-0.6.0 travertino-0.6.0
 
 [helloworld] Removing unneeded app content...
 ...
@@ -627,11 +667,12 @@ Removing unneeded app bundle content... done
 Installing src/helloworld... done
 
 [helloworld] Updating requirements...
+Installing app requirements for iPhone device...
 Looking in indexes: https://pypi.org/simple, https://pypi.anaconda.org/beeware/simple
 Collecting faker
-  Using cached faker-37.4.0-py3-none-any.whl.metadata (15 kB)
 ...
-
+Installing app requirements for iPhone device... done
+...
 Installing app requirements for iPhone simulator... done
 
 [helloworld] Removing unneeded app content...
@@ -658,7 +699,7 @@ On desktop platforms (macOS, Windows, Linux), essentially any package on PyPI ca
 
 In short; any *pure Python* package (i.e. any package created from a project written *only* in Python) can be used without difficulty. Some packages, though, are created from projects that contain both Python and other languages (e.g. C, C++, Rust, etc). Code written in those languages needs to be compiled to platform-specific binary modules before it can be used, and those pre-compiled binary modules are only available on specific platforms. Mobile and web platforms have very different requirements than "standard" desktop platforms. At this time, most Python packages don't provide pre-compiled binaries for mobile and web platforms.
 
-On PyPI, packages are often provided in a pre-built distribution format called *wheels*. To check whether a package is pure Python, look at the PyPI downloads page for the project. If the wheels provided have a `-py3-none-any.whl` suffix (e.g., [Faker](https://pypi.org/project/Faker/37.3.0/#files)), then they are pure Python wheels. However, if the wheels have version and platform-specific extensions (e.g., [Pillow](https://pypi.org/project/pillow/11.2.1/#files), which has wheels with suffixes like `-cp313-cp313-macosx_11_0_arm64.whl` and `-cp39-cp39-win_amd64.whl`), then the wheel *contains a binary component*. That package cannot be installed on mobile or web platforms unless a wheel compatible with those platforms has been provided.
+On PyPI, packages are often provided in a pre-built distribution format called *wheels*. To check whether a package is pure Python, look at the PyPI downloads page for the project. If the wheels provided have a `-py3-none-any.whl` suffix (e.g., [Faker](https://pypi.org/project/Faker/40.69.0/#files)), then they are pure Python wheels. However, if the wheels have version and platform-specific extensions (e.g., [Pillow](https://pypi.org/project/pillow/13.0.0/#files), which has wheels with suffixes like `-cp313-cp313-macosx_11_0_arm64.whl` and `-cp311-cp311-win_amd64.whl`), then the wheel *contains a binary component*. That package cannot be installed on mobile or web platforms unless a wheel compatible with those platforms has been provided.
 
 At this time, *most* binary packages on PyPI don't provide mobile- or web-compatible wheels. To fill this gap, BeeWare provides binaries for some popular binary modules (including `numpy`, `pandas`, and `cryptography`). These wheels are *not* distributed on PyPI, but Briefcase will install those wheels if they're available.
 

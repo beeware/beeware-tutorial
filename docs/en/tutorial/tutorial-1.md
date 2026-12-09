@@ -76,12 +76,12 @@ Briefcase will ask us for some details of our new application. For the purposes 
 - **Formal Name** - Accept the default value: `Hello World`.
 - **App Name** - Accept the default value: `helloworld`.
 - **Bundle Identifier** - If you own your own domain, enter that domain in reversed order. (For example, if you own the domain "cupcakes.com", enter `com.cupcakes` as the bundle). If you don't own your own domain, accept the default bundle (`com.example`).
-- **Project Name** - Accept the default value: `Hello World`.
+- **Project Name** - Accept the default value: `helloworld`.
 - **Description** - Accept the default value (or, if you want to be really creative, come up with your own description!)
 - **Author** - Enter your own name here.
 - **Author's Email** - Enter your own email address. This will be used in the configuration file, in help text, and anywhere that an email is required when submitting the app to an app store.
 - **Application URL** - The URL of the landing page for your application. Again, if you own your own domain, enter a URL at that domain (including the `https://`). Otherwise, just accept the default URL (`https://example.com/helloworld`). This URL doesn't need to actually exist (for now); it will only be used if you publish your application to an app store.
-- **Project License** - Accept the default license (BSD). This won't affect anything about the operation of the tutorial, though - so if you have particularly strong feelings about license choice, feel free to choose another license.
+- **Project License** - Accept the default license (BSD 3-Clause). This won't affect anything about the operation of the tutorial, though - so if you have particularly strong feelings about license choice, feel free to choose another license.
 
 Briefcase will then generate a project skeleton for you to use. If you've followed this tutorial so far, and accepted the defaults as described, your file system should look something like:
 
@@ -93,14 +93,12 @@ beeware-tutorial/
     ├── CHANGELOG
     ├── LICENSE
     ├── pyproject.toml
-    ├── README.rst
+    ├── README.md
     ├── src/
     │   └── helloworld/
     │       ├── app.py
     │       ├── __init__.py
-    │       ├── __main__.py
-    │       └── resources/
-    │           └── README
+    │       └── __main__.py
     └── tests/
         ├── helloworld.py
         ├── __init__.py
@@ -123,9 +121,9 @@ Move into the `helloworld` project directory and tell briefcase to start the pro
 
 [helloworld] Activating dev environment...
 ...
-Creating virtual environment (dev.cpython-313-darwin)... done
+Creating virtual environment (venv-dev.cpython-313-darwin)... done
 
-[hello-world] Installing requirements...
+[helloworld] Installing requirements...
 ...
 
 [helloworld] Starting in dev mode...
@@ -142,9 +140,9 @@ Creating virtual environment (dev.cpython-313-darwin)... done
 
 [helloworld] Activating dev environment...
 ...
-Creating virtual environment (dev.cpython-313-x86_64-linux-gnu)... done
+Creating virtual environment (venv-dev.cpython-313-x86_64-linux-gnu)... done
 
-[hello-world] Installing requirements...
+[helloworld] Installing requirements...
 ...
 
 [helloworld] Starting in dev mode...
@@ -161,9 +159,9 @@ Creating virtual environment (dev.cpython-313-x86_64-linux-gnu)... done
 
 [helloworld] Activating dev environment...
 ...
-Creating virtual environment (dev.cp313-win_amd64)... done
+Creating virtual environment (venv-dev.cp313-win_amd64)... done
 
-[hello-world] Installing requirements...
+[helloworld] Installing requirements...
 ...
 
 [helloworld] Starting in dev mode...

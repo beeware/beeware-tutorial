@@ -129,33 +129,33 @@ Removing unneeded app bundle content... done
 /// tab | iOS
 
 ```console
-(beeware-venv) $ briefcase iOS --update-resources
+(beeware-venv) $ briefcase update iOS --update-resources
 
-  [helloworld] Updating application code...
-  Installing src/helloworld... done
+[helloworld] Updating application code...
+Installing src/helloworld... done
 
-  [helloworld] Updating application resources...
-  Unable to find icons/helloworld-20.png for 20px application icon; using default
-  Unable to find icons/helloworld-29.png for 29px application icon; using default
-  Unable to find icons/helloworld-40.png for 40px application icon; using default
-  Unable to find icons/helloworld-58.png for 58px application icon; using default
-  Unable to find icons/helloworld-60.png for 60px application icon; using default
-  Unable to find icons/helloworld-76.png for 76px application icon; using default
-  Unable to find icons/helloworld-80.png for 80px application icon; using default
-  Unable to find icons/helloworld-87.png for 87px application icon; using default
-  Unable to find icons/helloworld-120.png for 120px application icon; using default
-  Unable to find icons/helloworld-152.png for 152px application icon; using default
-  Unable to find icons/helloworld-167.png for 167px application icon; using default
-  Unable to find icons/helloworld-180.png for 180px application icon; using default
-  Unable to find icons/helloworld-640.png for 640px application icon; using default
-  Unable to find icons/helloworld-1024.png for 1024px application icon; using default
-  Unable to find icons/helloworld-1280.png for 1280px application icon; using default
-  Unable to find icons/helloworld-1920.png for 1920px application icon; using default
+[helloworld] Updating application resources...
+Unable to find icons/helloworld-20.png for 20px application icon; using default
+Unable to find icons/helloworld-29.png for 29px application icon; using default
+Unable to find icons/helloworld-40.png for 40px application icon; using default
+Unable to find icons/helloworld-58.png for 58px application icon; using default
+Unable to find icons/helloworld-60.png for 60px application icon; using default
+Unable to find icons/helloworld-76.png for 76px application icon; using default
+Unable to find icons/helloworld-80.png for 80px application icon; using default
+Unable to find icons/helloworld-87.png for 87px application icon; using default
+Unable to find icons/helloworld-120.png for 120px application icon; using default
+Unable to find icons/helloworld-152.png for 152px application icon; using default
+Unable to find icons/helloworld-167.png for 167px application icon; using default
+Unable to find icons/helloworld-180.png for 180px application icon; using default
+Unable to find icons/helloworld-640.png for 640px application icon; using default
+Unable to find icons/helloworld-1024.png for 1024px application icon; using default
+Unable to find icons/helloworld-1280.png for 1280px application icon; using default
+Unable to find icons/helloworld-1920.png for 1920px application icon; using default
 
-  [helloworld] Removing unneeded app content...
-  Removing unneeded app bundle content... done
+[helloworld] Removing unneeded app content...
+Removing unneeded app bundle content... done
 
-  [helloworld] Application updated.
+[helloworld] Application updated.
 ```
 
 ///
@@ -209,6 +209,8 @@ Removing unneeded app bundle content... done
 
 [helloworld] Application updated.
 
+[helloworld] Building App...
+
 [helloworld] Ad-hoc signing app...
      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0% • 00:01
 
@@ -244,7 +246,7 @@ Removing unneeded app bundle content... done
 Build bootstrap binary...
 ...
 
-[helloworld] Built build/helloworld/linux/ubuntu/jammy/helloworld-0.0.1/usr/bin/helloworld
+[helloworld] Built build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/bin/helloworld
 
 [helloworld] Starting app...
 ```
@@ -254,7 +256,7 @@ Build bootstrap binary...
 /// tab | Windows
 
 ```doscon
-(beeware-venv) C:\...>briefcase build --update-resources
+(beeware-venv) C:\...>briefcase run --update-resources
 
 [helloworld] Updating application code...
 Installing src/helloworld... done
@@ -281,7 +283,7 @@ Setting stub app details... done
 /// tab | Android
 
 ```console
-(beeware-venv) $ briefcase build android --update-resources
+(beeware-venv) $ briefcase run android --update-resources
 
 [helloworld] Updating application code...
 Installing src/helloworld... done
@@ -327,7 +329,7 @@ If you're using a recent version of Android, you may notice that the app icon ha
 /// tab | iOS
 
 ```console
-(beeware-venv) $ briefcase build iOS --update-resources
+(beeware-venv) $ briefcase run iOS --update-resources
 
 [helloworld] Updating application code...
 Installing src/helloworld... done
@@ -372,16 +374,30 @@ When you run the app on iOS or Android, in addition to the icon change, you shou
 splash_background_color = "#D3E6F5"
 ```
 
-Unfortunately, Briefcase isn't able to apply this change to an already generated project, as it requires making modifications to one of the files that was generated during the original call to `briefcase create`. To apply this change, we have to re-create the app by re-running `briefcase create`. When we do this, we'll be prompted to confirm that we want to overwrite the existing project:
+Briefcase isn't able to apply this change to an already generated project, as it requires making modifications to one of the files that was generated during the original call to `briefcase create`. To apply this change, the app must be re-created.
+
+Briefcase will detect this for you. If you run `briefcase build` or `briefcase run` after making this change, Briefcase will report the configuration change, and ask if you want to re-generate the app template:
+
+```console
+(beeware-venv) $ briefcase run iOS
+Value for 'splash_background_color' has changed (was undefined; now '#D3E6F5')
+
+The configuration of Hello World has changed in a way that requires re-generating the app template.
+
+All content in build/helloworld/ios/xcode will be deleted; continue [y/N]? y
+...
+```
+
+Alternatively, you can explicitly re-create the app by re-running `briefcase create`. When we do this, we'll be prompted to confirm that we want to overwrite the existing project:
 
 /// tab | macOS
 
 ```console
 (beeware-venv) $ briefcase create
 
-Application 'helloworld' already exists; overwrite [y/N]? y
+The directory build/helloworld/macos/app already exists; overwrite [y/N]? y
 
-[helloworld] Removing old application bundle...
+[helloworld] Removing old application template...
 
 [helloworld] Generating application template...
 ...
@@ -396,14 +412,14 @@ Application 'helloworld' already exists; overwrite [y/N]? y
 ```console
 (beeware-venv) $ briefcase create
 
-Application 'helloworld' already exists; overwrite [y/N]? y
+The directory build/helloworld/linux/ubuntu/noble already exists; overwrite [y/N]? y
 
-[helloworld] Removing old application bundle...
+[helloworld] Removing old application template...
 
 [helloworld] Generating application template...
 ...
 
-[helloworld] Created build/helloworld/linux/ubuntu/jammy
+[helloworld] Created build/helloworld/linux/ubuntu/noble
 ```
 
 ///
@@ -413,9 +429,9 @@ Application 'helloworld' already exists; overwrite [y/N]? y
 ```doscon
 (beeware-venv) C:\...>briefcase create
 
-Application 'helloworld' already exists; overwrite [y/N]? y
+The directory build\helloworld\windows\app already exists; overwrite [y/N]? y
 
-[helloworld] Removing old application bundle...
+[helloworld] Removing old application template...
 
 [helloworld] Generating application template...
 ...
@@ -430,9 +446,9 @@ Application 'helloworld' already exists; overwrite [y/N]? y
 ```console
 (beeware-venv) $ briefcase create android
 
-Application 'helloworld' already exists; overwrite [y/N]? y
+The directory build/helloworld/android/gradle already exists; overwrite [y/N]? y
 
-[helloworld] Removing old application bundle...
+[helloworld] Removing old application template...
 
 [helloworld] Generating application template...
 ...
@@ -446,9 +462,9 @@ Application 'helloworld' already exists; overwrite [y/N]? y
 ```console
 (beeware-venv) $ briefcase create iOS
 
-Application 'helloworld' already exists; overwrite [y/N]? y
+The directory build/helloworld/ios/xcode already exists; overwrite [y/N]? y
 
-[helloworld] Removing old application bundle...
+[helloworld] Removing old application template...
 
 [helloworld] Generating application template...
 ...
@@ -459,7 +475,7 @@ Application 'helloworld' already exists; overwrite [y/N]? y
 
 You can then re-build and re-run the app using `briefcase run`. You won't notice any changes to the desktop app; but the Android or iOS apps should now have a light blue splash screen background.
 
-You'll need to re-create the app like this whenever you make a change to your `pyproject.toml` that doesn't relate to source code or dependencies. Any change to descriptions, version numbers, colors, or permissions will require a re-create step. Because of this, while you are developing your project, you shouldn't make any manual changes to the contents of the `build` folder, and you shouldn't add the `build` folder to your version control system. The `build` folder should be considered entirely ephemeral - an output of the build system that can be recreated as needed to reflect the current configuration of your project.
+You'll need to re-create the app like this whenever you make a change to your `pyproject.toml` that doesn't relate to source code or dependencies. Any change to descriptions, version numbers, colors, or permissions will require a re-create step. Briefcase will warn you when this is required. Because of this, while you are developing your project, you shouldn't make any manual changes to the contents of the `build` folder, and you shouldn't add the `build` folder to your version control system. The `build` folder should be considered entirely ephemeral - an output of the build system that can be recreated as needed to reflect the current configuration of your project.
 
 ## Adding a runtime icon
 

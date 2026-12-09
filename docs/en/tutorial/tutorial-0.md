@@ -8,7 +8,7 @@ The first thing we'll need is a working Python interpreter.
 
 /// tab | macOS
 
-If you're on macOS, you can get an official Python installer from [the Python website](https://www.python.org/downloads). You can use any version of Python from 3.10 or newer (although you should avoid alphas, betas and release candidates). We strongly recommend using Python 3.13 or newer.
+If you're on macOS, you can get an official Python installer from [the Python website](https://www.python.org/downloads). You can use any version of Python from 3.11 or newer (although you should avoid alphas, betas and release candidates). We strongly recommend using Python 3.13 or newer.
 
 You can also install Python through [Homebrew](https://docs.brew.sh/Homebrew-and-Python), use [pyenv](https://github.com/pyenv/pyenv#simple-python-version-management-pyenv) to manage multiple Python installs, or use [Anaconda](https://docs.anaconda.com/anaconda/install/) or [Miniconda](https://docs.conda.io/en/latest/miniconda.html). It doesn't matter *how* you've installed Python - it only matters that you can run `python3` from your terminal and get a working, supported Python interpreter.
 
@@ -28,7 +28,7 @@ If Python is installed, you'll see its version number.
 
 If you're on Linux, you'll install Python using the system package manager (`apt` on Debian/Ubuntu/Mint, `dnf` on Fedora, or `pacman` on Arch).
 
-You should ensure that the system Python is Python 3.10 or newer; if it isn't (e.g., Ubuntu 20.04 ships with Python 3.8), you'll need to upgrade your Linux distribution to something more recent.
+You should ensure that the system Python is Python 3.11 or newer; if it isn't (e.g., Ubuntu 22.04 ships with Python 3.10), you'll need to upgrade your Linux distribution to something more recent.
 
 Support for Raspberry Pi is limited at this time.
 
@@ -38,7 +38,7 @@ Support for Raspberry Pi is limited at this time.
 
 /// tab | Windows
 
-If you're on Windows, you can get the official installer from [the Python website](https://www.python.org/downloads). You can use any version of Python from 3.10 to 3.14 (although you should avoid alphas, betas and release candidates). We strongly recommend using Python 3.13 or newer.
+If you're on Windows, you can get the official installer from [the Python website](https://www.python.org/downloads). You can use any version of Python from 3.11 to 3.14 (although you should avoid alphas, betas and release candidates). We strongly recommend using Python 3.13 or newer.
 
 You can also install Python from the Windows App Store, or use [Anaconda](https://docs.anaconda.com/anaconda/install/) or [Miniconda](https://docs.conda.io/en/latest/miniconda.html). It doesn't matter *how* you've installed Python - it only matters that you can run `python3` from your command prompt and get a working, supported Python interpreter.
 
