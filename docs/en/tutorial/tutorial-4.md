@@ -11,13 +11,13 @@ Our application currently prints to the console when you press the button. Howev
 Let's add a dialog box to say hello, instead of writing to the console. Modify the `say_hello` callback so it looks like this:
 
 ```python
-async def say_hello(self, widget):
-    await self.main_window.dialog(
-        toga.InfoDialog(
-            f"Hello, {self.name_input.value}",
-            "Hi there!",
+    async def say_hello(self, widget):
+        await self.main_window.dialog(
+            toga.InfoDialog(
+                f"Hello, {self.name_input.value}",
+                "Hi there!",
+            )
         )
-    )
 ```
 
 We need to make the method `async` so that when we display the dialog, the rest of the application continues to run. Don't worry about this detail too much right now - we'll give a more detailed explanation in [Tutorial 8](tutorial-8.md).
@@ -84,10 +84,10 @@ Removing unneeded app bundle content... done
 (beeware-venv) $ briefcase update
 
 [helloworld] Finalizing application configuration...
-Targeting ubuntu:jammy (Vendor base debian)
+Targeting ubuntu:noble (Vendor base debian)
 Determining glibc version... done
-Targeting glibc 2.35
-Targeting Python3.10
+Targeting glibc 2.39
+Targeting Python3.12
 
 [helloworld] Updating application code...
 Installing src/helloworld... done
@@ -146,13 +146,13 @@ def greeting(name):
 Then, modify the `say_hello` callback to use this new utility method:
 
 ```python
-async def say_hello(self, widget):
-    await self.main_window.dialog(
-        toga.InfoDialog(
-            greeting(self.name_input.value),
-            "Hi there!",
+    async def say_hello(self, widget):
+        await self.main_window.dialog(
+            toga.InfoDialog(
+                greeting(self.name_input.value),
+                "Hi there!",
+            )
         )
-    )
 ```
 
 Run your app in development mode (with `briefcase dev`) to confirm that the new logic works; then update, build and run the app with one command:
@@ -170,7 +170,9 @@ Removing unneeded app bundle content... done
 
 [helloworld] Application updated.
 
-[helloworld] Building application...
+[helloworld] Building App...
+
+[helloworld] Ad-hoc signing app...
 ...
 
 [helloworld] Built build/helloworld/macos/app/Hello World.app
@@ -186,10 +188,10 @@ Removing unneeded app bundle content... done
 (beeware-venv) $ briefcase run -u
 
 [helloworld] Finalizing application configuration...
-Targeting ubuntu:jammy (Vendor base debian)
+Targeting ubuntu:noble (Vendor base debian)
 Determining glibc version... done
-Targeting glibc 2.35
-Targeting Python3.10
+Targeting glibc 2.39
+Targeting Python3.12
 
 [helloworld] Updating application code...
 Installing src/helloworld... done
@@ -202,7 +204,7 @@ Removing unneeded app bundle content... done
 [helloworld] Building application...
 ...
 
-[helloworld] Built build/helloworld/linux/ubuntu/jammy/helloworld-0.0.1/usr/bin/helloworld
+[helloworld] Built build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/bin/helloworld
 
 [helloworld] Starting app...
 ```

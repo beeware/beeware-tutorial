@@ -16,7 +16,7 @@ As a result, people have developed third-party libraries that wrap the built-in 
 
 Let's add an `httpx2` API call to our app. First, as with `faker` in the [previous step](tutorial-7.md), we need to tell briefcase to install `httpx2` when it builds our app. Modify the `requires` setting in our `pyproject.toml` to include the new requirement:
 
-```python
+```toml
 requires = [
     "faker",
     "httpx2",
@@ -32,19 +32,19 @@ import httpx2
 Then modify the `say_hello()` callback so it looks like this:
 
 ```python
-async def say_hello(self, widget):
-    fake = faker.Faker()
-    with httpx2.Client() as client:
-        response = client.get("https://tutorial.beeware.org/tutorial/message.json")
+    async def say_hello(self, widget):
+        fake = faker.Faker()
+        with httpx2.Client() as client:
+            response = client.get("https://tutorial.beeware.org/tutorial/message.json")
 
-    payload = response.json()
+        payload = response.json()
 
-    await self.main_window.dialog(
-        toga.InfoDialog(
-            greeting(self.name_input.value),
-            f"A message from {fake.name()}: {payload['body']}",
+        await self.main_window.dialog(
+            toga.InfoDialog(
+                greeting(self.name_input.value),
+                f"A message from {fake.name()}: {payload['body']}",
+            )
         )
-    )
 ```
 
 This will change the `say_hello()` callback so that when it is invoked, it will:
@@ -60,6 +60,9 @@ Lets run our updated app in Briefcase developer mode to check that our change ha
 
 ```console
 (beeware-venv) $ briefcase dev -r
+
+[helloworld] Activating dev environment...
+...
 
 [helloworld] Installing requirements...
 ...
@@ -82,6 +85,9 @@ When you enter a name and press the button, you should see a dialog that looks s
 ```console
 (beeware-venv) $ briefcase dev -r
 
+[helloworld] Activating dev environment...
+...
+
 [helloworld] Installing requirements...
 ...
 [helloworld] Starting in dev mode...
@@ -102,6 +108,9 @@ When you enter a name and press the button, you should see a dialog that looks s
 
 ```doscon
 (beeware-venv) C:\...>briefcase dev -r
+
+[helloworld] Activating dev environment...
+...
 
 [helloworld] Installing requirements...
 ...
@@ -176,19 +185,21 @@ In Python, asynchronous programming is implemented using the `async` and `await`
 To make our tutorial asynchronous, modify the `say_hello()` event handler so it looks like this:
 
 ```python
-async def say_hello(self, widget):
-    fake = faker.Faker()
-    async with httpx2.AsyncClient() as client:
-        response = await client.get("https://jsonplaceholder.typicode.com/posts/42")
+    async def say_hello(self, widget):
+        fake = faker.Faker()
+        async with httpx2.AsyncClient() as client:
+            response = await client.get(
+                "https://tutorial.beeware.org/tutorial/message.json"
+            )
 
-    payload = response.json()
+        payload = response.json()
 
-    await self.main_window.dialog(
-        toga.InfoDialog(
-            greeting(self.name_input.value),
-            f"A message from {fake.name()}: {payload['body']}",
+        await self.main_window.dialog(
+            toga.InfoDialog(
+                greeting(self.name_input.value),
+                f"A message from {fake.name()}: {payload['body']}",
+            )
         )
-    )
 ```
 
 /// admonition | SSL errors on Android
@@ -213,7 +224,7 @@ There are only three changes to this callback from the previous version:
 2. The context manager used to create the client is marked as `async`. This tells Python that there is an opportunity to release control as the context manager is entered and exited.
 3. The `get` call is made with an `await` keyword. This instructs the app that while we are waiting for the response from the network, the app can release control to the event loop. We've seen this keyword before - we also use `await` when displaying the dialog box. The reason for that usage is the same as it is for the HTTP request - we need to tell the app that while the dialog is displayed, and we're waiting for the user to push a button, it's OK to release control back to the event loop.
 
-It's also important to note that the handler itself is defined as `async def`, rather than just `def`. This tells Python that the method is an asynchronous coroutine. We made this change back in Tutorial 3 when we added the dialog box. You can only use `await` statements inside a method that is declared as `async def`.
+It's also important to note that the handler itself is defined as `async def`, rather than just `def`. This tells Python that the method is an asynchronous coroutine. We made this change back in [Tutorial 4](tutorial-4.md) when we added the dialog box. You can only use `await` statements inside a method that is declared as `async def`.
 
 Toga allows you to use regular methods or asynchronous coroutines as handlers; Toga manages everything behind the scenes to make sure the handler is invoked or awaited as required.
 

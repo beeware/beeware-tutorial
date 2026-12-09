@@ -14,7 +14,7 @@ First, run the `create` command. This downloads an Android app template and adds
 (beeware-venv) $ briefcase create android
 
 [helloworld] Generating application template...
-Using app template: https://github.com/beeware/briefcase-android-gradle-template.git, branch v0.3.18
+Using app template: https://github.com/beeware/briefcase-android-gradle-template.git, branch v0.4.8
 ...
 
 [helloworld] Installing support package...
@@ -43,7 +43,7 @@ Removing unneeded app bundle content... done
 (beeware-venv) $ briefcase create android
 
 [helloworld] Generating application template...
-Using app template: https://github.com/beeware/briefcase-android-gradle-template.git, branch v0.3.18
+Using app template: https://github.com/beeware/briefcase-android-gradle-template.git, branch v0.4.8
 ...
 
 [helloworld] Installing support package...
@@ -72,7 +72,7 @@ Removing unneeded app bundle content... done
 (beeware-venv) C:\...>briefcase create android
 
 [helloworld] Generating application template...
-Using app template: https://github.com/beeware/briefcase-android-gradle-template.git, branch v0.3.18
+Using app template: https://github.com/beeware/briefcase-android-gradle-template.git, branch v0.4.8
 ...
 
 [helloworld] Installing support package...
@@ -108,6 +108,7 @@ We can then use Briefcase's `build` command to compile this into an Android APK 
 
 [helloworld] Updating app metadata...
 Setting main module... done
+Setting packages to extract... done
 
 [helloworld] Building Android APK...
 Starting a Gradle Daemon
@@ -128,6 +129,7 @@ Building... done
 
 [helloworld] Updating app metadata...
 Setting main module... done
+Setting packages to extract... done
 
 [helloworld] Building Android APK...
 Starting a Gradle Daemon
@@ -148,6 +150,7 @@ Building... done
 
 [helloworld] Updating app metadata...
 Setting main module... done
+Setting packages to extract... done
 
 [helloworld] Building Android APK...
 Starting a Gradle Daemon
@@ -171,53 +174,7 @@ During the `briefcase build android` step, Gradle (the Android platform build to
 
 We're now ready to run our application. You can use Briefcase's `run` command to run the app on an Android device. Let's start by running on an Android emulator.
 
-To run your application, run `briefcase run android`. When you do this, you'll be prompted with a list of devices that you could run the app on. The last item will always be an option to create a new Android emulator.
-
-/// tab | macOS
-
-```console
-(beeware-venv) $ briefcase run android
-
-Select device:
-
-  1) Create a new Android emulator
-
->
-```
-
-///
-
-/// tab | Linux
-
-```console
-(beeware-venv) $ briefcase run android
-
-Select device:
-
-  1) Create a new Android emulator
-
->
-```
-
-///
-
-/// tab | Windows
-
-```doscon
-(beeware-venv) C:\...>briefcase run android
-
-Select device:
-
-  1) Create a new Android emulator
-
->
-```
-
-///
-
-We can now choose our desired device. Select the "Create a new Android emulator" option, and accept the default choice for the device name (`beePhone`).
-
-Briefcase `run` will automatically boot the virtual device. When the device is booting, you will see the Android logo:
+To run your application, run `briefcase run android`. When you do this, Briefcase will create a new virtual device named `beePhone-31` (a small phone running Android 12 - API level 31), and boot that device. On subsequent runs, Briefcase will reuse this device. When the device is booting, you will see the Android logo:
 
 ![Android virtual device booting](../../images/android/tutorial-5-booting.png)
 
@@ -267,7 +224,33 @@ If you fail to see your app launching, you may need to check your terminal where
 
 While the app is running, you'll see a lot of messages being streamed in the console. This is a stream of the application's logs from the emulator. Typing Ctrl+C into the terminal will halt the streamed information in the console, but it will not close the emulator. This is so you can test new changes without restarting the emulator.
 
-In future, if you want to run on this device without using the menu, you can provide the emulator's name to Briefcase, using `briefcase run android -d "@beePhone"` to run on the virtual device directly.
+In future, if you want to create a different emulator (say, to test on a phone with different physical size, or to test with a different Android version), you can use `briefcase run android -d` to see a menu that will let you create a new emulator, or select an existing emulator.
+
+If you know ahead of time which emulator you want to target, you can tell Briefcase to use that emulator by providing a `-d` (or `--device`) option. Using the name of the device you selected when you created the emulator (e.g., `beePhone-31`), run:
+
+/// tab | macOS
+
+```console
+(beeware-venv) $ briefcase run android -d @beePhone-31
+```
+
+///
+
+/// tab | Linux
+
+```console
+(beeware-venv) $  briefcase run android -d @beePhone-31
+```
+
+///
+
+/// tab | Windows
+
+```doscon
+(beeware-venv) C:\...>briefcase run android -d @beePhone-31
+```
+
+///
 
 ## Run the app on a physical device
 
@@ -280,20 +263,22 @@ Android requires that you prepare your device before it can be used for developm
 
 Details on how to make these changes can be found [in the Android developer documentation](https://developer.android.com/studio/debug/dev-options#enable).
 
-Once these steps have been completed, your device should appear in the list of available devices when you run `briefcase run android`.
+Once these steps have been completed, your device should appear in the list of available devices when you run `briefcase run android -d`.
 
 /// tab | macOS
 
 ```console
-(beeware-venv) $ briefcase run android
+(beeware-venv) $ briefcase run android -d
 
-Select device:
+-- Android device ------------------------------------------------------------
+
+Select Android device to use:
 
   1) Pixel 3a (94ZZY0LNE8)
-  2) @beePhone (emulator)
+  2) @beePhone-31 (emulator)
   3) Create a new Android emulator
 
->
+Android device:
 ```
 
 ///
@@ -301,15 +286,17 @@ Select device:
 /// tab | Linux
 
 ```console
-(beeware-venv) $ briefcase run android
+(beeware-venv) $ briefcase run android -d
 
-Select device:
+-- Android device ------------------------------------------------------------
+
+Select Android device to use:
 
   1) Pixel 3a (94ZZY0LNE8)
-  2) @beePhone (emulator)
+  2) @beePhone-31 (emulator)
   3) Create a new Android emulator
 
->
+Android device:
 ```
 
 ///
@@ -317,15 +304,17 @@ Select device:
 /// tab | Windows
 
 ```doscon
-(beeware-venv) C:\...>briefcase run android
+(beeware-venv) C:\...>briefcase run android -d
 
-Select device:
+-- Android device ------------------------------------------------------------
+
+Select Android device to use:
 
   1) Pixel 3a (94ZZY0LNE8)
-  2) @beePhone (emulator)
+  2) @beePhone-31 (emulator)
   3) Create a new Android emulator
 
->
+Android device:
 ```
 
 ///
@@ -336,7 +325,7 @@ Here we can see a new physical device with it's serial number on the deployment 
 
 If your device doesn't appear on this list at all, either you haven't enabled USB debugging, (or the device isn't plugged in!).
 
-If your device appears, but is listed as "Unknown device (not authorized for development)", developer mode hasn't been correctly enabled. Re-run [the steps to enable developer options](https://developer.android.com/studio/debug/dev-options#enable), and re-run `briefcase run android`.
+If your device appears, but is listed as "Unknown device (not authorized for development)", developer mode hasn't been correctly enabled. Re-run [the steps to enable developer options](https://developer.android.com/studio/debug/dev-options#enable), and re-run `briefcase run android -d`.
 
 ///
 

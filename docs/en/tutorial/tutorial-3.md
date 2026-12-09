@@ -16,10 +16,16 @@ Since this is the first time we're packaging our application, we need to create 
 (beeware-venv) $ briefcase create
 
 [helloworld] Generating application template...
-Using app template: https://github.com/beeware/briefcase-macOS-app-template.git, branch v0.3.18
+Using app template: https://github.com/beeware/briefcase-macOS-app-template.git, branch v0.4.8
 ...
 
 [helloworld] Installing support package...
+...
+
+[helloworld] Creating app environment...
+...
+
+[helloworld] Installing stub binary...
 ...
 
 [helloworld] Installing application code...
@@ -45,13 +51,13 @@ Removing unneeded app bundle content... done
 (beeware-venv) $ briefcase create
 
 [helloworld] Finalizing application configuration...
-Targeting ubuntu:jammy (Vendor base debian)
+Targeting ubuntu:noble (Vendor base debian)
 Determining glibc version... done
-Targeting glibc 2.35
-Targeting Python3.10
+Targeting glibc 2.39
+Targeting Python3.12
 
 [helloworld] Generating application template...
-Using app template: https://github.com/beeware/briefcase-linux-AppImage-template.git, branch v0.3.18
+Using app template: https://github.com/beeware/briefcase-linux-AppImage-template.git, branch v0.4.8
 ...
 
 [helloworld] Installing support package...
@@ -69,14 +75,14 @@ Installing src/helloworld... done
 [helloworld] Removing unneeded app content...
 Removing unneeded app bundle content... done
 
-[helloworld] Created build/helloworld/linux/ubuntu/jammy
+[helloworld] Created build/helloworld/linux/ubuntu/noble
 ```
 
 /// admonition | Errors about Python versions
 
 If you receive an error that reads something like:
 
-> The version of Python being used to run Briefcase (3.12) is not the system python3 (3.10).
+> The version of Python being used to run Briefcase (3.13) is not the system python3 (3.12).
 
 You will need to recreate your virtual environment using the system `python3`. Using the system Python is a requirement for packaging your application.
 
@@ -90,7 +96,7 @@ You will need to recreate your virtual environment using the system `python3`. U
 (beeware-venv) C:\...>briefcase create
 
 [helloworld] Generating application template...
-Using app template: https://github.com/beeware/briefcase-windows-app-template.git, branch v0.3.18
+Using app template: https://github.com/beeware/briefcase-windows-app-template.git, branch v0.4.8
 ...
 
 [helloworld] Installing support package...
@@ -140,9 +146,10 @@ You can now compile your application. This step performs any binary compilation 
 ```console
 (beeware-venv) $ briefcase build
 
-[helloworld] Adhoc signing app...
-...
-Signing build/helloworld/macos/app/Hello World.app
+[helloworld] Building App...
+Renaming stub binary... done
+
+[helloworld] Ad-hoc signing app...
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0% • 00:07
 
 [helloworld] Built build/helloworld/macos/app/Hello World.app
@@ -158,16 +165,16 @@ On macOS, the `build` command doesn't need to *compile* anything, but it does ne
 (beeware-venv) $ briefcase build
 
 [helloworld] Finalizing application configuration...
-Targeting ubuntu:jammy (Vendor base debian)
+Targeting ubuntu:noble (Vendor base debian)
 Determining glibc version... done
-Targeting glibc 2.35
-Targeting Python3.10
+Targeting glibc 2.39
+Targeting Python3.12
 
 [helloworld] Building application...
 Build bootstrap binary...
-make: Entering directory '/home/brutus/beeware-tutorial/helloworld/build/linux/ubuntu/jammy/bootstrap'
+make: Entering directory '/home/brutus/beeware-tutorial/helloworld/build/linux/ubuntu/noble/bootstrap'
 ...
-make: Leaving directory '/home/brutus/beeware-tutorial/helloworld/build/linux/ubuntu/jammy/bootstrap'
+make: Leaving directory '/home/brutus/beeware-tutorial/helloworld/build/linux/ubuntu/noble/bootstrap'
 Building bootstrap binary... done
 Installing license... done
 Installing changelog... done
@@ -175,7 +182,7 @@ Installing man page... done
 Updating file permissions... done
 Stripping binary... done
 
-[helloworld] Built build/helloworld/linux/ubuntu/jammy/helloworld-0.0.1/usr/bin/helloworld
+[helloworld] Built build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/bin/helloworld
 ```
 
 Once this step completes, the `build` folder will contain a `helloworld-0.0.1` folder that contains a mirror of a Linux `/usr` file system. This file system mirror will contain a `bin` folder with a `helloworld` binary, plus `lib` and `share` folders needed to support the binary.
@@ -212,20 +219,6 @@ You can now use Briefcase to run your application:
 
 [helloworld] Starting app...
 ===========================================================================
-Configuring isolated Python...
-Pre-initializing Python runtime...
-PythonHome: /Users/brutus/beeware-tutorial/helloworld/macOS/app/Hello World/Hello World.app/Contents/Resources/support/python-stdlib
-PYTHONPATH:
-- /Users/brutus/beeware-tutorial/helloworld/macOS/app/Hello World/Hello World.app/Contents/Resources/support/python311.zip
-- /Users/brutus/beeware-tutorial/helloworld/macOS/app/Hello World/Hello World.app/Contents/Resources/support/python-stdlib
-- /Users/brutus/beeware-tutorial/helloworld/macOS/app/Hello World/Hello World.app/Contents/Resources/support/python-stdlib/lib-dynload
-- /Users/brutus/beeware-tutorial/helloworld/macOS/app/Hello World/Hello World.app/Contents/Resources/app_packages
-- /Users/brutus/beeware-tutorial/helloworld/macOS/app/Hello World/Hello World.app/Contents/Resources/app
-Configure argc/argv...
-Initializing Python runtime...
-Installing Python NSLog handler...
-Running app module: helloworld
----------------------------------------------------------------------------
 ```
 
 ///
@@ -236,20 +229,20 @@ Running app module: helloworld
 (beeware-venv) $ briefcase run
 
 [helloworld] Finalizing application configuration...
-Targeting ubuntu:jammy (Vendor base debian)
+Targeting ubuntu:noble (Vendor base debian)
 Determining glibc version... done
-Targeting glibc 2.35
-Targeting Python3.10
+Targeting glibc 2.39
+Targeting Python3.12
 
 [helloworld] Starting app...
 ===========================================================================
-Install path: /home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/jammy/helloworld-0.0.1/usr
+Install path: /home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr
 Pre-initializing Python runtime...
 PYTHONPATH:
-- /usr/lib/python3.10
-- /usr/lib/python3.10/lib-dynload
-- /home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/jammy/helloworld-0.0.1/usr/lib/helloworld/app
-- /home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/jammy/helloworld-0.0.1/usr/lib/helloworld/app_packages
+- /usr/lib/python3.12
+- /usr/lib/python3.12/lib-dynload
+- /home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/lib/helloworld/app
+- /home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/lib/helloworld/app_packages
 Configure argc/argv...
 Initializing Python runtime...
 Running app module: helloworld
@@ -270,7 +263,7 @@ Log started: 2023-04-23 04:47:45Z
 PreInitializing Python runtime...
 PythonHome: C:\Users\brutus\beeware-tutorial\helloworld\windows\app\Hello World\src
 PYTHONPATH:
-- C:\Users\brutus\beeware-tutorial\helloworld\windows\app\Hello World\src\python39.zip
+- C:\Users\brutus\beeware-tutorial\helloworld\windows\app\Hello World\src\python313.zip
 - C:\Users\brutus\beeware-tutorial\helloworld\windows\app\Hello World\src
 - C:\Users\brutus\beeware-tutorial\helloworld\windows\app\Hello World\src\app_packages
 - C:\Users\brutus\beeware-tutorial\helloworld\windows\app\Hello World\src\app
@@ -299,26 +292,23 @@ You can now package your application for distribution, using the `package` comma
 
 [helloworld] Signing app...
 
-*************************************************************************
-** WARNING: Signing with an ad-hoc identity                            **
-*************************************************************************
+********************************************************************************
+**                  WARNING: Signing with an ad-hoc identity                  **
+********************************************************************************
 
-    This app is being signed with an ad-hoc identity. The resulting
-    app will run on this computer, but will not run on anyone else's
-    computer.
+  This app is being signed with an ad-hoc identity. The resulting app will run
+  on this computer, but will not run on anyone else's computer.
 
-    To generate an app that can be distributed to others, you must
-    obtain an application distribution certificate from Apple, and
-    select the developer identity associated with that certificate
-    when running 'briefcase package'.
+  To generate an app that can be distributed to others, you must obtain an
+  application distribution certificate from Apple, and select the developer
+  identity associated with that certificate when running 'briefcase package'.
 
-*************************************************************************
-
+********************************************************************************
 Signing app with ad-hoc identity...
      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0% • 00:07
 
 [helloworld] Building DMG...
-Building dist/Hello World-0.0.1.dmg
+Building Hello World-0.0.1.dmg... done
 
 [helloworld] Packaged dist/Hello World-0.0.1.dmg
 ```
@@ -339,10 +329,10 @@ The output of the package step will be slightly different depending on your Linu
 (beeware-venv) $ briefcase package
 
 [helloworld] Finalizing application configuration...
-Targeting ubuntu:jammy (Vendor base debian)
+Targeting ubuntu:noble (Vendor base debian)
 Determining glibc version... done
-Targeting glibc 2.35
-Targeting Python3.10
+Targeting glibc 2.39
+Targeting Python3.12
 
 [helloworld] Building .deb package...
 Write Debian package control file... done
@@ -350,7 +340,7 @@ Write Debian package control file... done
 dpkg-deb: building package 'helloworld' in 'helloworld-0.0.1.deb'.
 Building Debian package... done
 
-[helloworld] Packaged dist/helloworld_0.0.1-1~ubuntu-jammy_amd64.deb
+[helloworld] Packaged dist/helloworld_0.0.1-1~ubuntu-noble_amd64.deb
 ```
 
 The `dist` folder will contain the `.deb` file that was generated.
@@ -413,15 +403,15 @@ Official installers for [Docker Engine](https://docs.docker.com/engine/install) 
 Once you've installed Docker, you should be able to start an Linux container - for example:
 
 ```console
-$ docker run --rm -it ubuntu:22.04
+$ docker run --rm -it ubuntu:24.04
 ```
 
-will show you a Unix prompt (something like `root@84444e31cff9:/#`) inside an Ubuntu 22.04 Docker container. Type Ctrl-D to exit Docker and return to your local shell.
+will show you a Unix prompt (something like `root@84444e31cff9:/#`) inside an Ubuntu 24.04 Docker container. Type Ctrl-D to exit Docker and return to your local shell.
 
-Once you've got Docker installed, you can use Briefcase to build a package for any Linux distribution that Briefcase supports by passing in a Docker image as an argument. For example, to build a DEB package for Ubuntu 22.04 (Jammy), regardless of the operating system you're on, you can run:
+Once you've got Docker installed, you can use Briefcase to build a package for any Linux distribution that Briefcase supports by passing in a Docker image as an argument. For example, to build a DEB package for Ubuntu 24.04 (Noble), regardless of the operating system you're on, you can run:
 
 ```console
-$ briefcase package --target ubuntu:jammy
+$ briefcase package --target ubuntu:noble
 ```
 
 This will download the Docker image for your selected operating system, create a container that is able to run Briefcase builds, and build the app package inside the image. Once it's completed, the `dist` folder will contain the package for the target Linux distribution.
