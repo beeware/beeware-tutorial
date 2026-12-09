@@ -1684,9 +1684,9 @@ aria-label="頁首"
 <p>Python 標準函式庫包含了存取 API 所需的所有工具。然而，內建的 API 是非常低階的。它們是 HTTP 通訊協定的良好實作 - 但需要使用者管理許多低階的細節，像是 URL 重定向、會話、驗證和有效載荷編碼。身為「一般瀏覽器使用者」，您可能習慣將這些細節視為理所當然，因為瀏覽器會替您管理這些細節。</p>
 <p>因此，開發者們開發了第三方函式庫，這些函式庫封裝了內建的 API，並提供了一個更簡潔的 API，使其更貼近日常的瀏覽器使用體驗。我們將使用其中一個函式庫——名為 <a href="https://httpx2.pydantic.dev/"><code>httpx2</code></a> 的函式庫——來存取這個簡單的 API。</p>
 <p>讓我們在應用程式中新增一個 <code>httpx2</code> API 呼叫。首先，如同 [上一步驟]<code>faker</code> 中的 (tutorial-7.md) 一樣，我們需要告知 briefcase 在建構應用程式時安裝 <code>httpx2</code>。請修改 <code>requires</code> 中的 <code>pyproject.toml</code> 設定，以納入這項新需求：</p>
-<div class="highlight"><pre><span></span><code><span class="n">requires</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">"faker"</span><span class="p">,</span>
-    <span class="s2">"httpx2"</span><span class="p">,</span>
+<div class="highlight"><pre><span></span><code><span class="n">requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"faker"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"httpx2"</span><span class="p">,</span>
 <span class="p">]</span>
 </code></pre></div>
 <p>在 <code>app.py</code> 的開頭新增一個 import 語句，以匯入 <code>httpx2</code>：</p>
@@ -1694,18 +1694,18 @@ aria-label="頁首"
 </code></pre></div>
 <p>要使我們的教程異步，請修改 <code>say_hello()</code> 事件處理程序，使其如下所示：</p>
 <div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">say_hello</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">):</span>
-    <span class="n">fake</span> <span class="o">=</span> <span class="n">faker</span><span class="o">.</span><span class="n">Faker</span><span class="p">()</span>
-    <span class="k">with</span> <span class="n">httpx2</span><span class="o">.</span><span class="n">Client</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
- <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"https://tutorial.beeware.org/tutorial/message.json"</span><span class="p">)</span>
+        <span class="n">fake</span> <span class="o">=</span> <span class="n">faker</span><span class="o">.</span><span class="n">Faker</span><span class="p">()</span>
+        <span class="k">with</span> <span class="n">httpx2</span><span class="o">.</span><span class="n">Client</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+            <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"https://tutorial.beeware.org/tutorial/message.json"</span><span class="p">)</span>
 
-    <span class="n">payload</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+        <span class="n">payload</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
 
-    <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
- <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
- <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
- <span class="sa">f</span><span class="s2">"來自 </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2"> 的訊息：</span><span class="si">{</span><span class="n">payload</span><span class="p">[</span><span class="s1">'body'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
- <span class="p">)</span>
-    <span class="p">)</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
+            <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
+                <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
+                <span class="sa">f</span><span class="s2">"A message from </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">payload</span><span class="p">[</span><span class="s1">'body'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
 </code></pre></div>
 <p>這將會變更「say_hello()」回呼，因此當它被呼叫時，它將會：</p>
 <ul>
@@ -1720,9 +1720,12 @@ aria-label="頁首"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev<span class="w"> </span>-r
 
-<span class="go">[helloworld] 安裝所需套件...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">[helloworld] 啟動開發模式...</span>
+
+<span class="go">[helloworld] Installing requirements...</span>
+<span class="go">...</span>
+<span class="go">[helloworld] Starting in dev mode...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>當您輸入名稱並按下按鈕時，您應該會看到一個類似以下內容的對話框：</p>
@@ -1734,9 +1737,12 @@ aria-label="頁首"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev<span class="w"> </span>-r
 
-<span class="go">[helloworld] 安裝所需套件...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">[helloworld] 啟動開發模式...</span>
+
+<span class="go">[helloworld] Installing requirements...</span>
+<span class="go">...</span>
+<span class="go">[helloworld] Starting in dev mode...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>當您輸入名稱並按下按鈕時，您應該會看到一個類似以下內容的對話框：</p>
@@ -1748,9 +1754,12 @@ aria-label="頁首"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase dev -r
 
-<span class="go">[helloworld] 安裝所需套件...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">[helloworld] 啟動開發模式...</span>
+
+<span class="go">[helloworld] Installing requirements...</span>
+<span class="go">...</span>
+<span class="go">[helloworld] Starting in dev mode...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>當您輸入名稱並按下按鈕時，您應該會看到一個類似以下內容的對話框：</p>
@@ -1791,18 +1800,20 @@ aria-label="頁首"
 <h2 id="_2">使教學異步<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>要使我們的教程異步，請修改 <code>say_hello()</code> 事件處理程序，使其如下所示：</p>
 <div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">say_hello</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">):</span>
-    <span class="n">fake</span> <span class="o">=</span> <span class="n">faker</span><span class="o">.</span><span class="n">Faker</span><span class="p">()</span>
-    <span class="k">async</span> <span class="k">with</span> <span class="n">httpx2</span><span class="o">.</span><span class="n">AsyncClient</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
-    <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"https://jsonplaceholder.typicode.com/posts/42"</span><span class="p">)</span>
+        <span class="n">fake</span> <span class="o">=</span> <span class="n">faker</span><span class="o">.</span><span class="n">Faker</span><span class="p">()</span>
+        <span class="k">async</span> <span class="k">with</span> <span class="n">httpx2</span><span class="o">.</span><span class="n">AsyncClient</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+            <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+                <span class="s2">"https://tutorial.beeware.org/tutorial/message.json"</span>
+            <span class="p">)</span>
 
-    <span class="n">payload</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+        <span class="n">payload</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
 
-    <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
- <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
- <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
- <span class="sa">f</span><span class="s2">"來自 </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2"> 的訊息：</span><span class="si">{</span><span class="n">payload</span><span class="p">[</span><span class="s1">'body'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
- <span class="p">)</span>
-    <span class="p">)</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
+            <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
+                <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
+                <span class="sa">f</span><span class="s2">"A message from </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">payload</span><span class="p">[</span><span class="s1">'body'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
 </code></pre></div>
 <div class="admonition">
 <p class="admonition-title">Android 上的 SSL 錯誤</p>
@@ -1820,7 +1831,7 @@ aria-label="頁首"
 <li>用於建立客戶端的上下文管理器被標記為 <code>async</code> 。這告訴Python，當進入和退出上下文管理器時，有機會釋放控制權。</li>
 <li>在 <code>get</code> 呼叫中使用了 <code>await</code> 關鍵字。這會指示應用程式，當我們等待網路的回應時，應用程式可以釋放控制權給事件循環。我們以前見過這個關鍵字 - 當顯示對話方塊時，我們也使用了 <code>await</code>。使用這個關鍵字的原因與 HTTP 請求相同 - 我們需要告訴應用程式，當顯示對話方塊，並且我們正在等待使用者按下按鈕的時候，可以將控制權釋放回事件循環。</li>
 </ol>
-<p>同樣重要的是，處理程式本身被定義為 <code>async def</code>，而不只是 <code>def</code>。這會告訴 Python 這個方法是一個異步的 coroutine。我們在教學 3 加入對話方塊時做了這個改變。您只能在宣告為 <code>async def</code> 的方法裡面使用 <code>await</code> 語句。</p>
+<p>It's also important to note that the handler itself is defined as <code>async def</code>, rather than just <code>def</code>. This tells Python that the method is an asynchronous coroutine. We made this change back in <a href="../tutorial-4/">Tutorial 4</a> when we added the dialog box. You can only use <code>await</code> statements inside a method that is declared as <code>async def</code>.</p>
 <p>Toga 允許您使用常規方法或非同步協同例程作為處理程序； Toga 管理幕後的一切，以確保根據需要呼叫或等待處理程序。</p>
 <p>如果您儲存這些變更並重新執行應用程式（在開發模式下使用 <code>briefcase dev</code> ，或透過更新並重新執行打包的應用程式），應用程式不會有任何明顯的變更。但是，當您單擊按鈕觸發對話框時，您可能會注意到一些細微的改進：</p>
 <ul>

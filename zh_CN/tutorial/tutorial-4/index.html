@@ -1638,12 +1638,12 @@ aria-label="页眉"
 <p>目前，我们的应用程序会在您按下按钮时打印到控制台。但是，图形用户界面应用程序实际上不应该使用控制台进行输出。它们需要使用对话框与用户交流。</p>
 <p>让我们添加一个对话框来说 "你好"，而不是写入控制台。修改 <code>say_hello</code> 回调，使它看起来像这样：：</p>
 <div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">say_hello</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">):</span>
-    <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
- <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
- <span class="sa">f</span><span class="s2">"Hello, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
- <span class="s2">"Hi there!"</span><span class="p">,</span>
- <span class="p">)</span>
-    <span class="p">)</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
+            <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Hello, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"Hi there!"</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
 </code></pre></div>
 <p>我们需要使用 "async "方法，以便在显示对话框时，应用程序的其他部分能够继续运行。现在不用太在意这个细节，我们会在【教程 8】(tutorial-8.md)中给出更详细的解释。</p>
 <p>这将指示 Toga 在按下按钮时打开一个模态对话框。</p>
@@ -1690,20 +1690,20 @@ aria-label="页眉"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>update
 
-<span class="go">[helloworld] 正在完成应用程序配置...</span>
-<span class="go">目标系统：ubuntu:jammy（基于 Debian 的供应商系统）</span>
-<span class="go">正在确定 glibc 版本... 完成</span>
-<span class="go">目标 glibc 版本：2.35</span>
-<span class="go">目标 Python 版本：3.10</span>
+<span class="go">[helloworld] Finalizing application configuration...</span>
+<span class="go">Targeting ubuntu:noble (Vendor base debian)</span>
+<span class="go">Determining glibc version... done</span>
+<span class="go">Targeting glibc 2.39</span>
+<span class="go">Targeting Python3.12</span>
 
-<span class="go">[helloworld] 正在更新应用程序代码...</span>
-<span class="go">正在安装 src/helloworld... 完成</span>
+<span class="go">[helloworld] Updating application code...</span>
+<span class="go">Installing src/helloworld... done</span>
 
-<span class="go">[helloworld] 移除不需要的应用程序内容...</span>
-<span class="go">移除不需要的应用程序包内容... 完成</span>
+<span class="go">[helloworld] Removing unneeded app content...</span>
+<span class="go">Removing unneeded app bundle content... done</span>
 
 
-<span class="go">[helloworld] 应用程序已更新。</span>
+<span class="go">[helloworld] Application updated.</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -1738,12 +1738,12 @@ aria-label="页眉"
 </code></pre></div>
 <p>然后，修改 <code>say_hello</code> 回调，以使用这个新的实用程序方法:</p>
 <div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">say_hello</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">):</span>
-    <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
- <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
- <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
- <span class="s2">"你好！"</span><span class="p">,</span>
- <span class="p">)</span>
-    <span class="p">)</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
+            <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
+                <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
+                <span class="s2">"Hi there!"</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
 </code></pre></div>
 <p>在开发模式下运行应用程序（使用 <code>briefcase dev</code>），以确认新逻辑是否有效；然后使用一条命令更新、构建和运行应用程序：</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">macOS</label><label for="__tabbed_3_2">Linux</label><label for="__tabbed_3_3">Windows</label></div>
@@ -1751,45 +1751,47 @@ aria-label="页眉"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>-u
 
-<span class="go">[helloworld] 更新应用程序代码...</span>
-<span class="go">安装 src/helloworld... 完成</span>
+<span class="go">[helloworld] Updating application code...</span>
+<span class="go">Installing src/helloworld... done</span>
 
-<span class="go">[helloworld] 移除不需要的应用程序内容...</span>
-<span class="go">正在移除不需要的应用包内容... 完成</span>
+<span class="go">[helloworld] Removing unneeded app content...</span>
+<span class="go">Removing unneeded app bundle content... done</span>
 
-<span class="go">[helloworld] 应用程序已更新。</span>
+<span class="go">[helloworld] Application updated.</span>
 
-<span class="go">[helloworld] 正在构建应用程序...</span>
+<span class="go">[helloworld] Building App...</span>
+
+<span class="go">[helloworld] Ad-hoc signing app...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] 已构建 build/helloworld/macos/app/Hello World.app</span>
+<span class="go">[helloworld] Built build/helloworld/macos/app/Hello World.app</span>
 
-<span class="go">[helloworld] 正在启动应用程序...</span>
+<span class="go">[helloworld] Starting app...</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>-u
 
-<span class="go">[helloworld] 正在完成应用程序配置...</span>
-<span class="go">目标平台：ubuntu:jammy（基于 Debian 的供应商发行版）</span>
-<span class="go">检测 glibc 版本... 完成</span>
-<span class="go">目标 glibc 版本：2.35</span>
-<span class="go">目标 Python 版本：3.10</span>
+<span class="go">[helloworld] Finalizing application configuration...</span>
+<span class="go">Targeting ubuntu:noble (Vendor base debian)</span>
+<span class="go">Determining glibc version... done</span>
+<span class="go">Targeting glibc 2.39</span>
+<span class="go">Targeting Python3.12</span>
 
-<span class="go">[helloworld] 更新应用程序代码...</span>
-<span class="go">安装 src/helloworld... 完成</span>
+<span class="go">[helloworld] Updating application code...</span>
+<span class="go">Installing src/helloworld... done</span>
 
-<span class="go">[helloworld] 移除不需要的应用程序内容...</span>
-<span class="go">移除不需要的应用包内容... 完成</span>
+<span class="go">[helloworld] Removing unneeded app content...</span>
+<span class="go">Removing unneeded app bundle content... done</span>
 
-<span class="go">[helloworld] 应用程序已更新。</span>
+<span class="go">[helloworld] Application updated.</span>
 
-<span class="go">[helloworld] 构建应用程序...</span>
+<span class="go">[helloworld] Building application...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] 已构建 build/helloworld/linux/ubuntu/jammy/helloworld-0.0.1/usr/bin/helloworld</span>
+<span class="go">[helloworld] Built build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/bin/helloworld</span>
 
-<span class="go">[helloworld] 启动应用程序...</span>
+<span class="go">[helloworld] Starting app...</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">

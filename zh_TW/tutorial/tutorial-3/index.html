@@ -1686,63 +1686,69 @@ aria-label="頁首"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>create
 
-<span class="go">[helloworld] 正在產生應用程式範本...</span>
-<span class="go">使用應用程式範本：https://github.com/beeware/briefcase-macOS-app-template.git，分支 v0.3.18</span>
+<span class="go">[helloworld] Generating application template...</span>
+<span class="go">Using app template: https://github.com/beeware/briefcase-macOS-app-template.git, branch v0.4.8</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] 安裝支援套件...</span>
+<span class="go">[helloworld] Installing support package...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] 安裝應用程式程式碼...</span>
-<span class="go">正在安裝 src/helloworld... 完成</span>
-
-<span class="go">[helloworld] 正在安裝需求...</span>
+<span class="go">[helloworld] Creating app environment...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] 正在安裝應用程式資源...</span>
+<span class="go">[helloworld] Installing stub binary...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] 移除不需要的應用程式內容...</span>
-<span class="go">移除不需要的應用程式套件內容... 完成</span>
+<span class="go">[helloworld] Installing application code...</span>
+<span class="go">Installing src/helloworld... done</span>
 
-<span class="go">[helloworld] 已建立 build/helloworld/macos/app</span>
+<span class="go">[helloworld] Installing requirements...</span>
+<span class="go">...</span>
+
+<span class="go">[helloworld] Installing application resources...</span>
+<span class="go">...</span>
+
+<span class="go">[helloworld] Removing unneeded app content...</span>
+<span class="go">Removing unneeded app bundle content... done</span>
+
+<span class="go">[helloworld] Created build/helloworld/macos/app</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>create
 
-<span class="go">[helloworld] 完成應用程式設定...</span>
-<span class="go">目標平台：ubuntu:jammy (Vendor base debian)</span>
-<span class="go">確認 glibc 版本... 完成</span>
-<span class="go">目標 glibc 2.35</span>
-<span class="go">目標 Python 3.10</span>
+<span class="go">[helloworld] Finalizing application configuration...</span>
+<span class="go">Targeting ubuntu:noble (Vendor base debian)</span>
+<span class="go">Determining glibc version... done</span>
+<span class="go">Targeting glibc 2.39</span>
+<span class="go">Targeting Python3.12</span>
 
-<span class="go">[helloworld] 生成應用程式範本...</span>
-<span class="go">使用應用程式範本：https://github.com/beeware/briefcase-linux-AppImage-template.git，分支 v0.3.18</span>
+<span class="go">[helloworld] Generating application template...</span>
+<span class="go">Using app template: https://github.com/beeware/briefcase-linux-AppImage-template.git, branch v0.4.8</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] 安裝支援套件...</span>
-<span class="go">不需要支援套件。</span>
+<span class="go">[helloworld] Installing support package...</span>
+<span class="go">No support package required.</span>
 
-<span class="go">[helloworld] 安裝應用程式程式碼...</span>
-<span class="go">安裝 src/helloworld... 完成</span>
+<span class="go">[helloworld] Installing application code...</span>
+<span class="go">Installing src/helloworld... done</span>
 
-<span class="go">[helloworld] 安裝需求...</span>
+<span class="go">[helloworld] Installing requirements...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] 安裝應用程式資源...</span>
+<span class="go">[helloworld] Installing application resources...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] 移除不需要的應用程式內容...</span>
-<span class="go">移除不需要的應用程式套件內容... 完成</span>
+<span class="go">[helloworld] Removing unneeded app content...</span>
+<span class="go">Removing unneeded app bundle content... done</span>
 
-<span class="go">[helloworld] 已建立 build/helloworld/linux/ubuntu/jammy</span>
+<span class="go">[helloworld] Created build/helloworld/linux/ubuntu/noble</span>
 </code></pre></div>
 <div class="admonition">
 <p class="admonition-title">有關 Python 版本的錯誤</p>
 <p>如果您收到類似以下的錯誤：</p>
 <blockquote>
-<p>執行 Briefcase 所使用的 Python 版本 (3.12) 並非系統 python3 (3.10)。</p>
+<p>The version of Python being used to run Briefcase (3.13) is not the system python3 (3.12).</p>
 </blockquote>
 <p>您需要使用系統 <code>python3</code>重新建立虛擬環境。使用系統 Python 是打包應用程式的必要條件。</p>
 </div>
@@ -1750,23 +1756,23 @@ aria-label="頁首"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase create
 
-<span class="go">[helloworld] 正在產生應用程式範本...</span>
-<span class="go">使用應用程式範本：https://github.com/beeware/briefcase-windows-app-template.git，分支 v0.3.18</span>
+<span class="go">[helloworld] Generating application template...</span>
+<span class="go">Using app template: https://github.com/beeware/briefcase-windows-app-template.git, branch v0.4.8</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] 正在安裝支援套件...</span>
+<span class="go">[helloworld] Installing support package...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] 安裝應用程式程式碼...</span>
-<span class="go">安裝 src/helloworld... 完成</span>
+<span class="go">[helloworld] Installing application code...</span>
+<span class="go">Installing src/helloworld... done</span>
 
-<span class="go">[helloworld] 安裝需求...</span>
+<span class="go">[helloworld] Installing requirements...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] 安裝應用程式資源...</span>
+<span class="go">[helloworld] Installing application resources...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] 已建立 build\helloworld\windows\app</span>
+<span class="go">[helloworld] Created build\helloworld\windows\app</span>
 </code></pre></div>
 </div>
 </div>
@@ -1802,37 +1808,38 @@ aria-label="頁首"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>build
 
-<span class="go">[helloworld] 對應用程式進行臨時簽署...</span>
-<span class="go">...</span>
-<span class="go">簽署 build/helloworld/macos/app/Hello World.app</span>
+<span class="go">[helloworld] Building App...</span>
+<span class="go">Renaming stub binary... done</span>
+
+<span class="go">[helloworld] Ad-hoc signing app...</span>
 <span class="go">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0% • 00:07</span>
 
-<span class="go">[helloworld] 已建立 build/helloworld/macos/app/Hello World.app</span>
+<span class="go">[helloworld] Built build/helloworld/macos/app/Hello World.app</span>
 </code></pre></div>
 <p>在 macOS 上，<code>build</code> 命令不需要 <em>編譯</em> 任何內容，但它確實需要對二進位內容進行簽名，以便可以執行。此簽名是 <em>臨時</em> 簽名 - 它僅適用於 <em>您的</em> 機器；如果您想將應用程式分發給其他人，則需要提供完整的簽名。</p>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>build
 
-<span class="go">[helloworld] 完成應用程式設定...</span>
-<span class="go">目標平台：ubuntu:jammy (Vendor base debian)</span>
-<span class="go">確認 glibc 版本... 完成</span>
-<span class="go">目標 glibc 2.35</span>
-<span class="go">目標 Python 3.10</span>
+<span class="go">[helloworld] Finalizing application configuration...</span>
+<span class="go">Targeting ubuntu:noble (Vendor base debian)</span>
+<span class="go">Determining glibc version... done</span>
+<span class="go">Targeting glibc 2.39</span>
+<span class="go">Targeting Python3.12</span>
 
-<span class="go">[helloworld] 編譯應用程式...</span>
-<span class="go">編譯啟動二進位檔...</span>
-<span class="go">make: 進入目錄 '/home/brutus/beeware-tutorial/helloworld/build/linux/ubuntu/jammy/bootstrap'</span>
+<span class="go">[helloworld] Building application...</span>
+<span class="go">Build bootstrap binary...</span>
+<span class="go">make: Entering directory '/home/brutus/beeware-tutorial/helloworld/build/linux/ubuntu/noble/bootstrap'</span>
 <span class="go">...</span>
-<span class="go">make: 離開目錄 '/home/brutus/beeware-tutorial/helloworld/build/linux/ubuntu/jammy/bootstrap'</span>
-<span class="go">正在編譯啟動二進位檔... 完成</span>
-<span class="go">安裝授權檔... 完成</span>
-<span class="go">安裝變更日誌... 完成</span>
-<span class="go">安裝說明文件... 完成</span>
-<span class="go">更新檔案權限... 完成</span>
-<span class="go">刪除二進位檔中的冗餘資訊... 完成</span>
+<span class="go">make: Leaving directory '/home/brutus/beeware-tutorial/helloworld/build/linux/ubuntu/noble/bootstrap'</span>
+<span class="go">Building bootstrap binary... done</span>
+<span class="go">Installing license... done</span>
+<span class="go">Installing changelog... done</span>
+<span class="go">Installing man page... done</span>
+<span class="go">Updating file permissions... done</span>
+<span class="go">Stripping binary... done</span>
 
-<span class="go">[helloworld] 已建立 build/helloworld/linux/ubuntu/jammy/helloworld-0.0.1/usr/bin/helloworld</span>
+<span class="go">[helloworld] Built build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/bin/helloworld</span>
 </code></pre></div>
 <p>此步驟完成後，<code>build</code>資料夾將包含一個<code>helloworld-0.0.1</code>資料夾，其中包含 Linux<code>/usr</code>檔案系統的鏡像。該檔案系統鏡像將包含一個包含<code>helloworld</code>二進位檔案的<code>bin</code>資料夾，以及支援該二進位檔案所需的<code>lib</code>和<code>share</code>資料夾。</p>
 </div>
@@ -1859,63 +1866,49 @@ aria-label="頁首"
 
 <span class="go">[helloworld] 啟動應用程式...</span>
 <span class="go">===========================================================================</span>
-<span class="go">設定隔離的 Python...</span>
-<span class="go">預先初始化 Python 執行環境...</span>
-<span class="go">PythonHome: /Users/brutus/beeware-tutorial/helloworld/macOS/app/Hello World/Hello World.app/Contents/Resources/support/python-stdlib</span>
-<span class="go">PYTHONPATH:</span>
-<span class="go">- /Users/brutus/beeware-tutorial/helloworld/macOS/app/Hello World/Hello World.app/Contents/Resources/support/python311.zip</span>
-<span class="go">- /Users/brutus/beeware-tutorial/helloworld/macOS/app/Hello World/Hello World.app/Contents/Resources/support/python-stdlib</span>
-<span class="go">- /Users/brutus/beeware-tutorial/helloworld/macOS/app/Hello World/Hello World.app/Contents/Resources/support/python-stdlib/lib-dynload</span>
-<span class="go">- /Users/brutus/beeware-tutorial/helloworld/macOS/app/Hello World/Hello World.app/Contents/Resources/app_packages</span>
-<span class="go">- /Users/brutus/beeware-tutorial/helloworld/macOS/app/Hello World/Hello World.app/Contents/Resources/app</span>
-<span class="go">設定 argc/argv...</span>
-<span class="go">初始化 Python 執行環境...</span>
-<span class="go">安裝 Python NSLog 處理程序...</span>
-<span class="go">執行應用程式模組：helloworld</span>
-<span class="go">---------------------------------------------------------------------------</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run
 
-<span class="go">[helloworld] 正在完成應用程式設定...</span>
-<span class="go">目標平台：ubuntu:jammy（基於 Debian 的供應商版本）</span>
-<span class="go">正在判定 glibc 版本... 完成</span>
-<span class="go">目標 glibc 版本：2.35</span>
-<span class="go">目標 Python 版本：3.10</span>
+<span class="go">[helloworld] Finalizing application configuration...</span>
+<span class="go">Targeting ubuntu:noble (Vendor base debian)</span>
+<span class="go">Determining glibc version... done</span>
+<span class="go">Targeting glibc 2.39</span>
+<span class="go">Targeting Python3.12</span>
 
-<span class="go">[helloworld] 啟動應用程式...</span>
+<span class="go">[helloworld] Starting app...</span>
 <span class="go">===========================================================================</span>
-<span class="go">安裝路徑：/home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/jammy/helloworld-0.0.1/usr</span>
-<span class="go">預初始化 Python 執行環境...</span>
-<span class="go">PYTHONPATH：</span>
-<span class="go">- /usr/lib/python3.10</span>
-<span class="go">- /usr/lib/python3.10/lib-dynload</span>
-<span class="go">- /home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/jammy/helloworld-0.0.1/usr/lib/helloworld/app</span>
-<span class="go">- /home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/jammy/helloworld-0.0.1/usr/lib/helloworld/app_packages</span>
-<span class="go">設定 argc/argv...</span>
-<span class="go">初始化 Python 執行環境...</span>
-<span class="go">執行應用程式模組：helloworld</span>
+<span class="go">Install path: /home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr</span>
+<span class="go">Pre-initializing Python runtime...</span>
+<span class="go">PYTHONPATH:</span>
+<span class="go">- /usr/lib/python3.12</span>
+<span class="go">- /usr/lib/python3.12/lib-dynload</span>
+<span class="go">- /home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/lib/helloworld/app</span>
+<span class="go">- /home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/lib/helloworld/app_packages</span>
+<span class="go">Configure argc/argv...</span>
+<span class="go">Initializing Python runtime...</span>
+<span class="go">Running app module: helloworld</span>
 <span class="go">---------------------------------------------------------------------------</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase run
 
-<span class="go">[helloworld] 啟動應用程式...</span>
+<span class="go">[helloworld] Starting app...</span>
 
 <span class="go">===========================================================================</span>
-<span class="go">日誌開始時間：2023-04-23 04:47:45Z</span>
-<span class="go">預初始化 Python 執行環境...</span>
+<span class="go">Log started: 2023-04-23 04:47:45Z</span>
+<span class="go">PreInitializing Python runtime...</span>
 <span class="go">PythonHome: C:\Users\brutus\beeware-tutorial\helloworld\windows\app\Hello World\src</span>
 <span class="go">PYTHONPATH:</span>
-<span class="go">- C:\Users\brutus\beeware-tutorial\helloworld\windows\app\Hello World\src\python39.zip</span>
+<span class="go">- C:\Users\brutus\beeware-tutorial\helloworld\windows\app\Hello World\src\python313.zip</span>
 <span class="go">- C:\Users\brutus\beeware-tutorial\helloworld\windows\app\Hello World\src</span>
 <span class="go">- C:\Users\brutus\beeware-tutorial\helloworld\windows\app\Hello World\src\app_packages</span>
 <span class="go">- C:\Users\brutus\beeware-tutorial\helloworld\windows\app\Hello World\src\app</span>
-<span class="go">設定 argc/argv...</span>
-<span class="go">初始化 Python 執行環境...</span>
-<span class="go">執行應用程式模組：helloworld</span>
+<span class="go">Configure argc/argv...</span>
+<span class="go">Initializing Python runtime...</span>
+<span class="go">Running app module: helloworld</span>
 <span class="go">---------------------------------------------------------------------------</span>
 </code></pre></div>
 </div>
@@ -1931,30 +1924,27 @@ aria-label="頁首"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>package<span class="w"> </span>--adhoc-sign
 
-<span class="go">[helloworld] 正在簽署應用程式...</span>
+<span class="go">[helloworld] Signing app...</span>
 
-<span class="go">*************************************************************************</span>
-<span class="go">** 警告：使用臨時簽署憑證進行簽署 **</span>
-<span class="go">*************************************************************************</span>
+<span class="go">********************************************************************************</span>
+<span class="go">**                  WARNING: Signing with an ad-hoc identity                  **</span>
+<span class="go">********************************************************************************</span>
 
-<span class="go"> 此應用程式正使用臨時身分進行簽署。生成的</span>
-<span class="go">    應用程式將僅能在本電腦上執行，無法在其他人的</span>
-<span class="go">    電腦上執行。</span>
+<span class="go">  This app is being signed with an ad-hoc identity. The resulting app will run</span>
+<span class="go">  on this computer, but will not run on anyone else's computer.</span>
 
-<span class="go"> 若要產生可分發給他人的應用程式，您必須</span>
-<span class="go">    向 Apple 取得應用程式分發憑證，並</span>
-<span class="go">    在執行 'briefcase package' 時選擇與該憑證</span>
-<span class="go">    相關聯的開發者身分。</span>
+<span class="go">  To generate an app that can be distributed to others, you must obtain an</span>
+<span class="go">  application distribution certificate from Apple, and select the developer</span>
+<span class="go">  identity associated with that certificate when running 'briefcase package'.</span>
 
-<span class="go">*************************************************************************</span>
+<span class="go">********************************************************************************</span>
+<span class="go">Signing app with ad-hoc identity...</span>
+<span class="go">     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0% • 00:07</span>
 
-<span class="go">正在使用臨時簽名憑證簽署應用程式...</span>
-<span class="go"> ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0% • 00:07</span>
+<span class="go">[helloworld] Building DMG...</span>
+<span class="go">Building Hello World-0.0.1.dmg... done</span>
 
-<span class="go">[helloworld] 建立 DMG...</span>
-<span class="go">建立 dist/Hello World-0.0.1.dmg</span>
-
-<span class="go">[helloworld] 已打包 dist/Hello World-0.0.1.dmg</span>
+<span class="go">[helloworld] Packaged dist/Hello World-0.0.1.dmg</span>
 </code></pre></div>
 <p><code>dist</code> 資料夾將包含一個名為<code>Hello World-0.0.1.dmg</code> 的檔案。如果您在 Finder 中找到此文件，然後雙擊其圖標，您將安裝 DMG，為您提供 Hello World 應用程式的副本以及指向您的應用程式資料夾的鏈接，以便於安裝。將應用程式檔案拖曳到應用程式中，您就已經安裝了應用程式。將 DMG 檔案發送給朋友，他們應該能夠執行相同的操作。</p>
 <p>在此範例中，我們使用了<code>--adhoc-sign</code>選項 - 也就是說，我們使用 <em>ad hoc</em> 憑證簽署我們的應用程式 - 只能在您的電腦上使用的臨時憑證。我們這樣做是為了讓教程簡單。設定程式碼簽署身分有點繁瑣，並且只有在您打算將應用程式分發給其他人時才<code>需要</code>它們。如果我們要發布真實的應用程式供其他人使用，我們需要指定真實的憑證。</p>
@@ -1964,19 +1954,19 @@ aria-label="頁首"
 <p>根據您的 Linux 發行版，打包步驟的輸出將略有不同。如果您使用的是 Debian 派生的發行版，您將看到：</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>package
 
-<span class="go">[helloworld] 完成應用程式設定...</span>
-<span class="go">目標平台：ubuntu:jammy (Vendor base debian)</span>
-<span class="go">偵測 glibc 版本... 完成</span>
-<span class="go">目標 glibc 2.35</span>
-<span class="go">目標 Python 3.10</span>
+<span class="go">[helloworld] Finalizing application configuration...</span>
+<span class="go">Targeting ubuntu:noble (Vendor base debian)</span>
+<span class="go">Determining glibc version... done</span>
+<span class="go">Targeting glibc 2.39</span>
+<span class="go">Targeting Python3.12</span>
 
-<span class="go">[helloworld] 建立 .deb 套件...</span>
-<span class="go">寫入 Debian 套件控制檔... 完成</span>
+<span class="go">[helloworld] Building .deb package...</span>
+<span class="go">Write Debian package control file... done</span>
 
-<span class="go">dpkg-deb: 正在將套件 'helloworld' 封裝至 'helloworld-0.0.1.deb'。</span>
-<span class="go">建立 Debian 套件... 完成</span>
+<span class="go">dpkg-deb: building package 'helloworld' in 'helloworld-0.0.1.deb'.</span>
+<span class="go">Building Debian package... done</span>
 
-<span class="go">[helloworld] 已封裝 dist/helloworld_0.0.1-1~ubuntu-jammy_amd64.deb</span>
+<span class="go">[helloworld] Packaged dist/helloworld_0.0.1-1~ubuntu-noble_amd64.deb</span>
 </code></pre></div>
 <p><code>dist</code> 資料夾將包含產生的<code>.deb</code> 檔案。</p>
 <p>如果您使用的是基於 RHEL 的發行版，您將看到：</p>
@@ -2024,11 +2014,11 @@ aria-label="頁首"
 <p>如果您想為您正在使用的 Linux 發行版以外的發行版建立軟體包，Briefcase 也可以提供協助 - 但您需要安裝 Docker。</p>
 <p><a href="https://docs.docker.com/engine/install">Docker Engine</a> 的官方安裝程式可用於一系列 Unix 發行版。請遵循適合您平台的說明；但是，請確保不要以<code>無根</code>模式安裝 Docker。</p>
 <p>安裝 Docker 後，您應該能夠啟動 Linux 容器 - 例如：</p>
-<div class="highlight"><pre><span></span><code><span class="gp">$ </span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>ubuntu:22.04
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>ubuntu:24.04
 </code></pre></div>
-<p>將在 Ubuntu 22.04 Docker 容器內向您顯示 Unix 提示字元（類似<code>root@844444e31cff9:/#</code>）。鍵入 Ctrl-D 退出 Docker 並返回本機 shell。</p>
-<p>安裝 Docker 後，您可以透過傳入 Docker 映像作為參數，使用 Briefcase 為 Briefcase 支援的任何 Linux 發行版建置套件。例如，要為 Ubuntu 22.04 (Jammy) 建立 DEB 包，無論您使用什麼作業系統，都可以運行：</p>
-<div class="highlight"><pre><span></span><code><span class="gp">$ </span>briefcase<span class="w"> </span>package<span class="w"> </span>--target<span class="w"> </span>ubuntu:jammy
+<p>will show you a Unix prompt (something like <code>root@84444e31cff9:/#</code>) inside an Ubuntu 24.04 Docker container. Type Ctrl-D to exit Docker and return to your local shell.</p>
+<p>Once you've got Docker installed, you can use Briefcase to build a package for any Linux distribution that Briefcase supports by passing in a Docker image as an argument. For example, to build a DEB package for Ubuntu 24.04 (Noble), regardless of the operating system you're on, you can run:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>briefcase<span class="w"> </span>package<span class="w"> </span>--target<span class="w"> </span>ubuntu:noble
 </code></pre></div>
 <p>這將為您選擇的作業系統下載 Docker 映像，建立一個能夠運行 Briefcase 建置的容器，並在映像內建置應用程式包。完成後，<code>dist</code> 資料夾將包含目標 Linux 發行版的軟體包。</p>
 </div>

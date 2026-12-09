@@ -1705,12 +1705,12 @@ aria-label="頁首"
 <li><strong>正式名稱</strong> - 接受預設值： <code>Hello World</code> 。</li>
 <li><strong>應用程式名稱</strong> - 接受預設值： <code>helloworld</code> 。</li>
 <li><strong>封裝名稱</strong> - 如果您擁有自己的網域，請以相反的順序輸入該網域。 （例如，如果您擁有網域名稱 <code>cupcakes.com</code> ，請輸入 <code>com.cupcakes</code> 作為捆綁包）。如果您不擁有自己的網域，請接受預設捆綁包（ <code>com.example</code> ）。</li>
-<li><strong>項目名稱</strong> - 接受預設值： <code>Hello World</code> 。</li>
+<li><strong>Project Name</strong> - Accept the default value: <code>helloworld</code>.</li>
 <li><strong>描述</strong> - 接受預設值（或者，如果您想真正發揮創意，請提出您自己的描述！）</li>
 <li><strong>作者</strong> - 在此輸入您自己的姓名。</li>
 <li><strong>作者的電子郵件</strong> - 輸入您自己的電子郵件地址。這將用在設定檔、說明文字以及將應用程式提交到應用程式商店時需要電子郵件的任何地方。</li>
 <li><strong>URL</strong> - 您的應用程式的登入頁面的 URL。同樣，如果您擁有自己的網域，請輸入該網域的 URL（包括 <code>https://</code> ）。否則，只需接受預設 URL (<code>https://example.com/helloworld</code>)。該 URL 不需要實際存在（目前）；只有當您將應用程式發佈到應用程式商店時才會使用它。</li>
-<li><strong>許可證</strong> - 接受預設許可證 (BSD)。不過，這不會影響本教學的操作 - 因此，如果您對許可證選擇有特別強烈的感覺，請隨意選擇其他許可證。</li>
+<li><strong>Project License</strong> - Accept the default license (BSD 3-Clause). This won't affect anything about the operation of the tutorial, though - so if you have particularly strong feelings about license choice, feel free to choose another license.</li>
 </ul>
 <p>然後，Briefcase 將產生一個專案框架供您使用。如果您到目前為止已經遵循了本教學，並接受了所描述的預設設置，您的資料夾應該類似於：</p>
 <div class="highlight"><pre><span></span><code>beeware-tutorial/
@@ -1720,18 +1720,16 @@ aria-label="頁首"
     ├── CHANGELOG
     ├── LICENSE
     ├── pyproject.toml
-    ├── README.rst
+    ├── README.md
     ├── src/
     │   └── helloworld/
-    │ ├── app.py
-    │ ├── __init__.py
-    │ ├── __main__.py
-    │ └── resources/
-    │ └── README
+    │       ├── app.py
+    │       ├── __init__.py
+    │       └── __main__.py
     └── tests/
         ├── helloworld.py
- ├── __init__.py
- └── test_app.py
+        ├── __init__.py
+        └── test_app.py
 </code></pre></div>
 <p>這個框架實際上是一個功能齊全的應用程式，無需添加任何其他內容。 <code>src</code> 資料夾包含應用程式的所有程式碼， <code>tests</code> 資料夾包含初始測試套件， <code>pyproject.toml</code> 檔案描述如何打包應用程式以進行分發。如果您在編輯器中開啟 <code>pyproject.toml</code> ，您將看到剛剛提供給 <code>Briefcase</code> 的設定詳細資訊。</p>
 <p>現在我們有了一個未打包的應用程式，我們可以使用 Briefcase 來運行該應用程式。</p>
@@ -1743,14 +1741,14 @@ aria-label="頁首"
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>helloworld
 <span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev
 
-<span class="go">[helloworld] 正在啟動開發環境...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">建立虛擬環境 (dev.cpython-313-darwin)... 完成</span>
+<span class="go">Creating virtual environment (venv-dev.cpython-313-darwin)... done</span>
 
-<span class="go">[hello-world] 安裝所需套件...</span>
+<span class="go">[helloworld] Installing requirements...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] 啟動開發模式...</span>
+<span class="go">[helloworld] Starting in dev mode...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 </div>
@@ -1758,14 +1756,14 @@ aria-label="頁首"
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>helloworld
 <span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev
 
-<span class="go">[helloworld] 正在啟動 dev 環境...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">建立虛擬環境 (dev.cpython-313-x86_64-linux-gnu)... 完成</span>
+<span class="go">Creating virtual environment (venv-dev.cpython-313-x86_64-linux-gnu)... done</span>
 
-<span class="go">[hello-world] 安裝所需套件...</span>
+<span class="go">[helloworld] Installing requirements...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] 啟動開發模式...</span>
+<span class="go">[helloworld] Starting in dev mode...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 </div>
@@ -1773,14 +1771,14 @@ aria-label="頁首"
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span><span class="k">cd</span> helloworld
 <span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase dev
 
-<span class="go">[helloworld] 正在啟用開發環境...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">建立虛擬環境 (dev.cp313-win_amd64)... 完成</span>
+<span class="go">Creating virtual environment (venv-dev.cp313-win_amd64)... done</span>
 
-<span class="go">[hello-world] 安裝所需套件...</span>
+<span class="go">[helloworld] Installing requirements...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] 啟動開發模式...</span>
+<span class="go">[helloworld] Starting in dev mode...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 </div>

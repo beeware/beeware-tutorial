@@ -1684,28 +1684,28 @@ aria-label="En-tête"
 <p>La bibliothèque standard de Python contient tous les outils dont vous avez besoin pour accéder à une API. Cependant, les API intégrées sont de très bas niveau. Ce sont de bonnes implémentations du protocole HTTP, mais elles exigent de l'utilisateur qu'il gère de nombreux détails de bas niveau, comme la redirection d'URL, les sessions, l'authentification et l'encodage des données utiles. En tant qu'"utilisateur de navigateur normal", vous avez probablement l'habitude de considérer ces détails comme allant de soi, puisque le navigateur les gère pour vous.</p>
 <p>C'est pourquoi des développeurs ont créé des bibliothèques tierces qui encapsulent les API intégrées et proposent une API plus simple, plus proche de l'expérience quotidienne des utilisateurs de navigateurs. Nous allons utiliser l'une de ces bibliothèques — une bibliothèque appelée <a href="https://httpx2.pydantic.dev/"><code>httpx2</code></a> — pour accéder à une API simple.</p>
 <p>Ajoutons un appel API <code>httpx2</code> à notre application. Tout d’abord, comme pour <code>faker</code> à l’<a href="../tutorial-7/">étape précédente</a>, nous devons indiquer à Briefcase d’installer <code>httpx2</code> lors de la compilation de notre application. Modifiez le paramètre <code>requires</code> dans notre <code>pyproject.toml</code> afin d’y inclure cette nouvelle dépendance :</p>
-<div class="highlight"><pre><span></span><code><span class="n">requires</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">"faker"</span><span class="p">,</span>
-    <span class="s2">"httpx2"</span><span class="p">,</span>
+<div class="highlight"><pre><span></span><code><span class="n">requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"faker"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"httpx2"</span><span class="p">,</span>
 <span class="p">]</span>
 </code></pre></div>
 <p>Ajoutez une directive d'importation au début du bloc <code>app.py</code> pour importer <code>httpx2</code> :</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">httpx2</span>
 </code></pre></div>
 <p>Puis modifiez le callback <code>say_hello()</code> pour qu'il ressemble à ceci :</p>
-<div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">say_hello</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">)</span> <span class="p">:</span>
-    <span class="n">fake</span> <span class="o">=</span> <span class="n">faker</span><span class="o">.</span><span class="n">Faker</span><span class="p">()</span>
-    <span class="k">with</span> <span class="n">httpx2</span><span class="o">.</span><span class="n">Client</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span> <span class="p">:</span>
-        <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"https://tutorial.beeware.org/tutorial/message.json"</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">say_hello</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">):</span>
+        <span class="n">fake</span> <span class="o">=</span> <span class="n">faker</span><span class="o">.</span><span class="n">Faker</span><span class="p">()</span>
+        <span class="k">with</span> <span class="n">httpx2</span><span class="o">.</span><span class="n">Client</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+            <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"https://tutorial.beeware.org/tutorial/message.json"</span><span class="p">)</span>
 
-    <span class="n">payload</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+        <span class="n">payload</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
 
-    <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
-  <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
-    <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
-    <span class="sa">f</span><span class="s2">"Un message de </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2"> : </span><span class="si">{</span><span class="n">payload</span><span class="p">[</span><span class="s1">'body'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
-  <span class="p">)</span>
-  <span class="p">)</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
+            <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
+                <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
+                <span class="sa">f</span><span class="s2">"A message from </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">payload</span><span class="p">[</span><span class="s1">'body'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
 </code></pre></div>
 <p>Ceci modifiera le callback <code>say_hello()</code> de telle sorte que lorsqu'il est invoqué, il le fera :</p>
 <ul>
@@ -1720,9 +1720,12 @@ aria-label="En-tête"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev<span class="w"> </span>-r
 
-<span class="go">[helloworld] Installation des dépendances...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">[helloworld] Démarrage en mode dev...</span>
+
+<span class="go">[helloworld] Installing requirements...</span>
+<span class="go">...</span>
+<span class="go">[helloworld] Starting in dev mode...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>Lorsque vous entrez un nom et que vous appuyez sur le bouton, une boîte de dialogue doit s'afficher :</p>
@@ -1734,9 +1737,12 @@ aria-label="En-tête"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev<span class="w"> </span>-r
 
-<span class="go">[helloworld] Installation des dépendances...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">[helloworld] Démarrage en mode dev...</span>
+
+<span class="go">[helloworld] Installing requirements...</span>
+<span class="go">...</span>
+<span class="go">[helloworld] Starting in dev mode...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>Lorsque vous entrez un nom et que vous appuyez sur le bouton, une boîte de dialogue doit s'afficher :</p>
@@ -1748,9 +1754,12 @@ aria-label="En-tête"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase dev -r
 
-<span class="go">[helloworld] Installation des dépendances...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">[helloworld] Démarrage en mode dev...</span>
+
+<span class="go">[helloworld] Installing requirements...</span>
+<span class="go">...</span>
+<span class="go">[helloworld] Starting in dev mode...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>Lorsque vous entrez un nom et que vous appuyez sur le bouton, une boîte de dialogue doit s'afficher :</p>
@@ -1790,19 +1799,21 @@ aria-label="En-tête"
 <p>En Python, la programmation asynchrone est implémentée à l'aide des mots-clés <code>async</code> et <code>await</code>, et du module <a href="https://docs.python.org/3/library/asyncio.html">asyncio</a> dans la bibliothèque standard. Le mot-clé <code>async</code> nous permet de déclarer qu'une fonction est une co-routine asynchrone. Le mot-clé <code>await</code> permet de déclarer qu'il existe une opportunité de changer de contexte vers une autre co-routine. Le module `asyncio](<a href="https://docs.python.org/3/library/asyncio.html">https://docs.python.org/3/library/asyncio.html</a>) fournit d'autres outils et primitives utiles pour le codage asynchrone.</p>
 <h2 id="rendre-le-didacticiel-asynchrone">Rendre le didacticiel asynchrone<a class="headerlink" href="#rendre-le-didacticiel-asynchrone" title="Permanent link">&para;</a></h2>
 <p>Pour rendre notre tutoriel asynchrone, modifiez le gestionnaire d'événement <code>say_hello()</code> pour qu'il ressemble à ceci :</p>
-<div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">say_hello</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">)</span> <span class="p">:</span>
-    <span class="n">fake</span> <span class="o">=</span> <span class="n">faker</span><span class="o">.</span><span class="n">Faker</span><span class="p">()</span>
-    <span class="k">async</span> <span class="k">with</span> <span class="n">httpx2</span><span class="o">.</span><span class="n">AsyncClient</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span> <span class="p">:</span>
-    <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"https://jsonplaceholder.typicode.com/posts/42"</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">say_hello</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">):</span>
+        <span class="n">fake</span> <span class="o">=</span> <span class="n">faker</span><span class="o">.</span><span class="n">Faker</span><span class="p">()</span>
+        <span class="k">async</span> <span class="k">with</span> <span class="n">httpx2</span><span class="o">.</span><span class="n">AsyncClient</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+            <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+                <span class="s2">"https://tutorial.beeware.org/tutorial/message.json"</span>
+            <span class="p">)</span>
 
-    <span class="n">payload</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+        <span class="n">payload</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
 
-    <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
- <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
- <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
- <span class="sa">f</span><span class="s2">"Un message de </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2"> : </span><span class="si">{</span><span class="n">payload</span><span class="p">[</span><span class="s1">'body'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
- <span class="p">)</span>
-    <span class="p">)</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
+            <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
+                <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
+                <span class="sa">f</span><span class="s2">"A message from </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">payload</span><span class="p">[</span><span class="s1">'body'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
 </code></pre></div>
 <div class="admonition">
 <p class="admonition-title">Erreurs SSL sur Android</p>
@@ -1820,7 +1831,7 @@ aria-label="En-tête"
 <li>Le gestionnaire de contexte utilisé pour créer le client est marqué comme <code>async</code>. Cela indique à Python qu'il y a une opportunité de relâcher le contrôle lorsque le gestionnaire de contexte est entré et sorti.</li>
 <li>L'appel <code>get</code> est fait avec un mot-clé <code>await</code>. Cela indique à l'application que pendant que nous attendons la réponse du réseau, l'application peut laisser le contrôle à la boucle d'événements. Nous avons déjà vu ce mot-clé auparavant - nous utilisons également <code>await</code> lors de l'affichage de la boîte de dialogue. La raison de cette utilisation est la même que pour la requête HTTP - nous devons dire à l'application que pendant que la boîte de dialogue est affichée, et que nous attendons que l'utilisateur appuie sur un bouton, il est acceptable de redonner le contrôle à la boucle d'événements.</li>
 </ol>
-<p>Il est également important de noter que le gestionnaire lui-même est défini comme <code>async def</code>, plutôt que comme <code>def</code>. Cela indique à Python que la méthode est une coroutine asynchrone. Nous avons fait ce changement dans le Tutoriel 3 lorsque nous avons ajouté la boîte de dialogue. Vous ne pouvez utiliser les instructions <code>await</code> qu'à l'intérieur d'une méthode déclarée comme <code>async def</code>.</p>
+<p>It's also important to note that the handler itself is defined as <code>async def</code>, rather than just <code>def</code>. This tells Python that the method is an asynchronous coroutine. We made this change back in <a href="../tutorial-4/">Tutorial 4</a> when we added the dialog box. You can only use <code>await</code> statements inside a method that is declared as <code>async def</code>.</p>
 <p>Toga vous permet d'utiliser des méthodes normales ou des co-programmes asynchrones en tant que gestionnaires ; Toga gère tout en coulisses pour s'assurer que le gestionnaire est invoqué ou attendu selon les besoins.</p>
 <p>Si vous sauvegardez ces changements et relancez l'application en mode développement, il n'y aura pas de changements évidents dans l'application. Cependant, lorsque vous cliquez sur le bouton pour déclencher le dialogue, vous pouvez remarquer un certain nombre d'améliorations subtiles :</p>
 <ul>

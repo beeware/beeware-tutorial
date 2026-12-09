@@ -1636,80 +1636,92 @@ aria-label="Intestazione"
 <h2 id="esecuzione-della-suite-di-test">Esecuzione della suite di test<a class="headerlink" href="#esecuzione-della-suite-di-test" title="Permanent link">&para;</a></h2>
 <p>Si scopre che il nostro progetto ha già una suite di test! Quando abbiamo generato il nostro progetto, sono state generate due directory di primo livello: <code>src</code> e <code>tests</code>. La cartella <code>src</code> contiene il codice della nostra applicazione; la cartella <code>tests</code> contiene la nostra suite di test. All'interno della cartella <code>tests</code> c'è un file chiamato <code>test_app.py</code> con il seguente contenuto:</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_first</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">"""Un primo test per l'app"""</span>
+<span class="w">    </span><span class="sd">"""An initial test for the app."""</span>
     <span class="k">assert</span> <span class="mi">1</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">==</span> <span class="mi">2</span>
 </code></pre></div>
 <p>Questo è un <a href="https://pytest.org">Pytest</a> <em>caso di test</em> - un blocco di codice che può essere eseguito per verificare un comportamento dell'applicazione. In questo caso, il test è un segnaposto e non verifica nulla della nostra applicazione, ma è un test che possiamo eseguire.</p>
-<p>Possiamo eseguire questa suite di test usando l'opzione <code>--test</code> di <code>briefcase dev</code>. Poiché è la prima volta che si eseguono dei test, è necessario inserire anche l'opzione <code>-r</code> per assicurarsi che anche i requisiti dei test siano installati:</p>
+<p>We can run this test suite using the <code>--test</code> option to <code>briefcase dev</code>. The development environment that Briefcase creates includes the app's test requirements (such as <code>pytest</code>), so they were installed the first time you ran <code>briefcase dev</code>. However, if you've changed your test requirements since then, you'll need to pass in the <code>-r</code> option to ensure that the development environment is updated. We'll include <code>-r</code> here to be safe:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">macOS</label><label for="__tabbed_1_2">Linux</label><label for="__tabbed_1_3">Windows</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev<span class="w"> </span>--test<span class="w"> </span>-r
 
-<span class="go">[helloworld] Installazione dei prerequisiti...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">Installazione dei prerequisiti di sviluppo... completata</span>
 
-<span class="go">[helloworld] Esecuzione della suite di test nell'ambiente di sviluppo...</span>
+<span class="go">[helloworld] Installing requirements...</span>
+<span class="go">...</span>
+<span class="go">Installing dev requirements... done</span>
+
+<span class="go">[helloworld] Running test suite in dev environment...</span>
 <span class="go">===========================================================================</span>
-<span class="go">============================= inizio sessione di test ==============================</span>
-<span class="go">piattaforma darwin -- Python 3.11.0, pytest-7.2.0, pluggy-1.0.0 -- /Users/brutus/beeware-tutorial/beeware-venv/bin/python3.11</span>
+<span class="go">============================= test session starts ==============================</span>
+<span class="go">platform darwin -- Python 3.13.11, pytest-9.2.0, pluggy-1.7.0 -- /Users/brutus/beeware-tutorial/helloworld/.briefcase/helloworld/venv-dev.cpython-313-darwin/bin/python</span>
 <span class="go">cachedir: /var/folders/b_/khqk71xd45d049kxc_59ltp80000gn/T/.pytest_cache</span>
-<span class="go">rootdir: /Users/brutus</span>
-<span class="go">plugins: anyio-3.6.2</span>
-<span class="go">raccolta in corso... 1 elemento raccolto</span>
+<span class="go">rootdir: /Users/brutus/beeware-tutorial/helloworld</span>
+<span class="go">configfile: pyproject.toml</span>
+<span class="go">plugins: Faker-40.69.0, anyio-4.16.0</span>
+<span class="go">collecting ... collected 1 item</span>
 
-<span class="go">tests/test_app.py::test_first SUPERATO [100%]</span>
+<span class="go">tests/test_app.py::test_first PASSED                                     [100%]</span>
 
-<span class="go">============================== 1 superato in 0,01 s ===============================</span>
+<span class="go">============================== 1 passed in 0.05s ===============================</span>
+
+<span class="go">[helloworld] Test suite passed!</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev<span class="w"> </span>--test<span class="w"> </span>-r
 
-<span class="go">[helloworld] Installazione dei requisiti...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">Installazione dei requisiti di sviluppo... completata</span>
 
-<span class="go">[helloworld] Esecuzione della suite di test nell'ambiente di sviluppo...</span>
+<span class="go">[helloworld] Installing requirements...</span>
+<span class="go">...</span>
+<span class="go">Installing dev requirements... done</span>
+
+<span class="go">[helloworld] Running test suite in dev environment...</span>
 <span class="go">===========================================================================</span>
-<span class="go">============================= inizio sessione di test ==============================</span>
-<span class="go">piattaforma linux -- Python 3.11.0</span>
-<span class="go">pytest==7.2.0</span>
-<span class="go">py==1.11.0</span>
-<span class="go">pluggy==1.0.0</span>
+<span class="go">============================= test session starts ==============================</span>
+<span class="go">platform linux -- Python 3.13.11, pytest-9.2.0, pluggy-1.7.0 -- /home/brutus/beeware-tutorial/helloworld/.briefcase/helloworld/venv-dev.cpython-313-x86_64-linux-gnu/bin/python</span>
 <span class="go">cachedir: /tmp/.pytest_cache</span>
-<span class="go">rootdir: /home/brutus</span>
-<span class="go">plugins: anyio-3.6.2</span>
-<span class="go">raccolta in corso... 1 elemento raccolto</span>
+<span class="go">rootdir: /home/brutus/beeware-tutorial/helloworld</span>
+<span class="go">configfile: pyproject.toml</span>
+<span class="go">plugins: Faker-40.69.0, anyio-4.16.0</span>
+<span class="go">collecting ... collected 1 item</span>
 
-<span class="go">tests/test_app.py::test_first SUPERATO [100%]</span>
+<span class="go">tests/test_app.py::test_first PASSED                                     [100%]</span>
 
-<span class="go">============================== 1 superato in 0,01 s ===============================</span>
+<span class="go">============================== 1 passed in 0.05s ===============================</span>
+
+<span class="go">[helloworld] Test suite passed!</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase dev --test -r
 
-<span class="go">[helloworld] Installazione dei prerequisiti...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">Installazione dei prerequisiti di sviluppo... completata</span>
 
-<span class="go">[helloworld] Esecuzione della suite di test nell'ambiente di sviluppo...</span>
+<span class="go">[helloworld] Installing requirements...</span>
+<span class="go">...</span>
+<span class="go">Installing dev requirements... done</span>
+
+<span class="go">[helloworld] Running test suite in dev environment...</span>
 <span class="go">===========================================================================</span>
-<span class="go">============================= Inizio della sessione di test ==============================</span>
-<span class="go">piattaforma win32 -- Python 3.11.0</span>
-<span class="go">pytest==7.2.0</span>
-<span class="go">py==1.11.0</span>
-<span class="go">pluggy==1.0.0</span>
+<span class="go">============================= test session starts ==============================</span>
+<span class="go">platform win32 -- Python 3.13.11, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\brutus\beeware-tutorial\helloworld\.briefcase\helloworld\venv-dev.cp313-win_amd64\Scripts\python.exe</span>
 <span class="go">cachedir: C:\Users\brutus\AppData\Local\Temp\.pytest_cache</span>
-<span class="go">rootdir: C:\Users\brutus</span>
-<span class="go">plugins: anyio-3.6.2</span>
-<span class="go">raccolta in corso... 1 elemento raccolto</span>
+<span class="go">rootdir: C:\Users\brutus\beeware-tutorial\helloworld</span>
+<span class="go">configfile: pyproject.toml</span>
+<span class="go">plugins: Faker-40.69.0, anyio-4.16.0</span>
+<span class="go">collecting ... collected 1 item</span>
 
-<span class="go">tests/test_app.py::test_first SUPERATO [100%]</span>
+<span class="go">tests/test_app.py::test_first PASSED                                     [100%]</span>
 
-<span class="go">============================== 1 superato in 0,01 s ===============================</span>
+<span class="go">============================== 1 passed in 0.05s ===============================</span>
+
+<span class="go">[helloworld] Test suite passed!</span>
 </code></pre></div>
 </div>
 </div>
@@ -1731,52 +1743,64 @@ aria-label="Intestazione"
  <span class="k">assert</span> <span class="n">greeting</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"Ciao, sconosciuto"</span>
 </code></pre></div>
 <p>Questo definisce due nuovi test, che verificano i due comportamenti che ci aspettiamo di vedere: l'output quando viene fornito un nome e l'output quando il nome è vuoto.</p>
-<p>Ora possiamo eseguire nuovamente la suite di test. Questa volta non è necessario fornire l'opzione <code>-r</code>, poiché i requisiti per i test sono già stati installati; è sufficiente usare l'opzione <code>--test</code>:</p>
+<p>We can now re-run the test suite. This time, we don't need to provide the <code>-r</code> option, as the test requirements have already been installed; we only need to use the <code>--test</code> option:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">macOS</label><label for="__tabbed_2_2">Linux</label><label for="__tabbed_2_3">Windows</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev<span class="w"> </span>--test
 
-<span class="go">[helloworld] Esecuzione della suite di test nell'ambiente di sviluppo...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
+
+<span class="go">[helloworld] Running test suite in dev environment...</span>
 <span class="go">===========================================================================</span>
-<span class="go">============================= Inizio della sessione di test ==============================</span>
+<span class="go">============================= test session starts ==============================</span>
 <span class="go">...</span>
-<span class="go">raccolta in corso... 2 elementi raccolti</span>
+<span class="go">collecting ... collected 2 items</span>
 
-<span class="go">tests/test_app.py::test_name SUPERATO [ 50%]</span>
-<span class="go">tests/test_app.py::test_empty SUPERATO [100%]</span>
+<span class="go">tests/test_app.py::test_name PASSED                                      [ 50%]</span>
+<span class="go">tests/test_app.py::test_empty PASSED                                     [100%]</span>
 
-<span class="go">============================== 2 superati in 0,11 s ===============================</span>
+<span class="go">============================== 2 passed in 0.11s ===============================</span>
+
+<span class="go">[helloworld] Test suite passed!</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev<span class="w"> </span>--test
 
-<span class="go">[helloworld] Esecuzione della suite di test nell'ambiente di sviluppo...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
+
+<span class="go">[helloworld] Running test suite in dev environment...</span>
 <span class="go">===========================================================================</span>
-<span class="go">============================= Inizio della sessione di test ==============================</span>
+<span class="go">============================= test session starts ==============================</span>
 <span class="go">...</span>
-<span class="go">raccolta in corso... 2 elementi raccolti</span>
+<span class="go">collecting ... collected 2 items</span>
 
-<span class="go">tests/test_app.py::test_name SUPERATO [ 50%]</span>
-<span class="go">tests/test_app.py::test_empty SUPERATO [100%]</span>
+<span class="go">tests/test_app.py::test_name PASSED                                      [ 50%]</span>
+<span class="go">tests/test_app.py::test_empty PASSED                                     [100%]</span>
 
-<span class="go">============================== 2 superati in 0,11 s ===============================</span>
+<span class="go">============================== 2 passed in 0.11s ===============================</span>
+
+<span class="go">[helloworld] Test suite passed!</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase dev --test
 
-<span class="go">[helloworld] Esecuzione della suite di test nell'ambiente di sviluppo...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
+
+<span class="go">[helloworld] Running test suite in dev environment...</span>
 <span class="go">===========================================================================</span>
-<span class="go">============================= Inizio della sessione di test ==============================</span>
+<span class="go">============================= test session starts ==============================</span>
 <span class="go">...</span>
-<span class="go">raccolta in corso... 2 elementi raccolti</span>
+<span class="go">collecting ... collected 2 items</span>
 
-<span class="go">tests/test_app.py::test_name SUPERATO [ 50%]</span>
-<span class="go">tests/test_app.py::test_empty SUPERATO [100%]</span>
+<span class="go">tests/test_app.py::test_name PASSED                                      [ 50%]</span>
+<span class="go">tests/test_app.py::test_empty PASSED                                     [100%]</span>
 
-<span class="go">============================== 2 superati in 0,11 s ===============================</span>
+<span class="go">============================== 2 passed in 0.11s ===============================</span>
+
+<span class="go">[helloworld] Test suite passed!</span>
 </code></pre></div>
 </div>
 </div>
@@ -1795,93 +1819,115 @@ aria-label="Intestazione"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev<span class="w"> </span>--test
 
-<span class="go">[helloworld] Esecuzione della suite di test nell'ambiente di sviluppo...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
+
+<span class="go">[helloworld] Running test suite in dev environment...</span>
 <span class="go">===========================================================================</span>
-<span class="go">============================= Inizio della sessione di test ==============================</span>
+<span class="go">============================= test session starts ==============================</span>
 <span class="go">...</span>
-<span class="go">raccolta in corso... 3 elementi raccolti</span>
+<span class="go">collecting ... collected 3 items</span>
 
-<span class="go">tests/test_app.py::test_name SUPERATO [ 33%]</span>
-<span class="go">tests/test_app.py::test_empty SUPERATO [ 66%]</span>
-<span class="go">tests/test_app.py::test_brutus FALLITO [100%]</span>
+<span class="go">tests/test_app.py::test_name PASSED                                      [ 33%]</span>
+<span class="go">tests/test_app.py::test_empty PASSED                                     [ 66%]</span>
+<span class="go">tests/test_app.py::test_brutus FAILED                                    [100%]</span>
 
-<span class="go">=================================== ERRORI ===================================</span>
+<span class="go">=================================== FAILURES ===================================</span>
 <span class="go">_________________________________ test_brutus __________________________________</span>
 
 <span class="go">    def test_brutus():</span>
-<span class="go"> """Se il nome è Brutus, viene fornito un saluto speciale"""</span>
+<span class="go">        """If the name is Brutus, a special greeting is provided"""</span>
 
-<span class="go">&gt; assert greeting("Brutus") == "BeeWare the IDEs of Python!"</span>
-<span class="go">E AssertionError: assert 'Hello, Brutus' == 'BeeWare the IDEs of Python!'</span>
-<span class="go">E - BeeWare the IDEs of Python!</span>
-<span class="go">E + Ciao, Brutus</span>
+<span class="go">&gt;       assert greeting("Brutus") == "BeeWare the IDEs of Python!"</span>
+<span class="go">E       AssertionError: assert 'Hello, Brutus' == 'BeeWare the IDEs of Python!'</span>
+<span class="go">E</span>
+<span class="go">E         - BeeWare the IDEs of Python!</span>
+<span class="go">E         + Hello, Brutus</span>
 
 <span class="go">tests/test_app.py:19: AssertionError</span>
-<span class="go">=========================== breve riepilogo dei test ============================</span>
-<span class="go">FALLITO tests/test_app.py::test_brutus - AssertionError: assert 'Ciao, Brutus...</span>
-<span class="go">========================= 1 fallito, 2 superati in 0,14 s ==========================</span>
+<span class="go">=========================== short test summary info ============================</span>
+<span class="go">FAILED tests/test_app.py::test_brutus - AssertionError: assert 'Hello, Brutus' == 'BeeWare the IDEs of Python!'</span>
+
+<span class="go">  - BeeWare the IDEs of Python!</span>
+<span class="go">  + Hello, Brutus</span>
+<span class="go">========================= 1 failed, 2 passed in 0.15s ==========================</span>
+
+<span class="go">[helloworld] Test suite failed! (return code 1)</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev<span class="w"> </span>--test
 
-<span class="go">[helloworld] Esecuzione della suite di test nell'ambiente di sviluppo...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
+
+<span class="go">[helloworld] Running test suite in dev environment...</span>
 <span class="go">===========================================================================</span>
-<span class="go">============================= Inizio della sessione di test ==============================</span>
+<span class="go">============================= test session starts ==============================</span>
 <span class="go">...</span>
-<span class="go">raccolta in corso... 3 elementi raccolti</span>
+<span class="go">collecting ... collected 3 items</span>
 
-<span class="go">tests/test_app.py::test_name SUPERATO [ 33%]</span>
-<span class="go">tests/test_app.py::test_empty SUPERATO [ 66%]</span>
-<span class="go">tests/test_app.py::test_brutus FALLITO [100%]</span>
+<span class="go">tests/test_app.py::test_name PASSED                                      [ 33%]</span>
+<span class="go">tests/test_app.py::test_empty PASSED                                     [ 66%]</span>
+<span class="go">tests/test_app.py::test_brutus FAILED                                    [100%]</span>
 
-<span class="go">=================================== ERRORI ===================================</span>
+<span class="go">=================================== FAILURES ===================================</span>
 <span class="go">_________________________________ test_brutus __________________________________</span>
 
-<span class="go"> def test_brutus():</span>
-<span class="go"> """Se il nome è Brutus, fornire un saluto speciale"""</span>
+<span class="go">    def test_brutus():</span>
+<span class="go">        """If the name is Brutus, a special greeting is provided"""</span>
 
-<span class="go">&gt; assert greeting("Brutus") == "BeeWare the IDEs of Python!"</span>
-<span class="go">E AssertionError: assert 'Hello, Brutus' == 'BeeWare the IDEs of Python!'</span>
-<span class="go">E - BeeWare the IDEs of Python!</span>
-<span class="go">E + Hello, Brutus</span>
+<span class="go">&gt;       assert greeting("Brutus") == "BeeWare the IDEs of Python!"</span>
+<span class="go">E       AssertionError: assert 'Hello, Brutus' == 'BeeWare the IDEs of Python!'</span>
+<span class="go">E</span>
+<span class="go">E         - BeeWare the IDEs of Python!</span>
+<span class="go">E         + Hello, Brutus</span>
 
 <span class="go">tests/test_app.py:19: AssertionError</span>
-<span class="go">=========================== breve riepilogo dei test ============================</span>
-<span class="go">FALLITO tests/test_app.py::test_brutus - AssertionError: assert 'Ciao, Brutus...</span>
-<span class="go">========================= 1 fallito, 2 superati in 0,14 s ==========================</span>
+<span class="go">=========================== short test summary info ============================</span>
+<span class="go">FAILED tests/test_app.py::test_brutus - AssertionError: assert 'Hello, Brutus' == 'BeeWare the IDEs of Python!'</span>
 
-<span class="go">============================== 2 superati in 0,11 s ===============================</span>
+<span class="go">  - BeeWare the IDEs of Python!</span>
+<span class="go">  + Hello, Brutus</span>
+<span class="go">========================= 1 failed, 2 passed in 0.15s ==========================</span>
+
+<span class="go">[helloworld] Test suite failed! (return code 1)</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase dev --test
 
-<span class="go">[helloworld] Esecuzione della suite di test nell'ambiente di sviluppo...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
+
+<span class="go">[helloworld] Running test suite in dev environment...</span>
 <span class="go">===========================================================================</span>
-<span class="go">============================= Inizio della sessione di test ==============================</span>
+<span class="go">============================= test session starts ==============================</span>
 <span class="go">...</span>
-<span class="go">raccolta in corso... 3 elementi raccolti</span>
+<span class="go">collecting ... collected 3 items</span>
 
-<span class="go">tests/test_app.py::test_name SUPERATO [ 33%]</span>
-<span class="go">tests/test_app.py::test_empty SUPERATO [ 66%]</span>
-<span class="go">tests/test_app.py::test_brutus FALLITO [100%]</span>
+<span class="go">tests/test_app.py::test_name PASSED                                      [ 33%]</span>
+<span class="go">tests/test_app.py::test_empty PASSED                                     [ 66%]</span>
+<span class="go">tests/test_app.py::test_brutus FAILED                                    [100%]</span>
 
-<span class="go">=================================== ERRORI ===================================</span>
+<span class="go">=================================== FAILURES ===================================</span>
 <span class="go">_________________________________ test_brutus __________________________________</span>
 
 <span class="go">    def test_brutus():</span>
-<span class="go"> """Se il nome è Brutus, fornire un saluto speciale"""</span>
+<span class="go">        """If the name is Brutus, a special greeting is provided"""</span>
 
-<span class="gp">&gt;</span> assert greeting(<span class="s2">"Brutus"</span>) == <span class="s2">"BeeWare the IDEs of Python!"</span>
-<span class="go">E AssertionError: assert 'Hello, Brutus' == 'BeeWare the IDEs of Python!'</span>
-<span class="go">E - BeeWare the IDEs of Python!</span>
-<span class="go">E + Ciao, Brutus</span>
+<span class="gp">&gt;</span>       assert greeting(<span class="s2">"Brutus"</span>) == <span class="s2">"BeeWare the IDEs of Python!"</span>
+<span class="go">E       AssertionError: assert 'Hello, Brutus' == 'BeeWare the IDEs of Python!'</span>
+<span class="go">E</span>
+<span class="go">E         - BeeWare the IDEs of Python!</span>
+<span class="go">E         + Hello, Brutus</span>
 
 <span class="go">tests/test_app.py:19: AssertionError</span>
-<span class="go">=========================== breve riepilogo dei test ============================</span>
-<span class="go">FALLITO tests/test_app.py::test_brutus - AssertionError: assert 'Ciao, Brutus...</span>
-<span class="go">========================= 1 fallito, 2 superati in 0,14 s ==========================</span>
+<span class="go">=========================== short test summary info ============================</span>
+<span class="go">FAILED tests/test_app.py::test_brutus - AssertionError: assert 'Hello, Brutus' == 'BeeWare the IDEs of Python!'</span>
+
+<span class="go">  - BeeWare the IDEs of Python!</span>
+<span class="go">  + Hello, Brutus</span>
+<span class="go">========================= 1 failed, 2 passed in 0.15s ==========================</span>
+
+<span class="go">[helloworld] Test suite failed! (return code 1)</span>
 </code></pre></div>
 </div>
 </div>
@@ -1902,49 +1948,61 @@ aria-label="Intestazione"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev<span class="w"> </span>--test
 
-<span class="go">[helloworld] Esecuzione della suite di test nell'ambiente di sviluppo...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
+
+<span class="go">[helloworld] Running test suite in dev environment...</span>
 <span class="go">===========================================================================</span>
-<span class="go">============================= Inizio della sessione di test ==============================</span>
+<span class="go">============================= test session starts ==============================</span>
 <span class="go">...</span>
-<span class="go">raccolta in corso... 3 elementi raccolti</span>
+<span class="go">collecting ... collected 3 items</span>
 
-<span class="go">tests/test_app.py::test_name SUPERATO [ 33%]</span>
-<span class="go">tests/test_app.py::test_empty SUPERATO [ 66%]</span>
-<span class="go">tests/test_app.py::test_brutus SUPERATO [100%]</span>
+<span class="go">tests/test_app.py::test_name PASSED                                      [ 33%]</span>
+<span class="go">tests/test_app.py::test_empty PASSED                                     [ 66%]</span>
+<span class="go">tests/test_app.py::test_brutus PASSED                                    [100%]</span>
 
-<span class="go">============================== 3 superati in 0,15 s ===============================</span>
+<span class="go">============================== 3 passed in 0.15s ===============================</span>
+
+<span class="go">[helloworld] Test suite passed!</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev<span class="w"> </span>--test
 
-<span class="go">[helloworld] Esecuzione della suite di test nell'ambiente di sviluppo...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
+
+<span class="go">[helloworld] Running test suite in dev environment...</span>
 <span class="go">===========================================================================</span>
-<span class="go">============================= Inizio della sessione di test ==============================</span>
+<span class="go">============================= test session starts ==============================</span>
 <span class="go">...</span>
-<span class="go">raccolta in corso... 3 elementi raccolti</span>
+<span class="go">collecting ... collected 3 items</span>
 
-<span class="go">tests/test_app.py::test_name SUPERATO [ 33%]</span>
-<span class="go">tests/test_app.py::test_empty SUPERATO [ 66%]</span>
-<span class="go">tests/test_app.py::test_brutus SUPERATO [100%]</span>
+<span class="go">tests/test_app.py::test_name PASSED                                      [ 33%]</span>
+<span class="go">tests/test_app.py::test_empty PASSED                                     [ 66%]</span>
+<span class="go">tests/test_app.py::test_brutus PASSED                                    [100%]</span>
 
-<span class="go">============================== 3 superati in 0,15 s ===============================</span>
+<span class="go">============================== 3 passed in 0.15s ===============================</span>
+
+<span class="go">[helloworld] Test suite passed!</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase dev --test
 
-<span class="go">[helloworld] Esecuzione della suite di test nell'ambiente di sviluppo...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
+
+<span class="go">[helloworld] Running test suite in dev environment...</span>
 <span class="go">===========================================================================</span>
-<span class="go">============================= Inizio della sessione di test ==============================</span>
+<span class="go">============================= test session starts ==============================</span>
 <span class="go">...</span>
-<span class="go">raccolta in corso... 3 elementi raccolti</span>
+<span class="go">collecting ... collected 3 items</span>
 
-<span class="go">tests/test_app.py::test_name SUPERATO [ 33%]</span>
-<span class="go">tests/test_app.py::test_empty SUPERATO [ 66%]</span>
-<span class="go">tests/test_app.py::test_brutus SUPERATO [100%]</span>
+<span class="go">tests/test_app.py::test_name PASSED                                      [ 33%]</span>
+<span class="go">tests/test_app.py::test_empty PASSED                                     [ 66%]</span>
+<span class="go">tests/test_app.py::test_brutus PASSED                                    [100%]</span>
 
-<span class="go">============================== 3 superati in 0,15 s ===============================</span>
+<span class="go">============================== 3 passed in 0.15s ===============================</span>
+
+<span class="go">[helloworld] Test suite passed!</span>
 </code></pre></div>
 </div>
 </div>
@@ -1957,106 +2015,96 @@ aria-label="Intestazione"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>--test<span class="w"> </span>-r
 
-<span class="go">[helloworld] Aggiornamento del codice dell'applicazione...</span>
-<span class="go">Installazione di src/helloworld... completata</span>
-<span class="go">Installazione dei test... completata</span>
+<span class="go">[helloworld] Updating application code...</span>
+<span class="go">Installing src/helloworld... done</span>
+<span class="go">Installing tests... done</span>
 
-<span class="go">[helloworld] Aggiornamento dei requisiti...</span>
+<span class="go">[helloworld] Updating requirements...</span>
 <span class="go">...</span>
-<span class="go">[helloworld] Creata build/helloworld/macos/app/Hello World.app (modalità test)</span>
+<span class="go">[helloworld] Built build/helloworld/macos/app/Hello World.app (test mode)</span>
 
-<span class="go">[helloworld] Avvio della suite di test...</span>
+<span class="go">[helloworld] Starting test_suite...</span>
 <span class="go">===========================================================================</span>
-<span class="go">Configurazione di Python isolato...</span>
-<span class="go">Pre-inizializzazione del runtime Python...</span>
-<span class="go">PythonHome: /Users/brutus/beeware-tutorial/helloworld/macOS/app/Hello World/Hello World.app/Contents/Resources/support/python-stdlib</span>
-<span class="go">PYTHONPATH:</span>
-<span class="go">- /Users/brutus/beeware-tutorial/helloworld/macOS/app/Hello World/Hello World.app/Contents/Resources/support/python311.zip</span>
-<span class="go">- /Users/brutus/beeware-tutorial/helloworld/macOS/app/Hello World/Hello World.app/Contents/Resources/support/python-stdlib</span>
-<span class="go">- /Users/brutus/beeware-tutorial/helloworld/macOS/app/Hello World/Hello World.app/Contents/Resources/support/python-stdlib/lib-dynload</span>
-<span class="go">- /Users/brutus/beeware-tutorial/helloworld/macOS/app/Hello World/Hello World.app/Contents/Resources/app_packages</span>
-<span class="go">- /Utenti/brutus/beeware-tutorial/helloworld/macOS/app/Hello World/Hello World.app/Contenuti/Risorse/app</span>
-<span class="go">Configurazione di argc/argv...</span>
-<span class="go">Inizializzazione del runtime Python...</span>
-<span class="go">Installazione del gestore NSLog di Python...</span>
-<span class="go">Esecuzione del modulo dell'app: tests.helloworld</span>
-<span class="go">---------------------------------------------------------------------------</span>
-<span class="go">============================= inizio sessione di test ==============================</span>
+<span class="go">============================= test session starts ==============================</span>
 <span class="go">...</span>
-<span class="go">raccolta in corso... 3 elementi raccolti</span>
+<span class="go">collecting ... collected 3 items</span>
 
-<span class="go">tests/test_app.py::test_name SUPERATO [ 33%]</span>
-<span class="go">tests/test_app.py::test_empty SUPERATO [ 66%]</span>
-<span class="go">tests/test_app.py::test_brutus SUPERATO [100%]</span>
+<span class="go">tests/test_app.py::test_name PASSED [ 33%]</span>
+<span class="go">tests/test_app.py::test_empty PASSED [ 66%]</span>
+<span class="go">tests/test_app.py::test_brutus PASSED [100%]</span>
 
-<span class="go">============================== 3 superati in 0,21 s ===============================</span>
+<span class="go">============================== 3 passed in 0.21s ===============================</span>
 
-<span class="go">[helloworld] Suite di test superata!</span>
+<span class="go">[helloworld] Test suite passed!</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>--test<span class="w"> </span>-r
 
-<span class="go">[helloworld] Completamento della configurazione dell'applicazione...</span>
-<span class="go">Selezione della piattaforma ubuntu:jammy (base Debian del fornitore)</span>
-<span class="go">Rilevamento della versione di glibc... fatto</span>
-<span class="go">Selezione di glibc 2.35</span>
-<span class="go">Selezione di Python 3.10</span>
+<span class="go">[helloworld] Finalizing application configuration...</span>
+<span class="go">Targeting ubuntu:noble (Vendor base debian)</span>
+<span class="go">Determining glibc version... done</span>
+<span class="go">Targeting glibc 2.39</span>
+<span class="go">Targeting Python3.12</span>
 
-<span class="go">[helloworld] Aggiornamento del codice dell'applicazione...</span>
-<span class="go">Installazione di src/helloworld... completata</span>
-<span class="go">Installazione dei test... completata</span>
+<span class="go">[helloworld] Updating application code...</span>
+<span class="go">Installing src/helloworld... done</span>
+<span class="go">Installing tests... done</span>
 
-<span class="go">[helloworld] Aggiornamento dei requisiti...</span>
+<span class="go">[helloworld] Updating requirements...</span>
 <span class="go">...</span>
-<span class="go">[helloworld] Compilato build/helloworld/linux/ubuntu/jammy/helloworld-0.0.1/usr/bin/helloworld (modalità test)</span>
+<span class="go">[helloworld] Built build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/bin/helloworld (test mode)</span>
 
-<span class="go">[helloworld] Avvio della suite di test...</span>
+<span class="go">[helloworld] Starting test_suite...</span>
 <span class="go">===========================================================================</span>
-<span class="go">============================= inizio sessione di test ==============================</span>
+<span class="go">============================= test session starts ==============================</span>
 <span class="go">...</span>
-<span class="go">raccolta in corso... 3 elementi raccolti</span>
+<span class="go">collecting ... collected 3 items</span>
 
-<span class="go">tests/test_app.py::test_name SUPERATO [ 33%]</span>
-<span class="go">tests/test_app.py::test_empty SUPERATO [ 66%]</span>
-<span class="go">tests/test_app.py::test_brutus SUPERATO [100%]</span>
+<span class="go">tests/test_app.py::test_name PASSED [ 33%]</span>
+<span class="go">tests/test_app.py::test_empty PASSED [ 66%]</span>
+<span class="go">tests/test_app.py::test_brutus PASSED [100%]</span>
 
-<span class="go">============================== 3 superati in 0,21 s ===============================</span>
+<span class="go">============================== 3 passed in 0.21s ===============================</span>
+
+<span class="go">[helloworld] Test suite passed!</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase run --test -r
 
-<span class="go">[helloworld] Aggiornamento del codice dell'applicazione...</span>
-<span class="go">Installazione di src/helloworld... completata</span>
-<span class="go">Installazione dei test... completata</span>
+<span class="go">[helloworld] Updating application code...</span>
+<span class="go">Installing src/helloworld... done</span>
+<span class="go">Installing tests... done</span>
 
-<span class="go">[helloworld] Aggiornamento dei requisiti...</span>
+<span class="go">[helloworld] Updating requirements...</span>
 <span class="go">...</span>
-<span class="go">[helloworld] Creato build\helloworld\windows\app\src\Hello World.exe (modalità test)</span>
+<span class="go">[helloworld] Built build\helloworld\windows\app\src\Hello World.exe (test mode)</span>
 
 <span class="go">===========================================================================</span>
-<span class="go">Log avviato: 2022-12-02 10:57:34Z</span>
-<span class="go">Preinizializzazione del runtime Python...</span>
+<span class="go">Log started: 2022-12-02 10:57:34Z</span>
+<span class="go">PreInitializing Python runtime...</span>
 <span class="go">PythonHome: C:\Users\brutus\beeware-tutorial\helloworld\windows\app\Hello World\src</span>
 <span class="go">PYTHONPATH:</span>
-<span class="go">- C:\Users\brutus\beeware-tutorial\helloworld\windows\app\Hello World\src\python311.zip</span>
+<span class="go">- C:\Users\brutus\beeware-tutorial\helloworld\windows\app\Hello World\src\python313.zip</span>
 <span class="go">- C:\Users\brutus\beeware-tutorial\helloworld\windows\app\Hello World\src</span>
 <span class="go">- C:\Users\brutus\beeware-tutorial\helloworld\windows\app\Hello World\src\app_packages</span>
 <span class="go">- C:\Users\brutus\beeware-tutorial\helloworld\windows\app\Hello World\src\app</span>
-<span class="go">Configurazione di argc/argv...</span>
-<span class="go">Inizializzazione del runtime Python...</span>
-<span class="go">Esecuzione del modulo dell'app: tests.helloworld</span>
+<span class="go">Configure argc/argv...</span>
+<span class="go">Initializing Python runtime...</span>
+<span class="go">Running app module: tests.helloworld</span>
 <span class="go">---------------------------------------------------------------------------</span>
-<span class="go">============================= inizio sessione di test ==============================</span>
+<span class="go">============================= test session starts ==============================</span>
 <span class="go">...</span>
-<span class="go">raccolta in corso... 3 elementi raccolti</span>
+<span class="go">collecting ... collected 3 items</span>
 
-<span class="go">tests/test_app.py::test_name SUPERATO [ 33%]</span>
-<span class="go">tests/test_app.py::test_empty SUPERATO [ 66%]</span>
-<span class="go">tests/test_app.py::test_brutus SUPERATO [100%]</span>
+<span class="go">tests/test_app.py::test_name PASSED [ 33%]</span>
+<span class="go">tests/test_app.py::test_empty PASSED [ 66%]</span>
+<span class="go">tests/test_app.py::test_brutus PASSED [100%]</span>
 
-<span class="go">============================== 3 superati in 0,21 s ===============================</span>
+<span class="go">============================== 3 passed in 0.21s ===============================</span>
+
+<span class="go">[helloworld] Test suite passed!</span>
 </code></pre></div>
 </div>
 </div>

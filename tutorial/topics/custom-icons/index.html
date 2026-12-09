@@ -1719,33 +1719,33 @@ aria-label="Header"
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>iOS<span class="w"> </span>--update-resources
+<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>update<span class="w"> </span>iOS<span class="w"> </span>--update-resources
 
-<span class="go">  [helloworld] Updating application code...</span>
-<span class="go">  Installing src/helloworld... done</span>
+<span class="go">[helloworld] Updating application code...</span>
+<span class="go">Installing src/helloworld... done</span>
 
-<span class="go">  [helloworld] Updating application resources...</span>
-<span class="go">  Unable to find icons/helloworld-20.png for 20px application icon; using default</span>
-<span class="go">  Unable to find icons/helloworld-29.png for 29px application icon; using default</span>
-<span class="go">  Unable to find icons/helloworld-40.png for 40px application icon; using default</span>
-<span class="go">  Unable to find icons/helloworld-58.png for 58px application icon; using default</span>
-<span class="go">  Unable to find icons/helloworld-60.png for 60px application icon; using default</span>
-<span class="go">  Unable to find icons/helloworld-76.png for 76px application icon; using default</span>
-<span class="go">  Unable to find icons/helloworld-80.png for 80px application icon; using default</span>
-<span class="go">  Unable to find icons/helloworld-87.png for 87px application icon; using default</span>
-<span class="go">  Unable to find icons/helloworld-120.png for 120px application icon; using default</span>
-<span class="go">  Unable to find icons/helloworld-152.png for 152px application icon; using default</span>
-<span class="go">  Unable to find icons/helloworld-167.png for 167px application icon; using default</span>
-<span class="go">  Unable to find icons/helloworld-180.png for 180px application icon; using default</span>
-<span class="go">  Unable to find icons/helloworld-640.png for 640px application icon; using default</span>
-<span class="go">  Unable to find icons/helloworld-1024.png for 1024px application icon; using default</span>
-<span class="go">  Unable to find icons/helloworld-1280.png for 1280px application icon; using default</span>
-<span class="go">  Unable to find icons/helloworld-1920.png for 1920px application icon; using default</span>
+<span class="go">[helloworld] Updating application resources...</span>
+<span class="go">Unable to find icons/helloworld-20.png for 20px application icon; using default</span>
+<span class="go">Unable to find icons/helloworld-29.png for 29px application icon; using default</span>
+<span class="go">Unable to find icons/helloworld-40.png for 40px application icon; using default</span>
+<span class="go">Unable to find icons/helloworld-58.png for 58px application icon; using default</span>
+<span class="go">Unable to find icons/helloworld-60.png for 60px application icon; using default</span>
+<span class="go">Unable to find icons/helloworld-76.png for 76px application icon; using default</span>
+<span class="go">Unable to find icons/helloworld-80.png for 80px application icon; using default</span>
+<span class="go">Unable to find icons/helloworld-87.png for 87px application icon; using default</span>
+<span class="go">Unable to find icons/helloworld-120.png for 120px application icon; using default</span>
+<span class="go">Unable to find icons/helloworld-152.png for 152px application icon; using default</span>
+<span class="go">Unable to find icons/helloworld-167.png for 167px application icon; using default</span>
+<span class="go">Unable to find icons/helloworld-180.png for 180px application icon; using default</span>
+<span class="go">Unable to find icons/helloworld-640.png for 640px application icon; using default</span>
+<span class="go">Unable to find icons/helloworld-1024.png for 1024px application icon; using default</span>
+<span class="go">Unable to find icons/helloworld-1280.png for 1280px application icon; using default</span>
+<span class="go">Unable to find icons/helloworld-1920.png for 1920px application icon; using default</span>
 
-<span class="go">  [helloworld] Removing unneeded app content...</span>
-<span class="go">  Removing unneeded app bundle content... done</span>
+<span class="go">[helloworld] Removing unneeded app content...</span>
+<span class="go">Removing unneeded app bundle content... done</span>
 
-<span class="go">  [helloworld] Application updated.</span>
+<span class="go">[helloworld] Application updated.</span>
 </code></pre></div>
 </div>
 </div>
@@ -1790,6 +1790,8 @@ aria-label="Header"
 
 <span class="go">[helloworld] Application updated.</span>
 
+<span class="go">[helloworld] Building App...</span>
+
 <span class="go">[helloworld] Ad-hoc signing app...</span>
 <span class="go">     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0% • 00:01</span>
 
@@ -1821,13 +1823,13 @@ aria-label="Header"
 <span class="go">Build bootstrap binary...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Built build/helloworld/linux/ubuntu/jammy/helloworld-0.0.1/usr/bin/helloworld</span>
+<span class="go">[helloworld] Built build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/bin/helloworld</span>
 
 <span class="go">[helloworld] Starting app...</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase build --update-resources
+<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase run --update-resources
 
 <span class="go">[helloworld] Updating application code...</span>
 <span class="go">Installing src/helloworld... done</span>
@@ -1850,7 +1852,7 @@ aria-label="Header"
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>build<span class="w"> </span>android<span class="w"> </span>--update-resources
+<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>android<span class="w"> </span>--update-resources
 
 <span class="go">[helloworld] Updating application code...</span>
 <span class="go">Installing src/helloworld... done</span>
@@ -1890,7 +1892,7 @@ aria-label="Header"
 </div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>build<span class="w"> </span>iOS<span class="w"> </span>--update-resources
+<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>iOS<span class="w"> </span>--update-resources
 
 <span class="go">[helloworld] Updating application code...</span>
 <span class="go">Installing src/helloworld... done</span>
@@ -1930,15 +1932,25 @@ aria-label="Header"
 <p>When you run the app on iOS or Android, in addition to the icon change, you should also notice that the splash screen incorporates the new icon. However, the light blue background of the icon looks a little out of place against the white background of the splash screen. We can fix this by customizing the background color of the splash screen. Add the following definition to your <code>pyproject.toml</code>, just after the <code>icon</code> definition:</p>
 <div class="highlight"><pre><span></span><code><span class="n">splash_background_color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#D3E6F5"</span>
 </code></pre></div>
-<p>Unfortunately, Briefcase isn't able to apply this change to an already generated project, as it requires making modifications to one of the files that was generated during the original call to <code>briefcase create</code>. To apply this change, we have to re-create the app by re-running <code>briefcase create</code>. When we do this, we'll be prompted to confirm that we want to overwrite the existing project:</p>
+<p>Briefcase isn't able to apply this change to an already generated project, as it requires making modifications to one of the files that was generated during the original call to <code>briefcase create</code>. To apply this change, the app must be re-created.</p>
+<p>Briefcase will detect this for you. If you run <code>briefcase build</code> or <code>briefcase run</code> after making this change, Briefcase will report the configuration change, and ask if you want to re-generate the app template:</p>
+<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>iOS
+<span class="go">Value for 'splash_background_color' has changed (was undefined; now '#D3E6F5')</span>
+
+<span class="go">The configuration of Hello World has changed in a way that requires re-generating the app template.</span>
+
+<span class="go">All content in build/helloworld/ios/xcode will be deleted; continue [y/N]? y</span>
+<span class="go">...</span>
+</code></pre></div>
+<p>Alternatively, you can explicitly re-create the app by re-running <code>briefcase create</code>. When we do this, we'll be prompted to confirm that we want to overwrite the existing project:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:5"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><input id="__tabbed_3_4" name="__tabbed_3" type="radio" /><input id="__tabbed_3_5" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">macOS</label><label for="__tabbed_3_2">Linux</label><label for="__tabbed_3_3">Windows</label><label for="__tabbed_3_4">Android</label><label for="__tabbed_3_5">iOS</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>create
 
-<span class="go">Application 'helloworld' already exists; overwrite [y/N]? y</span>
+<span class="go">The directory build/helloworld/macos/app already exists; overwrite [y/N]? y</span>
 
-<span class="go">[helloworld] Removing old application bundle...</span>
+<span class="go">[helloworld] Removing old application template...</span>
 
 <span class="go">[helloworld] Generating application template...</span>
 <span class="go">...</span>
@@ -1949,22 +1961,22 @@ aria-label="Header"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>create
 
-<span class="go">Application 'helloworld' already exists; overwrite [y/N]? y</span>
+<span class="go">The directory build/helloworld/linux/ubuntu/noble already exists; overwrite [y/N]? y</span>
 
-<span class="go">[helloworld] Removing old application bundle...</span>
+<span class="go">[helloworld] Removing old application template...</span>
 
 <span class="go">[helloworld] Generating application template...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Created build/helloworld/linux/ubuntu/jammy</span>
+<span class="go">[helloworld] Created build/helloworld/linux/ubuntu/noble</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase create
 
-<span class="go">Application 'helloworld' already exists; overwrite [y/N]? y</span>
+<span class="go">The directory build\helloworld\windows\app already exists; overwrite [y/N]? y</span>
 
-<span class="go">[helloworld] Removing old application bundle...</span>
+<span class="go">[helloworld] Removing old application template...</span>
 
 <span class="go">[helloworld] Generating application template...</span>
 <span class="go">...</span>
@@ -1975,9 +1987,9 @@ aria-label="Header"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>create<span class="w"> </span>android
 
-<span class="go">Application 'helloworld' already exists; overwrite [y/N]? y</span>
+<span class="go">The directory build/helloworld/android/gradle already exists; overwrite [y/N]? y</span>
 
-<span class="go">[helloworld] Removing old application bundle...</span>
+<span class="go">[helloworld] Removing old application template...</span>
 
 <span class="go">[helloworld] Generating application template...</span>
 <span class="go">...</span>
@@ -1987,9 +1999,9 @@ aria-label="Header"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>create<span class="w"> </span>iOS
 
-<span class="go">Application 'helloworld' already exists; overwrite [y/N]? y</span>
+<span class="go">The directory build/helloworld/ios/xcode already exists; overwrite [y/N]? y</span>
 
-<span class="go">[helloworld] Removing old application bundle...</span>
+<span class="go">[helloworld] Removing old application template...</span>
 
 <span class="go">[helloworld] Generating application template...</span>
 <span class="go">...</span>
@@ -1999,7 +2011,7 @@ aria-label="Header"
 </div>
 </div>
 <p>You can then re-build and re-run the app using <code>briefcase run</code>. You won't notice any changes to the desktop app; but the Android or iOS apps should now have a light blue splash screen background.</p>
-<p>You'll need to re-create the app like this whenever you make a change to your <code>pyproject.toml</code> that doesn't relate to source code or dependencies. Any change to descriptions, version numbers, colors, or permissions will require a re-create step. Because of this, while you are developing your project, you shouldn't make any manual changes to the contents of the <code>build</code> folder, and you shouldn't add the <code>build</code> folder to your version control system. The <code>build</code> folder should be considered entirely ephemeral - an output of the build system that can be recreated as needed to reflect the current configuration of your project.</p>
+<p>You'll need to re-create the app like this whenever you make a change to your <code>pyproject.toml</code> that doesn't relate to source code or dependencies. Any change to descriptions, version numbers, colors, or permissions will require a re-create step. Briefcase will warn you when this is required. Because of this, while you are developing your project, you shouldn't make any manual changes to the contents of the <code>build</code> folder, and you shouldn't add the <code>build</code> folder to your version control system. The <code>build</code> folder should be considered entirely ephemeral - an output of the build system that can be recreated as needed to reflect the current configuration of your project.</p>
 <h2 id="adding-a-runtime-icon">Adding a runtime icon<a class="headerlink" href="#adding-a-runtime-icon" title="Permanent link">&para;</a></h2>
 <p>When it comes to adding an icon to the app interface, this type of icon must be stored in a separate directory from the application icons. Right click Tiberius the yak, save that image as a <code>.png</code> file and name it <code>helloworld</code>. The file should then be saved to the <code>icons/</code> folder in your application source package.</p>
 <figure>

@@ -1682,57 +1682,58 @@ aria-label="页眉"
 <h2 id="_3">添加拍摄照片的代码<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p>向导已经生成了一个新的空 Toga 项目。现在我们可以添加代码来拍摄并显示照片。编辑新应用程序的 <code>app.py</code>，使其包含以下内容：</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">toga</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">toga.style.pack</span><span class="w"> </span><span class="kn">import</span> <span class="n">COLUMN</span><span class="p">,</span> <span class="n">ROW</span>
-
+<span class="hll"><span class="kn">from</span><span class="w"> </span><span class="nn">toga.style.pack</span><span class="w"> </span><span class="kn">import</span> <span class="n">COLUMN</span>
+</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">HelloCamera</span><span class="p">(</span><span class="n">toga</span><span class="o">.</span><span class="n">App</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">startup</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-    <span class="n">main_box</span> <span class="o">=</span> <span class="n">toga</span><span class="o">.</span><span class="n">Box</span><span class="p">()</span>
-
-<span class="hll">        <span class="bp">self</span><span class="o">.</span><span class="n">photo</span> <span class="o">=</span> <span class="n">toga</span><span class="o">.</span><span class="n">ImageView</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
-</span><span class="hll"> <span class="n">camera_button</span> <span class="o">=</span> <span class="n">toga</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span>
-</span><span class="hll"> <span class="s2">"拍摄照片"</span><span class="p">,</span>
-</span><span class="hll"> <span class="n">on_press</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">take_photo</span><span class="p">,</span>
-</span><span class="hll"> <span class="n">margin</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
-</span><span class="hll"> <span class="p">)</span>
+<span class="hll">        <span class="n">main_box</span> <span class="o">=</span> <span class="n">toga</span><span class="o">.</span><span class="n">Box</span><span class="p">(</span><span class="n">direction</span><span class="o">=</span><span class="n">COLUMN</span><span class="p">)</span>
 </span><span class="hll">
-</span><span class="hll"> <span class="n">main_box</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">photo</span><span class="p">)</span>
-</span><span class="hll"> <span class="n">main_box</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">camera_button</span><span class="p">)</span>
+</span><span class="hll">        <span class="bp">self</span><span class="o">.</span><span class="n">photo</span> <span class="o">=</span> <span class="n">toga</span><span class="o">.</span><span class="n">ImageView</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</span><span class="hll">        <span class="n">camera_button</span> <span class="o">=</span> <span class="n">toga</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span>
+</span><span class="hll">            <span class="s2">"Take photo"</span><span class="p">,</span>
+</span><span class="hll">            <span class="n">on_press</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">take_photo</span><span class="p">,</span>
+</span><span class="hll">            <span class="n">margin</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+</span><span class="hll">        <span class="p">)</span>
+</span><span class="hll">
+</span><span class="hll">        <span class="n">main_box</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">photo</span><span class="p">)</span>
+</span><span class="hll">        <span class="n">main_box</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">camera_button</span><span class="p">)</span>
 </span><span class="hll">
 </span>        <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span> <span class="o">=</span> <span class="n">toga</span><span class="o">.</span><span class="n">MainWindow</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">formal_name</span><span class="p">)</span>
- <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">content</span> <span class="o">=</span> <span class="n">main_box</span>
- <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">content</span> <span class="o">=</span> <span class="n">main_box</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 
-<span class="hll"> <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">take_photo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-</span><span class="hll"> <span class="k">try</span><span class="p">:</span>
-</span><span class="hll"> <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">has_permission</span><span class="p">:</span>
-</span><span class="hll"> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">request_permission</span><span class="p">()</span>
+<span class="hll">    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">take_photo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+</span><span class="hll">        <span class="k">try</span><span class="p">:</span>
+</span><span class="hll">            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">has_permission</span><span class="p">:</span>
+</span><span class="hll">                <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">request_permission</span><span class="p">()</span>
 </span><span class="hll">
 </span><span class="hll">            <span class="n">image</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">take_photo</span><span class="p">()</span>
-</span><span class="hll"> <span class="k">if</span> <span class="n">image</span><span class="p">:</span>
-</span><span class="hll"> <span class="bp">self</span><span class="o">.</span><span class="n">photo</span><span class="o">.</span><span class="n">image</span> <span class="o">=</span> <span class="n">image</span>
-</span><span class="hll"> <span class="k">except</span> <span class="ne">NotImplementedError</span><span class="p">:</span>
-</span><span class="hll"> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
-</span><span class="hll"> <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
-</span><span class="hll"> <span class="s2">"哎呀！"</span><span class="p">,</span>
-</span><span class="hll">                    <span class="s2">"此平台未实现相机 API"</span><span class="p">,</span>
-</span><span class="hll"> <span class="p">)</span>
-</span><span class="hll"> <span class="p">)</span>
-</span><span class="hll"> <span class="k">except</span> <span class="ne">PermissionError</span><span class="p">:</span>
-</span><span class="hll"> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
-</span><span class="hll"> <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
-</span><span class="hll"> <span class="s2">"哎呀！"</span><span class="p">,</span>
-</span><span class="hll"> <span class="s2">"您尚未授予拍照权限"</span><span class="p">,</span>
-</span><span class="hll"> <span class="p">)</span>
-</span><span class="hll"> <span class="p">)</span>
+</span><span class="hll">            <span class="k">if</span> <span class="n">image</span><span class="p">:</span>
+</span><span class="hll">                <span class="bp">self</span><span class="o">.</span><span class="n">photo</span><span class="o">.</span><span class="n">image</span> <span class="o">=</span> <span class="n">image</span>
+</span><span class="hll">        <span class="k">except</span> <span class="ne">NotImplementedError</span><span class="p">:</span>
+</span><span class="hll">            <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
+</span><span class="hll">                <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
+</span><span class="hll">                    <span class="s2">"Oh no!"</span><span class="p">,</span>
+</span><span class="hll">                    <span class="s2">"The Camera API is not implemented on this platform"</span><span class="p">,</span>
+</span><span class="hll">                <span class="p">)</span>
+</span><span class="hll">            <span class="p">)</span>
+</span><span class="hll">        <span class="k">except</span> <span class="ne">PermissionError</span><span class="p">:</span>
+</span><span class="hll">            <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
+</span><span class="hll">                <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
+</span><span class="hll">                    <span class="s2">"Oh no!"</span><span class="p">,</span>
+</span><span class="hll">                    <span class="s2">"You have not granted permission to take photos"</span><span class="p">,</span>
+</span><span class="hll">                <span class="p">)</span>
+</span><span class="hll">            <span class="p">)</span>
 </span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
     <span class="k">return</span> <span class="n">HelloCamera</span><span class="p">()</span>
 </code></pre></div>
-<p>与 Briefcase 生成的默认应用程序相比，这段代码有两处改动。上面突出显示了这些新增内容：</p>
+<p>This code has some changes over the default app that is generated by Briefcase. These changes are highlighted above:</p>
 <ol>
-<li>第一个突出显示的代码块（在 <code>startup()</code> 方法中）添加了控制摄像头所需的两个部件：显示照片的 <code>ImageView</code> 和触发摄像头的 <code>Button</code> 。</li>
+<li>The <code>COLUMN</code> style constant is imported, and used to lay out the main box as a column (as we did in <a href="../../tutorial-2/">Tutorial 2</a>).</li>
+<li>The first highlighted code block in the <code>startup()</code> method adds the two widgets needed to control the camera: an <code>ImageView</code> to display a photo; and a <code>Button</code> to trigger the camera.</li>
 <li>第二个突出显示的代码块（"take_photo() "方法）定义了按下按钮时的事件处理程序。该处理程序首先会确认应用程序是否有拍照权限；如果没有权限，则会请求权限。然后拍摄照片。请求权限和请求拍照都是异步请求，因此需要使用 <code>await</code>；当应用程序等待用户确认权限或拍照时，应用程序的事件循环可以在后台继续。</li>
 </ol>
 <p>如果相机成功拍摄了照片，它将返回一个 <code>Image</code> 对象，该对象可被分配为 <code>ImageView</code> 的内容。如果用户取消了拍照请求，<code>self.camera.take_photo()</code> 调用将返回<code>None</code>，结果可以忽略。如果用户未授予使用相机的权限，或当前平台未实现相机，则会引发错误，并向用户显示对话框。</p>
@@ -1762,7 +1763,7 @@ aria-label="页眉"
 </div>
 <p>程序运行时，会出现一个按钮。按下按钮后，平台的默认相机对话框就会显示。拍照后，相机对话框将消失，照片将显示在应用程序中，就在按钮上方。然后，您可以再拍一张照片；这张照片将取代第一张照片。</p>
 <h2 id="_5">添加设备权限<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
-<p>权限声明在最初调用 <code>briefcase create</code> 时生成的文件中。不幸的是，Briefcase 无法在最初生成这些文件后对其进行更新；因此，如果您想在应用程序中添加新权限或修改现有权限，则需要重新创建应用程序。您可以通过重新运行 <code>briefcase create</code> 来做到这一点；这将警告您现有的应用程序将被覆盖，然后用新的权限重新生成应用程序。</p>
+<p>Permissions are declared in the files that are generated during the original call to <code>briefcase create</code>. Briefcase can't update these files once they've been initially generated; so if you want to add a new permission to your app, or modify existing permissions, you'll need to re-create the app. Briefcase will detect when your permissions have changed; the next time you run <code>briefcase build</code> or <code>briefcase run</code>, you will be asked if you want to re-generate the app template. You can also re-create the app manually by re-running <code>briefcase create</code>; this will warn you that the existing app will be overwritten, and then regenerate the application with the new permissions.</p>
 
 
 

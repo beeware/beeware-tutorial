@@ -1595,94 +1595,107 @@ aria-label="Cabecera"
 <p>El proceso de despliegue de una aplicación en iOS es muy similar al proceso de despliegue como aplicación de escritorio. En primer lugar, se ejecuta el comando <code>create</code>; pero esta vez, especificamos que queremos crear una aplicación iOS:</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>create<span class="w"> </span>iOS
 
-<span class="go">[helloworld] Generando plantilla de aplicación...</span>
-<span class="go">Usando la plantilla de aplicación: https://github.com/beeware/briefcase-iOS-Xcode-template.git, rama v0.3.18</span>
+<span class="go">[helloworld] Generating application template...</span>
+<span class="go">Using app template: https://github.com/beeware/briefcase-iOS-Xcode-template.git, branch v0.4.8</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Instalando el paquete de soporte...</span>
+<span class="go">[helloworld] Installing support package...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Instalando el código de la aplicación...</span>
-<span class="go">Instalando src/helloworld... hecho</span>
+<span class="go">[helloworld] Installing application code...</span>
+<span class="go">Installing src/helloworld... done</span>
 
-<span class="go">[helloworld] Instalando requisitos...</span>
+<span class="go">[helloworld] Installing requirements...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Instalando recursos de la aplicación...</span>
+<span class="go">[helloworld] Installing application resources...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Eliminando contenido innecesario de la aplicación...</span>
+<span class="go">[helloworld] Removing unneeded app content...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Creado build/helloworld/ios/xcode</span>
+<span class="go">[helloworld] Created build/helloworld/ios/xcode</span>
 </code></pre></div>
 <p>Una vez que esto se complete, tendremos un directorio <code>build/helloworld/ios/xcode</code> que contiene un proyecto Xcode, así como las bibliotecas de soporte y el código de aplicación necesario para la aplicación.</p>
 <p>Luego puedes usar Briefcase para compilar tu aplicación usando <code>briefcase build iOS</code> (compilar para iOS con Briefcase):</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>build<span class="w"> </span>iOS
+<span class="go">Automatically selected iPhone 17e simulator on iOS 27.2</span>
 
-<span class="go">[helloworld] Actualizando los metadatos de la aplicación...</span>
-<span class="go">Configurando el módulo principal... hecho</span>
+<span class="go">[helloworld] Updating app metadata...</span>
+<span class="go">Setting main module... done</span>
 
-<span class="go">[helloworld] Compilando el proyecto de Xcode...</span>
+<span class="go">[helloworld] Building Xcode project...</span>
 <span class="go">...</span>
-<span class="go">Compilando... hecho</span>
+<span class="go">Building... done</span>
 
-<span class="go">[helloworld] Compilado en build/helloworld/ios/xcode/build/Debug-iphonesimulator/Hello World.app</span>
+<span class="go">[helloworld] Built build/helloworld/ios/xcode/build/Debug-iphonesimulator/Hello World.app</span>
 </code></pre></div>
-<p>Ya estamos listos para ejecutar nuestra aplicación, utilizando <code>briefcase run iOS</code> (ejecutar iOS con Briefcase). Se te pedirá que selecciones un dispositivo para el cual puedes compilar; si tienes instalados simuladores para varias versiones del SDK de iOS, puede que también se te pregunte a qué versión de iOS quieres apuntar. Las opciones que se le muestren pueden diferir de las que se muestran en esta salida; como mínimo, es probable que la lista de dispositivos sea diferente. Para fines prácticos, no importa qué simulador se elija.</p>
+<p>We're now ready to run our application, using <code>briefcase run iOS</code>. This will start the iOS simulator, install your app, and start it.</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>iOS
+<span class="go">Automatically selected iPhone 17e simulator on iOS 27.2</span>
 
-<span class="go">Selecciona el dispositivo del simulador:</span>
+<span class="go">[helloworld] Starting app on an iPhone 17e simulator running iOS 27.2 (device UDID 5A720FFD-BA16-4FF3-9B51-CA8FC7717449)</span>
+<span class="go">Device Hub has been started. You may need to select an iPhone 17e simulator running iOS 27.2 in the GUI.</span>
+<span class="go">Opening simulator... done</span>
 
-<span class="go">   1) iPad (10.ª generación)</span>
-<span class="go">   2) iPad Air (5.ª generación)</span>
-<span class="go">   3) iPad Pro (11 pulgadas) (4.ª generación)</span>
-<span class="go">   4) iPad Pro (12,9 pulgadas) (6.ª generación)</span>
-<span class="go">   5) iPad mini (6.ª generación)</span>
-<span class="go">   6) iPhone 14</span>
-<span class="go">   7) iPhone 14 Plus</span>
-<span class="go">   8) iPhone 14 Pro</span>
-<span class="go">   9) iPhone 14 Pro Max</span>
-<span class="go">   10) iPhone SE (3.ª generación)</span>
+<span class="go">[helloworld] Installing app...</span>
+<span class="go">Uninstalling any existing app version... done</span>
+<span class="go">Installing new app version... done</span>
 
-<span class="go">&gt;  10</span>
+<span class="go">[helloworld] Starting app...</span>
+<span class="go">Launching app... done</span>
 
-<span class="go">En el futuro, podrías especificar este dispositivo ejecutando:</span>
-
-<span class="gp"> $ </span>briefcase<span class="w"> </span>run<span class="w"> </span>iOS<span class="w"> </span>-d<span class="w"> </span><span class="s2">"iPhone SE (3.ª generación)::iOS 16.2"</span>
-
-<span class="go">o:</span>
-
-<span class="gp"> $ </span>briefcase<span class="w"> </span>run<span class="w"> </span>iOS<span class="w"> </span>-d<span class="w"> </span>2614A2DD-574F-4C1F-9F1E-478F32DE282E
-
-<span class="go">[helloworld] Iniciando la aplicación en un iPhone SE (3.ª generación) con iOS 16.2 (UDID del dispositivo 2614A2DD-574F-4C1F-9F1E-478F32DE282E)</span>
-<span class="go">Arranque del simulador... hecho</span>
-<span class="go">Apertura del simulador... hecho</span>
-
-<span class="go">[helloworld] Instalando la aplicación...</span>
-<span class="go">Desinstalando cualquier versión existente de la aplicación... hecho</span>
-<span class="go">Instalando nueva versión de la aplicación... hecho</span>
-
-<span class="go">[helloworld] Iniciando la aplicación...</span>
-<span class="go">Iniciando la aplicación... hecho</span>
-
-<span class="go">[helloworld] A continuación, el registro del simulador (pulsa CTRL-C para detener el registro)...</span>
+<span class="go">[helloworld] Following simulator log output (type CTRL-C to stop log)...</span>
 <span class="go">===========================================================================</span>
 <span class="go">...</span>
 </code></pre></div>
-<p>Esto iniciará el simulador de iOS, instalará tu aplicación y la iniciará. Vas a observar cómo se inicia el simulador y cómo se abre tu aplicación iOS:</p>
+<p>You may need to select the device from the sidebar of the Xcode Device Hub; once you do, you should see your iOS application:</p>
 <p>Ventana <a href="../../../images/iOS/tutorial-5.png">Tutorial Hola Mundo 5, en iOS</a></p>
 <p>/// subtítulo</p>
 <p>///</p>
-<p>Mientras se ejecuta la aplicación, verás una serie de mensajes de salida del bitácora del simulador en la consola. Si escribes Ctrl+C en el terminal, se detendrán los mensajes en la consola, pero no se cerrará el simulador. Esto es para que puedas probar nuevos cambios sin reiniciar el simulador.</p>
-<p>Si sabes de antemano a qué simulador iOS quieres dirigirte, puedes decirle a Briefcase que utilice ese simulador proporcionando una opción <code>-d</code> (o <code>--device</code>). Utilizando el nombre del dispositivo que seleccionaste cuando creaste tu aplicación, ejecuta:</p>
-<div class="highlight"><pre><span></span><code><span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>iOS<span class="w"> </span>-d<span class="w"> </span><span class="s2">"iPhone SE (3ª generación)"</span>
+<p>While the app is running, you'll see a series of Simulator log output messages in the console. Typing Ctrl+C into the terminal will halt the messages in the console, and terminate the app in the simulator.</p>
+<p>Briefcase will deploy to an "SE-class" device (e.g., an iPhone 17e) by default. If you want to test your app on a different type of device (e.g., an iPhone Pro, iPad, or iPhone Duo), you can run <code>briefcase run iOS -d</code>. This will display a menu that allows you to select the type of device to simulate. If you've got simulators for multiple iOS SDK versions installed, you will first be asked which iOS version you want to target:</p>
+<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>iOS<span class="w"> </span>-d
+
+<span class="go">-- iOS Version ---------------------------------------------------------------</span>
+
+<span class="go">Select iOS version:</span>
+
+<span class="go">  1) iOS 26.5</span>
+<span class="go">  2) iOS 27.0</span>
+<span class="go">  3) iOS 27.2</span>
+<span class="go">  4) Physical devices</span>
+
+<span class="go">iOS Version: 3</span>
+
+<span class="go">-- Simulator -----------------------------------------------------------------</span>
+
+<span class="go">Select simulator device to use:</span>
+
+<span class="go">  1) iPad (A16)</span>
+<span class="go">  2) iPad Air 11-inch (M4)</span>
+<span class="go">  3) iPad Air 13-inch (M4)</span>
+<span class="go">  4) iPad Pro 11-inch (M5)</span>
+<span class="go">  5) iPad Pro 13-inch (M5)</span>
+<span class="go">  6) iPad mini (A20 Pro)</span>
+<span class="go">  7) iPhone 17</span>
+<span class="go">  8) iPhone 17e</span>
+<span class="go">  9) iPhone 18 Pro</span>
+<span class="go">  10) iPhone 18 Pro Max</span>
+<span class="go">  11) iPhone Air</span>
+<span class="go">  12) iPhone Duo</span>
+
+<span class="go">Simulator:</span>
+</code></pre></div>
+<p>The options you are shown may differ from the options shown in this output, depending on the version of Xcode you have installed, and the simulators you have downloaded.</p>
+<p>If you know ahead of time which iOS simulator you want to target, you can tell Briefcase to use that simulator by providing a <code>-d</code> (or <code>--device</code>) option, using the name of the device:</p>
+<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>iOS<span class="w"> </span>-d<span class="w"> </span><span class="s2">"iPhone 17"</span>
 </code></pre></div>
 <p>Si tienes varias versiones de iOS disponibles, Briefcase elegirá la versión de iOS más alta; si quieres elegir una versión de iOS en particular, dile que utilice esa versión específica:</p>
-<div class="highlight"><pre><span></span><code><span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>iOS<span class="w"> </span>-d<span class="w"> </span><span class="s2">"iPhone SE (3ª generación)::iOS 15.5"</span>
+<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>iOS<span class="w"> </span>-d<span class="w"> </span><span class="s2">"iPhone 17::iOS 26.5"</span>
 </code></pre></div>
 <p>O bien, puede nombrar un UDID de dispositivo específico:</p>
-<div class="highlight"><pre><span></span><code><span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>iOS<span class="w"> </span>-d<span class="w"> </span>2614A2DD-574F-4C1F-9F1E-478F32DE282E
+<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>iOS<span class="w"> </span>-d<span class="w"> </span>5A720FFD-BA16-4FF3-9B51-CA8FC7717449
 </code></pre></div>
 <h2 id="siguientes-pasos">Siguientes pasos<a class="headerlink" href="#siguientes-pasos" title="Permanent link">&para;</a></h2>
 <p>¡Ya tenemos una aplicación en nuestro teléfono! ¿Hay algún otro lugar donde podamos desplegar una aplicación BeeWare? Consulta el <a href="../../tutorial-6/">Tutorial 6</a> para averiguarlo&hellip;</p>

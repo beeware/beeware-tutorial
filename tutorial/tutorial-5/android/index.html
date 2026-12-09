@@ -1666,7 +1666,7 @@ aria-label="Header"
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>create<span class="w"> </span>android
 
 <span class="go">[helloworld] Generating application template...</span>
-<span class="go">Using app template: https://github.com/beeware/briefcase-android-gradle-template.git, branch v0.3.18</span>
+<span class="go">Using app template: https://github.com/beeware/briefcase-android-gradle-template.git, branch v0.4.8</span>
 <span class="go">...</span>
 
 <span class="go">[helloworld] Installing support package...</span>
@@ -1691,7 +1691,7 @@ aria-label="Header"
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>create<span class="w"> </span>android
 
 <span class="go">[helloworld] Generating application template...</span>
-<span class="go">Using app template: https://github.com/beeware/briefcase-android-gradle-template.git, branch v0.3.18</span>
+<span class="go">Using app template: https://github.com/beeware/briefcase-android-gradle-template.git, branch v0.4.8</span>
 <span class="go">...</span>
 
 <span class="go">[helloworld] Installing support package...</span>
@@ -1716,7 +1716,7 @@ aria-label="Header"
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase create android
 
 <span class="go">[helloworld] Generating application template...</span>
-<span class="go">Using app template: https://github.com/beeware/briefcase-android-gradle-template.git, branch v0.3.18</span>
+<span class="go">Using app template: https://github.com/beeware/briefcase-android-gradle-template.git, branch v0.4.8</span>
 <span class="go">...</span>
 
 <span class="go">[helloworld] Installing support package...</span>
@@ -1749,6 +1749,7 @@ aria-label="Header"
 
 <span class="go">[helloworld] Updating app metadata...</span>
 <span class="go">Setting main module... done</span>
+<span class="go">Setting packages to extract... done</span>
 
 <span class="go">[helloworld] Building Android APK...</span>
 <span class="go">Starting a Gradle Daemon</span>
@@ -1765,6 +1766,7 @@ aria-label="Header"
 
 <span class="go">[helloworld] Updating app metadata...</span>
 <span class="go">Setting main module... done</span>
+<span class="go">Setting packages to extract... done</span>
 
 <span class="go">[helloworld] Building Android APK...</span>
 <span class="go">Starting a Gradle Daemon</span>
@@ -1781,6 +1783,7 @@ aria-label="Header"
 
 <span class="go">[helloworld] Updating app metadata...</span>
 <span class="go">Setting main module... done</span>
+<span class="go">Setting packages to extract... done</span>
 
 <span class="go">[helloworld] Building Android APK...</span>
 <span class="go">Starting a Gradle Daemon</span>
@@ -1800,43 +1803,7 @@ aria-label="Header"
 </div>
 <h2 id="run-the-app-on-a-virtual-device">Run the app on a virtual device<a class="headerlink" href="#run-the-app-on-a-virtual-device" title="Permanent link">&para;</a></h2>
 <p>We're now ready to run our application. You can use Briefcase's <code>run</code> command to run the app on an Android device. Let's start by running on an Android emulator.</p>
-<p>To run your application, run <code>briefcase run android</code>. When you do this, you'll be prompted with a list of devices that you could run the app on. The last item will always be an option to create a new Android emulator.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">macOS</label><label for="__tabbed_3_2">Linux</label><label for="__tabbed_3_3">Windows</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>android
-
-<span class="go">Select device:</span>
-
-<span class="go">  1) Create a new Android emulator</span>
-
-<span class="go">&gt;</span>
-</code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>android
-
-<span class="go">Select device:</span>
-
-<span class="go">  1) Create a new Android emulator</span>
-
-<span class="go">&gt;</span>
-</code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase run android
-
-<span class="go">Select device:</span>
-
-<span class="go">  1) Create a new Android emulator</span>
-
-<span class="gp">&gt;</span>
-</code></pre></div>
-</div>
-</div>
-</div>
-<p>We can now choose our desired device. Select the "Create a new Android emulator" option, and accept the default choice for the device name (<code>beePhone</code>).</p>
-<p>Briefcase <code>run</code> will automatically boot the virtual device. When the device is booting, you will see the Android logo:</p>
+<p>To run your application, run <code>briefcase run android</code>. When you do this, Briefcase will create a new virtual device named <code>beePhone-31</code> (a small phone running Android 12 - API level 31), and boot that device. On subsequent runs, Briefcase will reuse this device. When the device is booting, you will see the Android logo:</p>
 <figure>
 <p><img alt="Android virtual device booting" src="../../../images/android/tutorial-5-booting.png" /></p>
 <figcaption>
@@ -1870,7 +1837,24 @@ aria-label="Header"
 </figure>
 <p>If you fail to see your app launching, you may need to check your terminal where you ran <code>briefcase run</code> and look for any error messages.</p>
 <p>While the app is running, you'll see a lot of messages being streamed in the console. This is a stream of the application's logs from the emulator. Typing Ctrl+C into the terminal will halt the streamed information in the console, but it will not close the emulator. This is so you can test new changes without restarting the emulator.</p>
-<p>In future, if you want to run on this device without using the menu, you can provide the emulator's name to Briefcase, using <code>briefcase run android -d "@beePhone"</code> to run on the virtual device directly.</p>
+<p>In future, if you want to create a different emulator (say, to test on a phone with different physical size, or to test with a different Android version), you can use <code>briefcase run android -d</code> to see a menu that will let you create a new emulator, or select an existing emulator.</p>
+<p>If you know ahead of time which emulator you want to target, you can tell Briefcase to use that emulator by providing a <code>-d</code> (or <code>--device</code>) option. Using the name of the device you selected when you created the emulator (e.g., <code>beePhone-31</code>), run:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">macOS</label><label for="__tabbed_3_2">Linux</label><label for="__tabbed_3_3">Windows</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>android<span class="w"> </span>-d<span class="w"> </span>@beePhone-31
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$  </span>briefcase<span class="w"> </span>run<span class="w"> </span>android<span class="w"> </span>-d<span class="w"> </span>@beePhone-31
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase run android -d @beePhone-31
+</code></pre></div>
+</div>
+</div>
+</div>
 <h2 id="run-the-app-on-a-physical-device">Run the app on a physical device<a class="headerlink" href="#run-the-app-on-a-physical-device" title="Permanent link">&para;</a></h2>
 <p>If you have a physical Android phone or tablet, you can connect it to your computer with a USB cable, and then use the Briefcase to target your physical device.</p>
 <p>Android requires that you prepare your device before it can be used for development. You will need to make 2 changes to the options on your device:</p>
@@ -1879,43 +1863,49 @@ aria-label="Header"
 <li>Enable USB debugging</li>
 </ul>
 <p>Details on how to make these changes can be found <a href="https://developer.android.com/studio/debug/dev-options#enable">in the Android developer documentation</a>.</p>
-<p>Once these steps have been completed, your device should appear in the list of available devices when you run <code>briefcase run android</code>.</p>
+<p>Once these steps have been completed, your device should appear in the list of available devices when you run <code>briefcase run android -d</code>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="4:3"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><input id="__tabbed_4_3" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">macOS</label><label for="__tabbed_4_2">Linux</label><label for="__tabbed_4_3">Windows</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>android
+<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>android<span class="w"> </span>-d
 
-<span class="go">Select device:</span>
+<span class="go">-- Android device ------------------------------------------------------------</span>
+
+<span class="go">Select Android device to use:</span>
 
 <span class="go">  1) Pixel 3a (94ZZY0LNE8)</span>
-<span class="go">  2) @beePhone (emulator)</span>
+<span class="go">  2) @beePhone-31 (emulator)</span>
 <span class="go">  3) Create a new Android emulator</span>
 
-<span class="go">&gt;</span>
+<span class="go">Android device:</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>android
+<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>android<span class="w"> </span>-d
 
-<span class="go">Select device:</span>
+<span class="go">-- Android device ------------------------------------------------------------</span>
+
+<span class="go">Select Android device to use:</span>
 
 <span class="go">  1) Pixel 3a (94ZZY0LNE8)</span>
-<span class="go">  2) @beePhone (emulator)</span>
+<span class="go">  2) @beePhone-31 (emulator)</span>
 <span class="go">  3) Create a new Android emulator</span>
 
-<span class="go">&gt;</span>
+<span class="go">Android device:</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase run android
+<div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase run android -d
 
-<span class="go">Select device:</span>
+<span class="go">-- Android device ------------------------------------------------------------</span>
+
+<span class="go">Select Android device to use:</span>
 
 <span class="go">  1) Pixel 3a (94ZZY0LNE8)</span>
-<span class="go">  2) @beePhone (emulator)</span>
+<span class="go">  2) @beePhone-31 (emulator)</span>
 <span class="go">  3) Create a new Android emulator</span>
 
-<span class="gp">&gt;</span>
+<span class="go">Android device:</span>
 </code></pre></div>
 </div>
 </div>
@@ -1924,7 +1914,7 @@ aria-label="Header"
 <div class="admonition">
 <p class="admonition-title">My device doesn't appear!</p>
 <p>If your device doesn't appear on this list at all, either you haven't enabled USB debugging, (or the device isn't plugged in!).</p>
-<p>If your device appears, but is listed as "Unknown device (not authorized for development)", developer mode hasn't been correctly enabled. Re-run <a href="https://developer.android.com/studio/debug/dev-options#enable">the steps to enable developer options</a>, and re-run <code>briefcase run android</code>.</p>
+<p>If your device appears, but is listed as "Unknown device (not authorized for development)", developer mode hasn't been correctly enabled. Re-run <a href="https://developer.android.com/studio/debug/dev-options#enable">the steps to enable developer options</a>, and re-run <code>briefcase run android -d</code>.</p>
 </div>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <p>We've now got an application on our phone! Is there anywhere else we can deploy a BeeWare app? Turn to <a href="../../tutorial-6/">Tutorial 6</a> to find out&hellip;</p>

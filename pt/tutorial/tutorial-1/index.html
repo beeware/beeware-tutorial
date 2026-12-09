@@ -1705,12 +1705,12 @@ aria-label="Cabeçalho"
 <li><strong>Formal Name</strong> - Aceitar o valor predefinido: <code>Hello World</code>.</li>
 <li><strong>App Name</strong> - Aceitar o valor predefinido: <code>helloworld</code>.</li>
 <li><strong>Identificador de Bundle</strong> - Se tiver o seu próprio domínio, insira esse domínio em ordem inversa. (Por exemplo, se possui o domínio "cupcakes.com", insira <code>com.cupcakes</code> como bundle). Se não possui o seu próprio domínio, aceite o bundle predefinido (<code>com.example</code>).</li>
-<li><strong>Project Name</strong> - Aceitar o valor predefinido: <code>Hello World</code>.</li>
+<li><strong>Project Name</strong> - Accept the default value: <code>helloworld</code>.</li>
 <li><strong>Description</strong> - Aceitar o valor redefinido (ou, se quiser ser realmente criativo, crie a sua própria descrição!)</li>
 <li><strong>Author</strong> - Insira aqui seu nome próprio.</li>
 <li><strong>Email do Autor</strong> - Insira o seu próprio endereço de e-mail. Isto vai ser usado no ficheiro de configuração, em textos de ajuda, e em qualquer lugar onde um e-mail seja necessário ao enviar a aplicação para uma loja de aplicações.</li>
 <li><strong>URL da Aplicação</strong> - A URL da página inicial da sua aplicação. Novamente, se possui o seu próprio domínio, insira o URL desse domínio (incluindo o <code>https://</code>). Caso contrário, apenas aceite o URL predefinido (<code>https://example.com/helloworld</code>). Este URL não precisa realmente existir (por enquanto); só será usado se publicar a sua aplicação numa loja de aplicações.</li>
-<li><strong>License do Projeto</strong> - Aceite o valor predefinido (BSD). Isto não afetará nada sobre o funcionamento do tutorial - se tem preferências particulares em relação à escolha de licença, sinta-se à vontade de escolher outra licença.</li>
+<li><strong>Project License</strong> - Accept the default license (BSD 3-Clause). This won't affect anything about the operation of the tutorial, though - so if you have particularly strong feelings about license choice, feel free to choose another license.</li>
 </ul>
 <p>O Briefcase vai então gerar uma estrutura básica de projeto para você usar. Se você seguiu este tutorial até agora, e aceitou as configurações predefinidas como descrito, o seu sistema de ficheiros deve parecer-se com algo assim:</p>
 <div class="highlight"><pre><span></span><code>beeware-tutorial/
@@ -1720,14 +1720,12 @@ aria-label="Cabeçalho"
     ├── CHANGELOG
     ├── LICENSE
     ├── pyproject.toml
-    ├── README.rst
+    ├── README.md
     ├── src/
     │   └── helloworld/
     │       ├── app.py
     │       ├── __init__.py
-    │       ├── __main__.py
-    │       └── resources/
-    │           └── README
+    │       └── __main__.py
     └── tests/
         ├── helloworld.py
         ├── __init__.py
@@ -1743,14 +1741,14 @@ aria-label="Cabeçalho"
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>helloworld
 <span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev
 
-<span class="go">[helloworld] A ativar o ambiente de desenvolvimento...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">A criar ambiente virtual (dev.cpython-313-darwin)... concluído</span>
+<span class="go">Creating virtual environment (venv-dev.cpython-313-darwin)... done</span>
 
-<span class="go">[hello-world] A instalar pré-requisitos...</span>
+<span class="go">[helloworld] Installing requirements...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] A iniciar em modo dev...</span>
+<span class="go">[helloworld] Starting in dev mode...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 </div>
@@ -1758,14 +1756,14 @@ aria-label="Cabeçalho"
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>helloworld
 <span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev
 
-<span class="go">[helloworld] A ativar o ambiente de desenvolvimento...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">A criar ambiente virtual (dev.cpython-313-x86_64-linux-gnu)... concluído</span>
+<span class="go">Creating virtual environment (venv-dev.cpython-313-x86_64-linux-gnu)... done</span>
 
-<span class="go">[hello-world] A instalar pré-requisitos...</span>
+<span class="go">[helloworld] Installing requirements...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] A iniciar em modo dev...</span>
+<span class="go">[helloworld] Starting in dev mode...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 </div>
@@ -1773,14 +1771,14 @@ aria-label="Cabeçalho"
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span><span class="k">cd</span> helloworld
 <span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase dev
 
-<span class="go">[helloworld] A ativar ambiente de desenvolvimento...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">A criar ambiente virtual (dev.cp313-win_amd64)... concluído</span>
+<span class="go">Creating virtual environment (venv-dev.cp313-win_amd64)... done</span>
 
-<span class="go">[hello-world] A instalar pré-requisitos...</span>
+<span class="go">[helloworld] Installing requirements...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] A iniciar em modo dev...</span>
+<span class="go">[helloworld] Starting in dev mode...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 </div>

@@ -1684,9 +1684,9 @@ aria-label="Cabecera"
 <p>La biblioteca estándar de Python contiene todas las herramientas necesarias para acceder a un API. Sin embargo, las API incorporadas son de muy bajo nivel. Son buenas implementaciones del protocolo HTTP, pero requieren que el usuario gestione muchos detalles de bajo nivel, como la redirección de URL, las sesiones, la autenticación y la codificación de la carga útil. Como «usuario normal de navegador», probablemente estés acostumbrado a dar por sentados estos detalles, ya que el navegador los gestiona por ti.</p>
 <p>Como un resultado, la gente ha desarrollado bibliotecas de terceras partes que envuelven las API integradas y ofrecen una API más sencilla que se ajusta mejor a la experiencia habitual del navegador. Vamos a utilizar una de esas bibliotecas —una biblioteca llamada <a href="https://httpx2.pydantic.dev/"><code>httpx2</code></a>— para acceder a una API sencilla.</p>
 <p>Vamos a añadir una llamada al API <code>httpx2</code> a nuestra aplicación. En primer lugar, al igual que con el <a href="../tutorial-7/">paso anterior</a>, necesitamos decir al Portafolio que instale <code>httpx2</code> cuando construya nuestra aplicación. Modifique los ajustes de nuestro <code>pyproject.toml</code> para incluir el requisito nuevo:</p>
-<div class="highlight"><pre><span></span><code><span class="n">requires</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">"faker"</span><span class="p">,</span>
-    <span class="s2">"httpx2"</span><span class="p">,</span>
+<div class="highlight"><pre><span></span><code><span class="n">requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"faker"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"httpx2"</span><span class="p">,</span>
 <span class="p">]</span>
 </code></pre></div>
 <p>Añade una importación a la cima de <code>app.py</code> para importar <code>httpx2</code>:</p>
@@ -1694,18 +1694,18 @@ aria-label="Cabecera"
 </code></pre></div>
 <p>Después modifica el manejador de eventos <code>say_hello()</code> tal que se vea como esto:</p>
 <div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">say_hello</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">):</span>
-    <span class="n">fake</span> <span class="o">=</span> <span class="n">faker</span><span class="o">.</span><span class="n">Faker</span><span class="p">()</span>
-    <span class="k">with</span> <span class="n">httpx2</span><span class="o">.</span><span class="n">Client</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
-        <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"https://tutorial.beeware.org/tutorial/message.json"</span><span class="p">)</span>
+        <span class="n">fake</span> <span class="o">=</span> <span class="n">faker</span><span class="o">.</span><span class="n">Faker</span><span class="p">()</span>
+        <span class="k">with</span> <span class="n">httpx2</span><span class="o">.</span><span class="n">Client</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+            <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"https://tutorial.beeware.org/tutorial/message.json"</span><span class="p">)</span>
 
-    <span class="n">payload</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+        <span class="n">payload</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
 
-    <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
-        <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
-            <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
-            <span class="sa">f</span><span class="s2">"Un mensaje de </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">payload</span><span class="p">[</span><span class="s1">'body'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
+            <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
+                <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
+                <span class="sa">f</span><span class="s2">"A message from </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">payload</span><span class="p">[</span><span class="s1">'body'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="p">)</span>
         <span class="p">)</span>
-    <span class="p">)</span>
 </code></pre></div>
 <p>Esto cambiará la retro‐invocación <code>say_hello()</code> para que cuando sea invocada, lo haga:</p>
 <ul>
@@ -1720,9 +1720,12 @@ aria-label="Cabecera"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev<span class="w"> </span>-r
 
-<span class="go">[helloworld] Instalando los requisitos...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">[helloworld] Iniciando en modo dev...</span>
+
+<span class="go">[helloworld] Installing requirements...</span>
+<span class="go">...</span>
+<span class="go">[helloworld] Starting in dev mode...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>Cuando introduzcas un nombre y pulses el botón, deberías ver un diálogo parecido a algo como:</p>
@@ -1737,9 +1740,12 @@ aria-label="Cabecera"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev<span class="w"> </span>-r
 
-<span class="go">[helloworld] Instalando los requisitos...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">[helloworld] Iniciando en modo dev...</span>
+
+<span class="go">[helloworld] Installing requirements...</span>
+<span class="go">...</span>
+<span class="go">[helloworld] Starting in dev mode...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>Cuando introduzcas un nombre y pulses el botón, deberías ver un diálogo parecido a algo como:</p>
@@ -1754,9 +1760,12 @@ aria-label="Cabecera"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase dev -r
 
-<span class="go">[helloworld] Instalando los requisitos...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">[helloworld] Iniciando en modo dev...</span>
+
+<span class="go">[helloworld] Installing requirements...</span>
+<span class="go">...</span>
+<span class="go">[helloworld] Starting in dev mode...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>Cuando introduzcas un nombre y pulses el botón, deberías ver un diálogo parecido a algo como:</p>
@@ -1800,18 +1809,20 @@ aria-label="Cabecera"
 <h2 id="hacer-que-el-tutorial-sea-asincrono">Hacer que el tutorial sea asíncrono<a class="headerlink" href="#hacer-que-el-tutorial-sea-asincrono" title="Permanent link">&para;</a></h2>
 <p>Para hacer que nuestro tutorial sea asíncrono, modifica el manejador de eventos <code>say_hello()</code> para que se vea así:</p>
 <div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">say_hello</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">):</span>
-    <span class="n">fake</span> <span class="o">=</span> <span class="n">faker</span><span class="o">.</span><span class="n">Faker</span><span class="p">()</span>
-    <span class="k">async</span> <span class="k">with</span> <span class="n">httpx2</span><span class="o">.</span><span class="n">AsyncClient</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
-        <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"https://jsonplaceholder.typicode.com/posts/42"</span><span class="p">)</span>
+        <span class="n">fake</span> <span class="o">=</span> <span class="n">faker</span><span class="o">.</span><span class="n">Faker</span><span class="p">()</span>
+        <span class="k">async</span> <span class="k">with</span> <span class="n">httpx2</span><span class="o">.</span><span class="n">AsyncClient</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+            <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+                <span class="s2">"https://tutorial.beeware.org/tutorial/message.json"</span>
+            <span class="p">)</span>
 
-    <span class="n">payload</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+        <span class="n">payload</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
 
-    <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
-        <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
-            <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
-            <span class="sa">f</span><span class="s2">"Un mensaje de </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">payload</span><span class="p">[</span><span class="s1">'body'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
+            <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
+                <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
+                <span class="sa">f</span><span class="s2">"A message from </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">payload</span><span class="p">[</span><span class="s1">'body'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="p">)</span>
         <span class="p">)</span>
-    <span class="p">)</span>
 </code></pre></div>
 <div class="admonition">
 <p class="admonition-title">Errores SSL en Android</p>
@@ -1829,7 +1840,7 @@ aria-label="Cabecera"
 <li>El gestor de contexto utilizado para crear el cliente está marcado como <code>async</code>. Esto le indica a Python que existe una oportunidad de liberar el control a medida que se entra y se sale del gestor de contexto.</li>
 <li>La invocación a <code>get</code> se hace con una palabra clave <code>await</code>. Esto indica a la aplicación que mientras esperamos la respuesta de la red, la aplicación puede liberar el control al bucle de eventos. Hemos visto esta palabra clave antes —también usamos <code>await</code> cuando exhibimos el cuadro de diálogo. La razón para su uso es la misma que para la petición HTTP —necesitamos decirle a la aplicación que mientras se muestra el cuadro de diálogo, y estamos esperando a que el usuario pulse un botón, está bien liberar el control de nuevo al bucle de evento.</li>
 </ol>
-<p>También es importante tener en cuenta que el propio manejador se define como <code>async def</code>, en lugar de sólo <code>def</code>. Esto indica a Python que el método es una co‐rutina asíncrona. Hicimos este cambio en el Tutorial 3 cuando añadimos el cuadro de diálogo. Sólo puedes usar sentencias <code>await</code> dentro de un método declarado como <code>async def</code>.</p>
+<p>It's also important to note that the handler itself is defined as <code>async def</code>, rather than just <code>def</code>. This tells Python that the method is an asynchronous coroutine. We made this change back in <a href="../tutorial-4/">Tutorial 4</a> when we added the dialog box. You can only use <code>await</code> statements inside a method that is declared as <code>async def</code>.</p>
 <p>Toga te permite utilizar métodos regulares o co‐rutinas asíncronas como manejadores; Toga gestiona todo entre bastidores para asegurarse de que el manejador es invocado o esperado según sea necesario.</p>
 <p>Si guardas estos cambios y vuelves a ejecutar la aplicación en modo desarrollo, no habría ningún cambio obvio para la aplicación. Sin embargo, al pulsar en el botón para disparar el cuadro de diálogo, puede notar una serie de mejoras sutiles:</p>
 <ul>

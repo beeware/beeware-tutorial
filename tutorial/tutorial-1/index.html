@@ -1705,12 +1705,12 @@ aria-label="Header"
 <li><strong>Formal Name</strong> - Accept the default value: <code>Hello World</code>.</li>
 <li><strong>App Name</strong> - Accept the default value: <code>helloworld</code>.</li>
 <li><strong>Bundle Identifier</strong> - If you own your own domain, enter that domain in reversed order. (For example, if you own the domain "cupcakes.com", enter <code>com.cupcakes</code> as the bundle). If you don't own your own domain, accept the default bundle (<code>com.example</code>).</li>
-<li><strong>Project Name</strong> - Accept the default value: <code>Hello World</code>.</li>
+<li><strong>Project Name</strong> - Accept the default value: <code>helloworld</code>.</li>
 <li><strong>Description</strong> - Accept the default value (or, if you want to be really creative, come up with your own description!)</li>
 <li><strong>Author</strong> - Enter your own name here.</li>
 <li><strong>Author's Email</strong> - Enter your own email address. This will be used in the configuration file, in help text, and anywhere that an email is required when submitting the app to an app store.</li>
 <li><strong>Application URL</strong> - The URL of the landing page for your application. Again, if you own your own domain, enter a URL at that domain (including the <code>https://</code>). Otherwise, just accept the default URL (<code>https://example.com/helloworld</code>). This URL doesn't need to actually exist (for now); it will only be used if you publish your application to an app store.</li>
-<li><strong>Project License</strong> - Accept the default license (BSD). This won't affect anything about the operation of the tutorial, though - so if you have particularly strong feelings about license choice, feel free to choose another license.</li>
+<li><strong>Project License</strong> - Accept the default license (BSD 3-Clause). This won't affect anything about the operation of the tutorial, though - so if you have particularly strong feelings about license choice, feel free to choose another license.</li>
 </ul>
 <p>Briefcase will then generate a project skeleton for you to use. If you've followed this tutorial so far, and accepted the defaults as described, your file system should look something like:</p>
 <div class="highlight"><pre><span></span><code>beeware-tutorial/
@@ -1720,14 +1720,12 @@ aria-label="Header"
     ├── CHANGELOG
     ├── LICENSE
     ├── pyproject.toml
-    ├── README.rst
+    ├── README.md
     ├── src/
     │   └── helloworld/
     │       ├── app.py
     │       ├── __init__.py
-    │       ├── __main__.py
-    │       └── resources/
-    │           └── README
+    │       └── __main__.py
     └── tests/
         ├── helloworld.py
         ├── __init__.py
@@ -1745,9 +1743,9 @@ aria-label="Header"
 
 <span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">Creating virtual environment (dev.cpython-313-darwin)... done</span>
+<span class="go">Creating virtual environment (venv-dev.cpython-313-darwin)... done</span>
 
-<span class="go">[hello-world] Installing requirements...</span>
+<span class="go">[helloworld] Installing requirements...</span>
 <span class="go">...</span>
 
 <span class="go">[helloworld] Starting in dev mode...</span>
@@ -1760,9 +1758,9 @@ aria-label="Header"
 
 <span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">Creating virtual environment (dev.cpython-313-x86_64-linux-gnu)... done</span>
+<span class="go">Creating virtual environment (venv-dev.cpython-313-x86_64-linux-gnu)... done</span>
 
-<span class="go">[hello-world] Installing requirements...</span>
+<span class="go">[helloworld] Installing requirements...</span>
 <span class="go">...</span>
 
 <span class="go">[helloworld] Starting in dev mode...</span>
@@ -1775,9 +1773,9 @@ aria-label="Header"
 
 <span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">Creating virtual environment (dev.cp313-win_amd64)... done</span>
+<span class="go">Creating virtual environment (venv-dev.cp313-win_amd64)... done</span>
 
-<span class="go">[hello-world] Installing requirements...</span>
+<span class="go">[helloworld] Installing requirements...</span>
 <span class="go">...</span>
 
 <span class="go">[helloworld] Starting in dev mode...</span>

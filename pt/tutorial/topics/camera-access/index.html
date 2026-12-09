@@ -1682,16 +1682,16 @@ aria-label="Cabeçalho"
 <h2 id="adicionar-codigo-para-tirar-uma-foto">Adicionar código para tirar uma foto<a class="headerlink" href="#adicionar-codigo-para-tirar-uma-foto" title="Permanent link">&para;</a></h2>
 <p>O assistente gerou um novo projeto Toga vazio. Agora podemos adicionar o código para tirar e exibir uma fotografia. Edite o <code>app.py</code> da nova aplicação para que tenha o seguinte conteúdo:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">toga</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">toga.style.pack</span><span class="w"> </span><span class="kn">import</span> <span class="n">COLUMN</span><span class="p">,</span> <span class="n">ROW</span>
-
+<span class="hll"><span class="kn">from</span><span class="w"> </span><span class="nn">toga.style.pack</span><span class="w"> </span><span class="kn">import</span> <span class="n">COLUMN</span>
+</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">HelloCamera</span><span class="p">(</span><span class="n">toga</span><span class="o">.</span><span class="n">App</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">startup</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">main_box</span> <span class="o">=</span> <span class="n">toga</span><span class="o">.</span><span class="n">Box</span><span class="p">()</span>
-
-<span class="hll">        <span class="bp">self</span><span class="o">.</span><span class="n">photo</span> <span class="o">=</span> <span class="n">toga</span><span class="o">.</span><span class="n">ImageView</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="hll">        <span class="n">main_box</span> <span class="o">=</span> <span class="n">toga</span><span class="o">.</span><span class="n">Box</span><span class="p">(</span><span class="n">direction</span><span class="o">=</span><span class="n">COLUMN</span><span class="p">)</span>
+</span><span class="hll">
+</span><span class="hll">        <span class="bp">self</span><span class="o">.</span><span class="n">photo</span> <span class="o">=</span> <span class="n">toga</span><span class="o">.</span><span class="n">ImageView</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
 </span><span class="hll">        <span class="n">camera_button</span> <span class="o">=</span> <span class="n">toga</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span>
-</span><span class="hll">            <span class="s2">"Tirar foto"</span><span class="p">,</span>
+</span><span class="hll">            <span class="s2">"Take photo"</span><span class="p">,</span>
 </span><span class="hll">            <span class="n">on_press</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">take_photo</span><span class="p">,</span>
 </span><span class="hll">            <span class="n">margin</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
 </span><span class="hll">        <span class="p">)</span>
@@ -1714,15 +1714,15 @@ aria-label="Cabeçalho"
 </span><span class="hll">        <span class="k">except</span> <span class="ne">NotImplementedError</span><span class="p">:</span>
 </span><span class="hll">            <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
 </span><span class="hll">                <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
-</span><span class="hll">                    <span class="s2">"Oh não!"</span><span class="p">,</span>
-</span><span class="hll">                    <span class="s2">"A API de Camera não está implementada nesta plataforma"</span><span class="p">,</span>
+</span><span class="hll">                    <span class="s2">"Oh no!"</span><span class="p">,</span>
+</span><span class="hll">                    <span class="s2">"The Camera API is not implemented on this platform"</span><span class="p">,</span>
 </span><span class="hll">                <span class="p">)</span>
 </span><span class="hll">            <span class="p">)</span>
 </span><span class="hll">        <span class="k">except</span> <span class="ne">PermissionError</span><span class="p">:</span>
 </span><span class="hll">            <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
 </span><span class="hll">                <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
-</span><span class="hll">                    <span class="s2">"Oh não!"</span><span class="p">,</span>
-</span><span class="hll">                    <span class="s2">"Não tem permissão de tirar fotos"</span><span class="p">,</span>
+</span><span class="hll">                    <span class="s2">"Oh no!"</span><span class="p">,</span>
+</span><span class="hll">                    <span class="s2">"You have not granted permission to take photos"</span><span class="p">,</span>
 </span><span class="hll">                <span class="p">)</span>
 </span><span class="hll">            <span class="p">)</span>
 </span>
@@ -1730,9 +1730,10 @@ aria-label="Cabeçalho"
 <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
     <span class="k">return</span> <span class="n">HelloCamera</span><span class="p">()</span>
 </code></pre></div>
-<p>Esse código tem duas alterações em relação à aplicação predefinida que é gerada pelo Briefcase. Essas adições estão destacadas em cima:</p>
+<p>This code has some changes over the default app that is generated by Briefcase. These changes are highlighted above:</p>
 <ol>
-<li>O primeiro bloco de código destacado (no método <code>startup()</code>) adiciona os dois widgets necessários para controlar a câmera: uma <code>Vista e Imagem</code> para mostrar uma foto e um <code>Botão</code> para acionar a câmera.</li>
+<li>The <code>COLUMN</code> style constant is imported, and used to lay out the main box as a column (as we did in <a href="../../tutorial-2/">Tutorial 2</a>).</li>
+<li>The first highlighted code block in the <code>startup()</code> method adds the two widgets needed to control the camera: an <code>ImageView</code> to display a photo; and a <code>Button</code> to trigger the camera.</li>
 <li>O segundo bloco de código destacado (o método <code>take_photo()</code>) define o manipulador de eventos quando o botão é pressionado. Esse manipulador primeiro confirma se a aplicação tem permissão para tirar uma foto; se não houver permissão, ela será solicitada. Em seguida, a foto é tirada. A solicitação de permissão e a solicitação para tirar uma foto são solicitações assíncronas e, portanto, exigem o uso de <code>await</code>; enquanto a aplicação está à espera que o utilizador confirme as permissões ou tire a foto, o ciclo de eventos da aplicação pode continuar em segundo plano.</li>
 </ol>
 <p>Se a câmera tirar uma foto com sucesso, ela vai retornar um objeto <code>Image</code> que pode ser atribuído como conteúdo do <code>ImageView</code>. Se o pedido de foto tiver sido cancelado pelo utilizador, a chamada <code>self.camera.take_photo()</code> vai retornar <code>None</code> e o resultado pode ser ignorado. Se o utilizador não conceder permissão para usar a câmera ou se a câmera não estiver implementada na plataforma atual, será gerado um erro e será mostrada uma caixa de diálogo ao utilizador.</p>
@@ -1762,7 +1763,7 @@ aria-label="Cabeçalho"
 </div>
 <p>Quando a aplicação for executada, vai ver um botão. Pressione o botão, e a caixa de diálogo da câmera predefinida da plataforma será exibida. Tire uma foto; o diálogo da câmera vai desaparecer e a foto será exibida na aplicação, logo por cima do botão. Poderá depois tirar outra foto, que vai substituir a primeira.</p>
 <h2 id="adicionar-mais-permissoes">Adicionar mais permissões<a class="headerlink" href="#adicionar-mais-permissoes" title="Permanent link">&para;</a></h2>
-<p>As permissões são declaradas nos ficheiros que são gerados durante a chamada original para <code>briefcase create</code>. Infelizmente, o Briefcase não pode atualizar esses ficheiros se eles já tiverem sido gerados inicialmente; portanto, se quiser adicionar uma nova permissão à sua aplicação ou modificar as permissões existentes, será necessário recriar a aplicação. Pode fazer isso executando novamente o <code>briefcase create</code>; isto vai avisa-lo que a aplicação existente vai ser sobrescrita e, em seguida, gerar novamente a aplicação com as novas permissões.</p>
+<p>Permissions are declared in the files that are generated during the original call to <code>briefcase create</code>. Briefcase can't update these files once they've been initially generated; so if you want to add a new permission to your app, or modify existing permissions, you'll need to re-create the app. Briefcase will detect when your permissions have changed; the next time you run <code>briefcase build</code> or <code>briefcase run</code>, you will be asked if you want to re-generate the app template. You can also re-create the app manually by re-running <code>briefcase create</code>; this will warn you that the existing app will be overwritten, and then regenerate the application with the new permissions.</p>
 
 
 

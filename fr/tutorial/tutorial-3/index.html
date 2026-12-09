@@ -1686,63 +1686,69 @@ aria-label="En-tête"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>create
 
-<span class="go">[helloworld] Génération du modèle d'application...</span>
-<span class="go">Utilisation du modèle d'application : https://github.com/beeware/briefcase-macOS-app-template.git, branche v0.3.18</span>
+<span class="go">[helloworld] Generating application template...</span>
+<span class="go">Using app template: https://github.com/beeware/briefcase-macOS-app-template.git, branch v0.4.8</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Installation du paquet de support...</span>
+<span class="go">[helloworld] Installing support package...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Installation du code de l'application...</span>
-<span class="go">Installation de src/helloworld... terminée</span>
-
-<span class="go">[helloworld] Installation des prérequis...</span>
+<span class="go">[helloworld] Creating app environment...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Installation des ressources de l'application...</span>
+<span class="go">[helloworld] Installing stub binary...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Suppression du contenu inutile de l'application...</span>
-<span class="go">Suppression du contenu inutile du bundle de l'application... terminée</span>
+<span class="go">[helloworld] Installing application code...</span>
+<span class="go">Installing src/helloworld... done</span>
 
-<span class="go">[helloworld] Création de build/helloworld/macos/app</span>
+<span class="go">[helloworld] Installing requirements...</span>
+<span class="go">...</span>
+
+<span class="go">[helloworld] Installing application resources...</span>
+<span class="go">...</span>
+
+<span class="go">[helloworld] Removing unneeded app content...</span>
+<span class="go">Removing unneeded app bundle content... done</span>
+
+<span class="go">[helloworld] Created build/helloworld/macos/app</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>create
 
-<span class="go">[helloworld] Finalisation de la configuration de l'application...</span>
-<span class="go">Cible : ubuntu:jammy (base Debian du fournisseur)</span>
-<span class="go">Détermination de la version de glibc... terminé</span>
-<span class="go">Cible : glibc 2.35</span>
-<span class="go">Cible : Python 3.10</span>
+<span class="go">[helloworld] Finalizing application configuration...</span>
+<span class="go">Targeting ubuntu:noble (Vendor base debian)</span>
+<span class="go">Determining glibc version... done</span>
+<span class="go">Targeting glibc 2.39</span>
+<span class="go">Targeting Python3.12</span>
 
-<span class="go">[helloworld] Génération du modèle d'application...</span>
-<span class="go">Utilisation du modèle d'application : https://github.com/beeware/briefcase-linux-AppImage-template.git, branche v0.3.18</span>
+<span class="go">[helloworld] Generating application template...</span>
+<span class="go">Using app template: https://github.com/beeware/briefcase-linux-AppImage-template.git, branch v0.4.8</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Installation du paquet de support...</span>
-<span class="go">Aucun paquet de support requis.</span>
+<span class="go">[helloworld] Installing support package...</span>
+<span class="go">No support package required.</span>
 
-<span class="go">[helloworld] Installation du code de l'application...</span>
-<span class="go">Installation de src/helloworld... terminé</span>
+<span class="go">[helloworld] Installing application code...</span>
+<span class="go">Installing src/helloworld... done</span>
 
-<span class="go">[helloworld] Installation des dépendances...</span>
+<span class="go">[helloworld] Installing requirements...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Installation des ressources de l'application...</span>
+<span class="go">[helloworld] Installing application resources...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Suppression du contenu inutile de l'application...</span>
-<span class="go">Suppression du contenu inutile du bundle de l'application... terminé</span>
+<span class="go">[helloworld] Removing unneeded app content...</span>
+<span class="go">Removing unneeded app bundle content... done</span>
 
-<span class="go">[helloworld] Créé build/helloworld/linux/ubuntu/jammy</span>
+<span class="go">[helloworld] Created build/helloworld/linux/ubuntu/noble</span>
 </code></pre></div>
 <div class="admonition">
 <p class="admonition-title">Erreurs concernant les versions de Python</p>
 <p>Si vous recevez un message d'erreur qui ressemble à quelque chose comme :</p>
 <blockquote>
-<p>La version de Python utilisée pour faire fonctionner Briefcase (3.12) n'est pas la version système python3 (3.10).</p>
+<p>The version of Python being used to run Briefcase (3.13) is not the system python3 (3.12).</p>
 </blockquote>
 <p>Vous devrez recréer votre environnement virtuel en utilisant le système <code>python3</code>. L'utilisation du système Python est une condition nécessaire à l'empaquetage de votre application.</p>
 </div>
@@ -1750,23 +1756,23 @@ aria-label="En-tête"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase create
 
-<span class="go">[helloworld] Génération du modèle d'application...</span>
-<span class="go">Utilisation du modèle d'application : https://github.com/beeware/briefcase-windows-app-template.git, branche v0.3.18</span>
+<span class="go">[helloworld] Generating application template...</span>
+<span class="go">Using app template: https://github.com/beeware/briefcase-windows-app-template.git, branch v0.4.8</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Installation du paquet de support...</span>
+<span class="go">[helloworld] Installing support package...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Installation du code de l'application...</span>
-<span class="go">Installation de src/helloworld... terminée</span>
+<span class="go">[helloworld] Installing application code...</span>
+<span class="go">Installing src/helloworld... done</span>
 
-<span class="go">[helloworld] Installation des prérequis...</span>
+<span class="go">[helloworld] Installing requirements...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Installation des ressources de l'application...</span>
+<span class="go">[helloworld] Installing application resources...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Créé build\helloworld\windows\app</span>
+<span class="go">[helloworld] Created build\helloworld\windows\app</span>
 </code></pre></div>
 </div>
 </div>
@@ -1802,37 +1808,38 @@ aria-label="En-tête"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>build
 
-<span class="go">[helloworld] Application de signature ad hoc...</span>
-<span class="go">...</span>
-<span class="go">Signature de build/helloworld/macos/app/Hello World.app</span>
-<span class="go">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100,0 % • 00:07</span>
+<span class="go">[helloworld] Building App...</span>
+<span class="go">Renaming stub binary... done</span>
 
-<span class="go">[helloworld] Compilation de build/helloworld/macos/app/Hello World.app</span>
+<span class="go">[helloworld] Ad-hoc signing app...</span>
+<span class="go">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0% • 00:07</span>
+
+<span class="go">[helloworld] Built build/helloworld/macos/app/Hello World.app</span>
 </code></pre></div>
 <p>Sous macOS, la commande <code>build</code> n'a pas besoin de <em>compiler</em> quoi que ce soit, mais elle doit signer le contenu du binaire pour qu'il puisse être exécuté. Cette signature est une signature <em>ad hoc</em> - elle ne fonctionnera que sur <em>votre</em> machine ; si vous voulez distribuer l'application à d'autres, vous devrez fournir une signature complète.</p>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>build
 
-<span class="go">[helloworld] Finalisation de la configuration de l'application...</span>
-<span class="go">Cible : ubuntu:jammy (base Debian du fournisseur)</span>
-<span class="go">Détermination de la version de glibc... terminé</span>
-<span class="go">Cible : glibc 2.35</span>
-<span class="go">Cible : Python 3.10</span>
+<span class="go">[helloworld] Finalizing application configuration...</span>
+<span class="go">Targeting ubuntu:noble (Vendor base debian)</span>
+<span class="go">Determining glibc version... done</span>
+<span class="go">Targeting glibc 2.39</span>
+<span class="go">Targeting Python3.12</span>
 
-<span class="go">[helloworld] Compilation de l'application...</span>
-<span class="go">Compilation du binaire bootstrap...</span>
-<span class="go">make : Entrée dans le répertoire '/home/brutus/beeware-tutorial/helloworld/build/linux/ubuntu/jammy/bootstrap'</span>
+<span class="go">[helloworld] Building application...</span>
+<span class="go">Build bootstrap binary...</span>
+<span class="go">make: Entering directory '/home/brutus/beeware-tutorial/helloworld/build/linux/ubuntu/noble/bootstrap'</span>
 <span class="go">...</span>
-<span class="go">make : Sortie du répertoire '/home/brutus/beeware-tutorial/helloworld/build/linux/ubuntu/jammy/bootstrap'</span>
-<span class="go">Compilation du binaire bootstrap... terminé</span>
-<span class="go">Installation de la licence... terminé</span>
-<span class="go">Installation du journal des modifications... terminé</span>
-<span class="go">Installation de la page de manuel... terminé</span>
-<span class="go">Mise à jour des permissions des fichiers... terminé</span>
-<span class="go">Décompilation du binaire... terminé</span>
+<span class="go">make: Leaving directory '/home/brutus/beeware-tutorial/helloworld/build/linux/ubuntu/noble/bootstrap'</span>
+<span class="go">Building bootstrap binary... done</span>
+<span class="go">Installing license... done</span>
+<span class="go">Installing changelog... done</span>
+<span class="go">Installing man page... done</span>
+<span class="go">Updating file permissions... done</span>
+<span class="go">Stripping binary... done</span>
 
-<span class="go">[helloworld] Compilé build/helloworld/linux/ubuntu/jammy/helloworld-0.0.1/usr/bin/helloworld</span>
+<span class="go">[helloworld] Built build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/bin/helloworld</span>
 </code></pre></div>
 <p>Une fois cette étape terminée, le dossier <code>build</code> contiendra un dossier <code>helloworld-0.0.1</code> qui contient un miroir du système de fichiers Linux <code>/usr</code>. Ce miroir du système de fichiers contiendra un dossier <code>bin</code> avec un binaire <code>helloworld</code>, ainsi que les dossiers <code>lib</code> et <code>share</code> nécessaires pour supporter le binaire.</p>
 </div>
@@ -1859,63 +1866,49 @@ aria-label="En-tête"
 
 <span class="go">[helloworld] Démarrage de l'application...</span>
 <span class="go">===========================================================================</span>
-<span class="go">Configuration de l'environnement Python isolé...</span>
-<span class="go">Pré-initialisation du runtime Python...</span>
-<span class="go">PythonHome : /Users/brutus/beeware-tutorial/helloworld/macOS/app/Hello World/Hello World.app/Contents/Resources/support/python-stdlib</span>
-<span class="go">PYTHONPATH :</span>
-<span class="go">- /Users/brutus/beeware-tutorial/helloworld/macOS/app/Hello World/Hello World.app/Contents/Resources/support/python311.zip</span>
-<span class="go">- /Users/brutus/beeware-tutorial/helloworld/macOS/app/Hello World/Hello World.app/Contents/Resources/support/python-stdlib</span>
-<span class="go">- /Users/brutus/beeware-tutorial/helloworld/macOS/app/Hello World/Hello World.app/Contents/Resources/support/python-stdlib/lib-dynload</span>
-<span class="go">- /Users/brutus/beeware-tutorial/helloworld/macOS/app/Hello World/Hello World.app/Contents/Resources/app_packages</span>
-<span class="go">- /Users/brutus/beeware-tutorial/helloworld/macOS/app/Hello World/Hello World.app/Contents/Resources/app</span>
-<span class="go">Configuration de argc/argv...</span>
-<span class="go">Initialisation du runtime Python...</span>
-<span class="go">Installation du gestionnaire NSLog Python...</span>
-<span class="go">Exécution du module d'application : helloworld</span>
-<span class="go">---------------------------------------------------------------------------</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run
 
-<span class="go">[helloworld] Finalisation de la configuration de l'application...</span>
-<span class="go">Cible : ubuntu:jammy (base Debian du fournisseur)</span>
-<span class="go">Détermination de la version de glibc... terminé</span>
-<span class="go">Cible : glibc 2.35</span>
-<span class="go">Cible : Python 3.10</span>
+<span class="go">[helloworld] Finalizing application configuration...</span>
+<span class="go">Targeting ubuntu:noble (Vendor base debian)</span>
+<span class="go">Determining glibc version... done</span>
+<span class="go">Targeting glibc 2.39</span>
+<span class="go">Targeting Python3.12</span>
 
-<span class="go">[helloworld] Démarrage de l'application...</span>
+<span class="go">[helloworld] Starting app...</span>
 <span class="go">===========================================================================</span>
-<span class="go">Chemin d'installation : /home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/jammy/helloworld-0.0.1/usr</span>
-<span class="go">Pré-initialisation du runtime Python...</span>
-<span class="go">PYTHONPATH :</span>
-<span class="go">- /usr/lib/python3.10</span>
-<span class="go">- /usr/lib/python3.10/lib-dynload</span>
-<span class="go">- /home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/jammy/helloworld-0.0.1/usr/lib/helloworld/app</span>
-<span class="go">- /home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/jammy/helloworld-0.0.1/usr/lib/helloworld/app_packages</span>
-<span class="go">Configuration de argc/argv...</span>
-<span class="go">Initialisation du runtime Python...</span>
-<span class="go">Exécution du module d'application : helloworld</span>
+<span class="go">Install path: /home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr</span>
+<span class="go">Pre-initializing Python runtime...</span>
+<span class="go">PYTHONPATH:</span>
+<span class="go">- /usr/lib/python3.12</span>
+<span class="go">- /usr/lib/python3.12/lib-dynload</span>
+<span class="go">- /home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/lib/helloworld/app</span>
+<span class="go">- /home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/lib/helloworld/app_packages</span>
+<span class="go">Configure argc/argv...</span>
+<span class="go">Initializing Python runtime...</span>
+<span class="go">Running app module: helloworld</span>
 <span class="go">---------------------------------------------------------------------------</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase run
 
-<span class="go">[helloworld] Démarrage de l'application...</span>
+<span class="go">[helloworld] Starting app...</span>
 
 <span class="go">===========================================================================</span>
-<span class="go">Début du journal : 2023-04-23 04:47:45Z</span>
-<span class="go">Pré-initialisation du runtime Python...</span>
-<span class="go">PythonHome : C:\Users\brutus\beeware-tutorial\helloworld\windows\app\Hello World\src</span>
-<span class="go">PYTHONPATH :</span>
-<span class="go">- C:\Users\brutus\beeware-tutorial\helloworld\windows\app\Hello World\src\python39.zip</span>
+<span class="go">Log started: 2023-04-23 04:47:45Z</span>
+<span class="go">PreInitializing Python runtime...</span>
+<span class="go">PythonHome: C:\Users\brutus\beeware-tutorial\helloworld\windows\app\Hello World\src</span>
+<span class="go">PYTHONPATH:</span>
+<span class="go">- C:\Users\brutus\beeware-tutorial\helloworld\windows\app\Hello World\src\python313.zip</span>
 <span class="go">- C:\Users\brutus\beeware-tutorial\helloworld\windows\app\Hello World\src</span>
 <span class="go">- C:\Users\brutus\beeware-tutorial\helloworld\windows\app\Hello World\src\app_packages</span>
 <span class="go">- C:\Users\brutus\beeware-tutorial\helloworld\windows\app\Hello World\src\app</span>
-<span class="go">Configuration de argc/argv...</span>
-<span class="go">Initialisation du runtime Python...</span>
-<span class="go">Exécution du module d'application : helloworld</span>
+<span class="go">Configure argc/argv...</span>
+<span class="go">Initializing Python runtime...</span>
+<span class="go">Running app module: helloworld</span>
 <span class="go">---------------------------------------------------------------------------</span>
 </code></pre></div>
 </div>
@@ -1931,30 +1924,27 @@ aria-label="En-tête"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>package<span class="w"> </span>--adhoc-sign
 
-<span class="go">[helloworld] Signature de l'application...</span>
+<span class="go">[helloworld] Signing app...</span>
 
-<span class="go">*************************************************************************</span>
-<span class="go">** AVERTISSEMENT : Signature avec une identité ad hoc **</span>
-<span class="go">*************************************************************************</span>
+<span class="go">********************************************************************************</span>
+<span class="go">**                  WARNING: Signing with an ad-hoc identity                  **</span>
+<span class="go">********************************************************************************</span>
 
-<span class="go"> Cette application est signée avec une identité ad hoc. L'application</span>
-<span class="go">    qui en résulte fonctionnera sur cet ordinateur, mais ne fonctionnera pas sur l'ordinateur</span>
-<span class="go">    d'une autre personne.</span>
+<span class="go">  This app is being signed with an ad-hoc identity. The resulting app will run</span>
+<span class="go">  on this computer, but will not run on anyone else's computer.</span>
 
-<span class="go"> Pour générer une application pouvant être distribuée à d'autres, vous devez</span>
-<span class="go">    obtenir un certificat de distribution d'application auprès d'Apple, puis</span>
-<span class="go">    sélectionner l'identité de développeur associée à ce certificat</span>
-<span class="go">    lors de l'exécution de « briefcase package ».</span>
+<span class="go">  To generate an app that can be distributed to others, you must obtain an</span>
+<span class="go">  application distribution certificate from Apple, and select the developer</span>
+<span class="go">  identity associated with that certificate when running 'briefcase package'.</span>
 
-<span class="go">*************************************************************************</span>
+<span class="go">********************************************************************************</span>
+<span class="go">Signing app with ad-hoc identity...</span>
+<span class="go">     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0% • 00:07</span>
 
-<span class="go">Signature de l'application avec une identité ad hoc...</span>
-<span class="go"> ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100,0 % • 00:07</span>
+<span class="go">[helloworld] Building DMG...</span>
+<span class="go">Building Hello World-0.0.1.dmg... done</span>
 
-<span class="go">[helloworld] Création du fichier DMG...</span>
-<span class="go">Création de dist/Hello World-0.0.1.dmg</span>
-
-<span class="go">[helloworld] Fichier dist/Hello World-0.0.1.dmg créé</span>
+<span class="go">[helloworld] Packaged dist/Hello World-0.0.1.dmg</span>
 </code></pre></div>
 <p>Le dossier <code>dist</code> contiendra un fichier nommé <code>Hello World-0.0.1.dmg</code>. Si vous localisez ce fichier dans le Finder, et que vous double-cliquez sur son icône, vous monterez le DMG, ce qui vous donnera une copie de l'application Hello World, et un lien vers votre dossier Applications pour faciliter l'installation. Faites glisser le fichier de l'application dans Applications, et vous aurez installé votre application. Envoyez le fichier DMG à un ami, qui devrait pouvoir faire de même.</p>
 <p>Dans cet exemple, nous avons utilisé l'option <code>--adhoc-sign</code> - c'est-à-dire que nous signons notre application avec des informations d'identification <em>ad hoc</em> - des informations d'identification temporaires qui ne fonctionneront que sur votre machine. Nous avons fait cela pour que le tutoriel reste simple. La mise en place d'identités de signature de code est un peu fastidieuse, et elles ne sont <em>nécessaires</em> que si vous avez l'intention de distribuer votre application à d'autres personnes. Si nous publiions une application réelle pour que d'autres puissent l'utiliser, nous devrions spécifier de vraies informations d'identification.</p>
@@ -1964,19 +1954,19 @@ aria-label="En-tête"
 <p>Le résultat de l'étape du paquetage sera légèrement différent selon votre distribution Linux. Si vous êtes sur une distribution dérivée de Debian, vous verrez :</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>package
 
-<span class="go">[helloworld] Finalisation de la configuration de l'application...</span>
-<span class="go">Cible : ubuntu:jammy (base Debian du fournisseur)</span>
-<span class="go">Détermination de la version de glibc... terminé</span>
-<span class="go">Cible : glibc 2.35</span>
-<span class="go">Cible : Python 3.10</span>
+<span class="go">[helloworld] Finalizing application configuration...</span>
+<span class="go">Targeting ubuntu:noble (Vendor base debian)</span>
+<span class="go">Determining glibc version... done</span>
+<span class="go">Targeting glibc 2.39</span>
+<span class="go">Targeting Python3.12</span>
 
-<span class="go">[helloworld] Création du paquet .deb...</span>
-<span class="go">Écriture du fichier de contrôle du paquet Debian... terminé</span>
+<span class="go">[helloworld] Building .deb package...</span>
+<span class="go">Write Debian package control file... done</span>
 
-<span class="go">dpkg-deb : création du paquet « helloworld » dans « helloworld-0.0.1.deb ».</span>
-<span class="go">Création du paquet Debian... terminé</span>
+<span class="go">dpkg-deb: building package 'helloworld' in 'helloworld-0.0.1.deb'.</span>
+<span class="go">Building Debian package... done</span>
 
-<span class="go">[helloworld] Paquet dist/helloworld_0.0.1-1~ubuntu-jammy_amd64.deb</span>
+<span class="go">[helloworld] Packaged dist/helloworld_0.0.1-1~ubuntu-noble_amd64.deb</span>
 </code></pre></div>
 <p>Le dossier <code>dist</code> contiendra le fichier <code>.deb</code> qui a été généré.</p>
 <p>Si vous utilisez une distribution basée sur RHEL, vous verrez :</p>
@@ -2024,11 +2014,11 @@ aria-label="En-tête"
 <p>Si vous souhaitez créer un paquet pour une distribution Linux autre que celle que vous utilisez, Briefcase peut également vous aider - mais vous devrez installer Docker.</p>
 <p>Des installateurs officiels pour <a href="https://docs.docker.com/engine/install">Docker Engine</a> sont disponibles pour une série de distributions Unix. Suivez les instructions correspondant à votre plate-forme, mais assurez-vous de ne pas installer Docker en mode "sans racine".</p>
 <p>Une fois que vous avez installé Docker, vous devriez être en mesure de démarrer un conteneur Linux - par exemple :</p>
-<div class="highlight"><pre><span></span><code><span class="gp">$ </span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>ubuntu:22.04
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>ubuntu:24.04
 </code></pre></div>
-<p>vous montrera une invite Unix (quelque chose comme <code>root@84444e31cff9:/#</code>) à l'intérieur d'un conteneur Docker Ubuntu 22.04. Tapez Ctrl-D pour quitter Docker et revenir à votre shell local.</p>
-<p>Une fois que vous avez installé Docker, vous pouvez utiliser Briefcase pour construire un paquet pour n'importe quelle distribution Linux que Briefcase supporte en passant une image Docker comme argument. Par exemple, pour construire un paquet DEB pour Ubuntu 22.04 (Jammy), quel que soit le système d'exploitation sur lequel vous êtes, vous pouvez exécuter :</p>
-<div class="highlight"><pre><span></span><code><span class="gp">$ </span>package<span class="w"> </span>briefcase<span class="w"> </span>--target<span class="w"> </span>ubuntu:jammy
+<p>will show you a Unix prompt (something like <code>root@84444e31cff9:/#</code>) inside an Ubuntu 24.04 Docker container. Type Ctrl-D to exit Docker and return to your local shell.</p>
+<p>Once you've got Docker installed, you can use Briefcase to build a package for any Linux distribution that Briefcase supports by passing in a Docker image as an argument. For example, to build a DEB package for Ubuntu 24.04 (Noble), regardless of the operating system you're on, you can run:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>briefcase<span class="w"> </span>package<span class="w"> </span>--target<span class="w"> </span>ubuntu:noble
 </code></pre></div>
 <p>Ceci téléchargera l'image Docker pour le système d'exploitation choisi, créera un conteneur capable d'exécuter les builds de Briefcase, et construira le paquetage de l'application à l'intérieur de l'image. Une fois terminé, le dossier <code>dist</code> contiendra le paquet pour la distribution Linux cible.</p>
 </div>

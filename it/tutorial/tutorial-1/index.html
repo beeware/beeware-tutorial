@@ -1705,12 +1705,12 @@ aria-label="Intestazione"
 <li><strong>Nome formale</strong> - Accettare il valore predefinito: <code>Hello World</code>.</li>
 <li><strong>Nome applicazione</strong> - Accettare il valore predefinito: <code>helloworld</code>.</li>
 <li><strong>Bundle</strong> - Se si possiede un proprio dominio, inserirlo in ordine inverso. (Ad esempio, se si possiede il dominio "cupcakes.com", inserire <code>com.cupcakes</code> come bundle). Se non si possiede un dominio proprio, accettare il bundle predefinito (<code>com.example</code>).</li>
-<li><strong>Nome del progetto</strong> - Accettare il valore predefinito: <code>Hello World</code>.</li>
+<li><strong>Project Name</strong> - Accept the default value: <code>helloworld</code>.</li>
 <li><strong>Descrizione</strong> - Accettare il valore predefinito (o, se si vuole essere molto creativi, creare una descrizione personalizzata)</li>
 <li><strong>Autore</strong> - Inserire qui il proprio nome.</li>
 <li><strong>Email dell'autore</strong> - Inserire il proprio indirizzo e-mail. Verrà utilizzato nel file di configurazione, nel testo della guida e ovunque sia richiesto un indirizzo e-mail quando si invia l'applicazione a un app store.</li>
 <li><strong>URL</strong> - L'URL della pagina di destinazione dell'applicazione. Anche in questo caso, se si possiede un dominio proprio, inserire un URL di quel dominio (compreso <code>https://</code>). Altrimenti, accettare l'URL predefinito (<code>https://example.com/helloworld</code>). Questo URL non deve esistere (per ora); sarà usato solo se si pubblica l'applicazione su un app store.</li>
-<li><strong>Licenza</strong> - Accettare la licenza predefinita (BSD). Questo non influisce in alcun modo sul funzionamento del tutorial, quindi se si hanno sentimenti particolarmente forti riguardo alla scelta della licenza, si può scegliere liberamente un'altra licenza.</li>
+<li><strong>Project License</strong> - Accept the default license (BSD 3-Clause). This won't affect anything about the operation of the tutorial, though - so if you have particularly strong feelings about license choice, feel free to choose another license.</li>
 </ul>
 <p>Briefcase genererà quindi uno scheletro di progetto da utilizzare. Se avete seguito questo tutorial fino a questo punto e avete accettato le impostazioni predefinite come descritto, il vostro file system dovrebbe avere un aspetto simile a:</p>
 <div class="highlight"><pre><span></span><code>beeware-tutorial/
@@ -1720,18 +1720,16 @@ aria-label="Intestazione"
     ├── CHANGELOG
     ├── LICENSE
     ├── pyproject.toml
-    ├── README.rst
+    ├── README.md
     ├── src/
     │   └── helloworld/
-    │ ├── app.py
-    │ ├── __init__.py
-    │ ├── __main__.py
-    │ └── resources/
-    │ └── README
+    │       ├── app.py
+    │       ├── __init__.py
+    │       └── __main__.py
     └── tests/
         ├── helloworld.py
- ├── __init__.py
- └── test_app.py
+        ├── __init__.py
+        └── test_app.py
 </code></pre></div>
 <p>Questo scheletro è in realtà un'applicazione completamente funzionante, senza aggiungere altro. La cartella <code>src</code> contiene tutto il codice dell'applicazione, la cartella <code>tests</code> contiene una suite di test iniziale e il file <code>pyproject.toml</code> descrive come confezionare l'applicazione per la distribuzione. Se si apre <code>pyproject.toml</code> in un editor, si vedranno i dettagli di configurazione appena forniti a Briefcase.</p>
 <p>Ora che abbiamo un'applicazione stub, possiamo usare Briefcase per eseguire l'applicazione.</p>
@@ -1743,14 +1741,14 @@ aria-label="Intestazione"
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>helloworld
 <span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev
 
-<span class="go">[helloworld] Attivazione dell'ambiente di sviluppo...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">Creazione dell'ambiente virtuale (dev.cpython-313-darwin)... fatto</span>
+<span class="go">Creating virtual environment (venv-dev.cpython-313-darwin)... done</span>
 
-<span class="go">[hello-world] Installazione dei requisiti...</span>
+<span class="go">[helloworld] Installing requirements...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Avvio in modalità dev...</span>
+<span class="go">[helloworld] Starting in dev mode...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 </div>
@@ -1758,14 +1756,14 @@ aria-label="Intestazione"
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>helloworld
 <span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev
 
-<span class="go">[helloworld] Attivazione dell'ambiente di sviluppo...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">Creazione dell'ambiente virtuale (dev.cpython-313-x86_64-linux-gnu)... completata</span>
+<span class="go">Creating virtual environment (venv-dev.cpython-313-x86_64-linux-gnu)... done</span>
 
-<span class="go">[hello-world] Installazione dei requisiti...</span>
+<span class="go">[helloworld] Installing requirements...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Avvio in modalità dev...</span>
+<span class="go">[helloworld] Starting in dev mode...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 </div>
@@ -1773,14 +1771,14 @@ aria-label="Intestazione"
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span><span class="k">cd</span> helloworld
 <span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase dev
 
-<span class="go">[helloworld] Attivazione dell'ambiente di sviluppo...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">Creazione dell'ambiente virtuale (dev.cp313-win_amd64)... fatto</span>
+<span class="go">Creating virtual environment (venv-dev.cp313-win_amd64)... done</span>
 
-<span class="go">[hello-world] Installazione dei requisiti...</span>
+<span class="go">[helloworld] Installing requirements...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Avvio in modalità dev...</span>
+<span class="go">[helloworld] Starting in dev mode...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 </div>

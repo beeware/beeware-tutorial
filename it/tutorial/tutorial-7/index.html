@@ -1686,69 +1686,81 @@ aria-label="Intestazione"
 </code></pre></div>
 <p>Per rendere il nostro tutorial asincrono, modificare il gestore dell'evento <code>say_hello()</code> in modo che assomigli a questo:</p>
 <div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">say_hello</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">):</span>
-    <span class="n">fake</span> <span class="o">=</span> <span class="n">faker</span><span class="o">.</span><span class="n">Faker</span><span class="p">()</span>
-    <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
- <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
- <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
- <span class="sa">f</span><span class="s2">"Un messaggio da </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">text</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
- <span class="p">)</span>
-    <span class="p">)</span>
+        <span class="n">fake</span> <span class="o">=</span> <span class="n">faker</span><span class="o">.</span><span class="n">Faker</span><span class="p">()</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
+            <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
+                <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
+                <span class="sa">f</span><span class="s2">"A message from </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">text</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
 </code></pre></div>
 <p>Eseguiamo la nostra applicazione aggiornata in modalità sviluppatore di Briefcase per verificare che la nostra modifica abbia funzionato.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:5"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><input id="__tabbed_1_5" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">macOS</label><label for="__tabbed_1_2">Linux</label><label for="__tabbed_1_3">Windows</label><label for="__tabbed_1_4">Android</label><label for="__tabbed_1_5">iOS</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev
-<span class="go">Traceback (ultima chiamata più recente):</span>
-<span class="go">File ".../venv/bin/briefcase", riga 5, in &lt;module&gt;</span>
-<span class="go">    from briefcase.__main__ import main</span>
-<span class="go">File ".../venv/lib/python3.13/site-packages/briefcase/__main__.py", riga 3, in &lt;module&gt;</span>
-<span class="go">    from .cmdline import parse_cmdline</span>
-<span class="go">File ".../venv/lib/python3.13/site-packages/briefcase/cmdline.py", riga 6, in &lt;module&gt;</span>
-<span class="go">    da briefcase.commands import DevCommand, NewCommand, UpgradeCommand</span>
-<span class="go">File ".../venv/lib/python3.13/site-packages/briefcase/commands/__init__.py", riga 1, in &lt;modulo&gt;</span>
-<span class="go">    da .build import BuildCommand  # noqa</span>
-<span class="go">File ".../venv/lib/python3.13/site-packages/briefcase/commands/build.py", riga 5, in &lt;module&gt;</span>
-<span class="go">    da .base import BaseCommand, full_options</span>
-<span class="go">File ".../venv/lib/python3.13/site-packages/briefcase/commands/base.py", riga 14, in &lt;module&gt;</span>
+
+<span class="go">[helloworld] Activating dev environment...</span>
+
+<span class="go">[helloworld] Starting in dev mode...</span>
+<span class="go">===========================================================================</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="go">  File "&lt;string&gt;", line 1, in &lt;module&gt;</span>
+<span class="go">    import runpy, sys;sys.path.pop(0);sys.argv.extend([]);runpy.run_module("helloworld", run_name="__main__", alter_sys=True)</span>
+<span class="go">  File "&lt;frozen runpy&gt;", line 231, in run_module</span>
+<span class="go">  File "&lt;frozen runpy&gt;", line 98, in _run_module_code</span>
+<span class="go">  File "&lt;frozen runpy&gt;", line 88, in _run_code</span>
+<span class="go">  File "/Users/brutus/beeware-tutorial/helloworld/src/helloworld/__main__.py", line 1, in &lt;module&gt;</span>
+<span class="go">    from helloworld.app import main</span>
+<span class="go">  File "/Users/brutus/beeware-tutorial/helloworld/src/helloworld/app.py", line 5, in &lt;module&gt;</span>
 <span class="go">    import faker</span>
-<span class="go">ModuleNotFoundError: Nessun modulo denominato 'faker'</span>
+<span class="go">ModuleNotFoundError: No module named 'faker'</span>
+
+<span class="go">Problem running app helloworld (return code 1).</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev
-<span class="go">Traceback (ultima chiamata più recente):</span>
-<span class="go">File ".../venv/bin/briefcase", riga 5, in &lt;module&gt;</span>
-<span class="go">    from briefcase.__main__ import main</span>
-<span class="go">File ".../venv/lib/python3.13/site-packages/briefcase/__main__.py", riga 3, in &lt;module&gt;</span>
-<span class="go">    from .cmdline import parse_cmdline</span>
-<span class="go">File ".../venv/lib/python3.13/site-packages/briefcase/cmdline.py", riga 6, in &lt;module&gt;</span>
-<span class="go">    da briefcase.commands import DevCommand, NewCommand, UpgradeCommand</span>
-<span class="go">File ".../venv/lib/python3.13/site-packages/briefcase/commands/__init__.py", riga 1, in &lt;modulo&gt;</span>
-<span class="go">    da .build import BuildCommand  # noqa</span>
-<span class="go">File ".../venv/lib/python3.13/site-packages/briefcase/commands/build.py", riga 5, in &lt;module&gt;</span>
-<span class="go">    da .base import BaseCommand, full_options</span>
-<span class="go">File ".../venv/lib/python3.13/site-packages/briefcase/commands/base.py", riga 14, in &lt;module&gt;</span>
+
+<span class="go">[helloworld] Activating dev environment...</span>
+
+<span class="go">[helloworld] Starting in dev mode...</span>
+<span class="go">===========================================================================</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="go">  File "&lt;string&gt;", line 1, in &lt;module&gt;</span>
+<span class="go">    import runpy, sys;sys.path.pop(0);sys.argv.extend([]);runpy.run_module("helloworld", run_name="__main__", alter_sys=True)</span>
+<span class="go">  File "&lt;frozen runpy&gt;", line 231, in run_module</span>
+<span class="go">  File "&lt;frozen runpy&gt;", line 98, in _run_module_code</span>
+<span class="go">  File "&lt;frozen runpy&gt;", line 88, in _run_code</span>
+<span class="go">  File "/home/brutus/beeware-tutorial/helloworld/src/helloworld/__main__.py", line 1, in &lt;module&gt;</span>
+<span class="go">    from helloworld.app import main</span>
+<span class="go">  File "/home/brutus/beeware-tutorial/helloworld/src/helloworld/app.py", line 5, in &lt;module&gt;</span>
 <span class="go">    import faker</span>
-<span class="go">ModuleNotFoundError: Nessun modulo denominato 'faker'</span>
+<span class="go">ModuleNotFoundError: No module named 'faker'</span>
+
+<span class="go">Problem running app helloworld (return code 1).</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase dev
-<span class="go">Traceback (ultima chiamata più recente):</span>
-<span class="gp">File "...\venv\bin\briefcase", riga 5, in &lt;module&gt;</span>
-<span class="go">    from briefcase.__main__ import main</span>
-<span class="gp">File "...\venv\lib\python3.13\site-packages\briefcase\__main__.py", riga 3, in &lt;module&gt;</span>
-<span class="go">    from .cmdline import parse_cmdline</span>
-<span class="gp">File "...\venv\lib\python3.13\site-packages\briefcase\cmdline.py", riga 6, in &lt;module&gt;</span>
-<span class="go">    da briefcase.commands import DevCommand, NewCommand, UpgradeCommand</span>
-<span class="gp">File "...\venv\lib\python3.13\site-packages\briefcase\commands\__init__.py", riga 1, in &lt;modulo&gt;</span>
-<span class="go">    da .build import BuildCommand  # noqa</span>
-<span class="gp">File "...\venv\lib\python3.13\site-packages\briefcase\commands\build.py", riga 5, in &lt;module&gt;</span>
-<span class="go">    da .base import BaseCommand, full_options</span>
-<span class="gp">File "...\venv\lib\python3.13\site-packages\briefcase\commands\base.py", riga 14, in &lt;module&gt;</span>
+
+<span class="go">[helloworld] Activating dev environment...</span>
+
+<span class="go">[helloworld] Starting in dev mode...</span>
+<span class="go">===========================================================================</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="gp">  File "&lt;string&gt;</span><span class="s2">", line 1, in &lt;module&gt;</span>
+<span class="go">    import runpy, sys;sys.path.pop(0);sys.argv.extend([]);runpy.run_module("helloworld", run_name="__main__", alter_sys=True)</span>
+<span class="gp">  File "&lt;frozen runpy&gt;</span><span class="s2">", line 231, in run_module</span>
+<span class="gp">  File "&lt;frozen runpy&gt;</span><span class="s2">", line 98, in _run_module_code</span>
+<span class="gp">  File "&lt;frozen runpy&gt;</span><span class="s2">", line 88, in _run_code</span>
+<span class="gp">  File "C:\Users\brutus\beeware-tutorial\helloworld\src\helloworld\__main__.py", line 1, in &lt;module&gt;</span>
+<span class="go">    from helloworld.app import main</span>
+<span class="gp">  File "C:\Users\brutus\beeware-tutorial\helloworld\src\helloworld\app.py", line 5, in &lt;module&gt;</span>
 <span class="go">    import faker</span>
-<span class="go">ModuleNotFoundError: Nessun modulo denominato 'faker'</span>
+<span class="go">ModuleNotFoundError: No module named 'faker'</span>
+
+<span class="go">Problem running app helloworld (return code 1).</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -1767,11 +1779,21 @@ aria-label="Intestazione"
 <p>il file <code>pyproject.toml</code> è suddiviso in sezioni; una delle sezioni descrive le impostazioni per l'applicazione:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[tool.briefcase.app.helloworld]</span>
 <span class="n">formal_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Hello World"</span>
-<span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Un'app tutorial"</span>
-<span class="n">long_description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"""Qui dovrebbero essere inseriti ulteriori dettagli sull'app.</span>
+<span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"My first application"</span>
+<span class="n">long_description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"""More details about the app should go here.</span>
 <span class="s2">"""</span>
-<span class="n">sources</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"src/helloworld"</span><span class="p">]</span>
-<span class="n">requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span>
+<span class="n">sources</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"src/helloworld"</span><span class="p">,</span>
+<span class="p">]</span>
+<span class="n">test_sources</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"tests"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="p">]</span>
+<span class="n">test_requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"pytest"</span><span class="p">,</span>
+<span class="p">]</span>
 </code></pre></div>
 <p>L'opzione <code>requires</code> descrive le dipendenze della nostra applicazione. Si tratta di un elenco di stringhe che specificano le librerie (e, facoltativamente, le versioni delle librerie) che desideri includere nella tua app.</p>
 <p>Modificare l'impostazione <code>requires</code> in modo che si legga:</p>
@@ -1781,8 +1803,8 @@ aria-label="Intestazione"
 </code></pre></div>
 <p>Aggiungendo questa impostazione, si dice a Briefcase "quando costruisci la mia applicazione, esegui <code>pip install httpx</code> nel bundle dell'applicazione". Qualsiasi cosa che sia un input legale per <code>pip install</code> può essere usato qui, quindi si può specificare:</p>
 <ul>
-<li>Una versione specifica della libreria (ad esempio, <code>"httpx==0.19.0"</code>);</li>
-<li>Un intervallo di versioni della libreria (ad esempio, <code>"httpx&gt;=0.19"</code>);</li>
+<li>A specific library version (e.g., <code>"faker==40.69.0"</code>);</li>
+<li>A range of library versions (e.g., <code>"faker&gt;=40"</code>);</li>
 <li>Un percorso a un repository git (ad esempio, <code>git+https://github.com/encode/httpx"</code>); oppure</li>
 <li>Un percorso di file locale (tuttavia, attenzione: se si dà il codice a qualcun altro, questo percorso probabilmente non esisterà sulla sua macchina)</li>
 </ul>
@@ -1794,14 +1816,14 @@ aria-label="Intestazione"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev<span class="w"> </span>-r
 
-<span class="go">[helloworld] Attivazione dell'ambiente dev...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">Ricreazione dell'ambiente virtuale (dev.cpython-313-darwin)... fatto</span>
+<span class="go">Recreating virtual environment (venv-dev.cpython-313-darwin)... done</span>
 
-<span class="go">[hello-world] Installazione dei requisiti...</span>
+<span class="go">[helloworld] Installing requirements...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Avvio in modalità dev...</span>
+<span class="go">[helloworld] Starting in dev mode...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>Quando si inserisce un nome e si preme il pulsante, dovrebbe apparire una finestra di dialogo simile a questa:</p>
@@ -1813,14 +1835,14 @@ aria-label="Intestazione"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev<span class="w"> </span>-r
 
-<span class="go">[helloworld] Attivazione dell'ambiente di sviluppo...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">Ricreazione dell'ambiente virtuale (dev.cpython-313-x86_64-linux-gnu)... completata</span>
+<span class="go">Recreating virtual environment (venv-dev.cpython-313-x86_64-linux-gnu)... done</span>
 
-<span class="go">[hello-world] Installazione dei requisiti...</span>
+<span class="go">[helloworld] Installing requirements...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Avvio in modalità dev...</span>
+<span class="go">[helloworld] Starting in dev mode...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>Quando si inserisce un nome e si preme il pulsante, dovrebbe apparire una finestra di dialogo simile a questa:</p>
@@ -1832,14 +1854,14 @@ aria-label="Intestazione"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase dev -r
 
-<span class="go">[helloworld] Attivazione dell'ambiente di sviluppo...</span>
+<span class="go">[helloworld] Activating dev environment...</span>
 <span class="go">...</span>
-<span class="go">Ricreazione dell'ambiente virtuale (dev.cp313-win_amd64)... completata</span>
+<span class="go">Recreating virtual environment (venv-dev.cp313-win_amd64)... done</span>
 
-<span class="go">[hello-world] Installazione dei requisiti...</span>
+<span class="go">[helloworld] Installing requirements...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Avvio in modalità dev...</span>
+<span class="go">[helloworld] Starting in dev mode...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>Quando si inserisce un nome e si preme il pulsante, dovrebbe apparire una finestra di dialogo simile a questa:</p>
@@ -1882,8 +1904,11 @@ aria-label="Intestazione"
 <p>Ricostruire l'applicazione:</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>build
 
-<span class="go">[helloworld] App di firma ad hoc...</span>
-<span class="go">[helloworld] Creato build/helloworld/macos/app/Hello World.app</span>
+<span class="go">[helloworld] Building App...</span>
+
+<span class="go">[helloworld] Ad-hoc signing app...</span>
+
+<span class="go">[helloworld] Built build/helloworld/macos/app/Hello World.app</span>
 </code></pre></div>
 <p>Infine, eseguire l'applicazione:</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run
@@ -1891,7 +1916,16 @@ aria-label="Intestazione"
 <span class="go">[helloworld] Avvio dell'applicazione...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
-<p>Tuttavia, quando l'applicazione viene eseguita, viene visualizzato un errore nella console e una finestra di dialogo di arresto anomalo:</p>
+<p>Tuttavia, quando l'applicazione viene eseguita, viene visualizzato un errore nella console:</p>
+<div class="highlight"><pre><span></span><code><span class="go">Application quit abnormally!</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="go">  File "Hello World.app/Contents/Resources/app/helloworld/__main__.py", line 1, in &lt;module&gt;</span>
+<span class="go">    from helloworld.app import main</span>
+<span class="go">  File "Hello World.app/Contents/Resources/app/helloworld/app.py", line 5, in &lt;module&gt;</span>
+<span class="go">    import faker</span>
+<span class="go">ModuleNotFoundError: No module named 'faker'</span>
+</code></pre></div>
+<p>plus a crash dialog:</p>
 <figure>
 <p><img alt="Arresto anomalo dell'applicazione Hello World Tutorial 7, su macOS" src="../../images/macOS/tutorial-7-crash.png" /></p>
 <figcaption></figcaption>
@@ -1909,13 +1943,13 @@ aria-label="Intestazione"
 <p>Ricostruire l'applicazione:</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>build
 
-<span class="go">[helloworld] Completamento della configurazione dell'applicazione...</span>
+<span class="go">[helloworld] Finalizing application configuration...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Compilazione dell'applicazione...</span>
+<span class="go">[helloworld] Building application...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Compilato build/helloworld/linux/ubuntu/jammy/helloworld-0.0.1/usr/bin/helloworld</span>
+<span class="go">[helloworld] Built build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/bin/helloworld</span>
 </code></pre></div>
 <p>Infine, eseguire l'applicazione:</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run
@@ -1924,18 +1958,18 @@ aria-label="Intestazione"
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>Tuttavia, quando l'applicazione viene eseguita, viene visualizzato un errore nella console:</p>
-<div class="highlight"><pre><span></span><code><span class="go">Traceback (ultima chiamata più recente):</span>
-<span class="go">  File "/usr/lib/python3.13/runpy.py", riga 194, in _run_module_as_main</span>
+<div class="highlight"><pre><span></span><code><span class="go">Traceback (most recent call last):</span>
+<span class="go">  File "/usr/lib/python3.12/runpy.py", line 198, in _run_module_as_main</span>
 <span class="go">    return _run_code(code, main_globals, None,</span>
-<span class="go">  File "/usr/lib/python3.13/runpy.py", riga 87, in _run_code</span>
+<span class="go">  File "/usr/lib/python3.12/runpy.py", line 88, in _run_code</span>
 <span class="go">    exec(code, run_globals)</span>
-<span class="go">  File "/home/brutus/beeware-tutorial/helloworld/build/linux/ubuntu/jammy/helloworld-0.0.1/usr/app/hello_world/__main__.py", riga 1, in &lt;module&gt;</span>
+<span class="go">  File "/home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/lib/helloworld/app/helloworld/__main__.py", line 1, in &lt;module&gt;</span>
 <span class="go">    from helloworld.app import main</span>
-<span class="go">  File "/home/brutus/beeware-tutorial/helloworld/build/linux/ubuntu/jammy/helloworld-0.0.1/usr/app/hello_world/app.py", riga 8, in &lt;module&gt;</span>
+<span class="go">  File "/home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/lib/helloworld/app/helloworld/app.py", line 5, in &lt;module&gt;</span>
 <span class="go">    import faker</span>
-<span class="go">ModuleNotFoundError: Nessun modulo denominato 'faker'</span>
+<span class="go">ModuleNotFoundError: No module named 'faker'</span>
 
-<span class="go">Impossibile avviare l'app helloworld.</span>
+<span class="go">Unable to start app helloworld.</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -1951,7 +1985,7 @@ aria-label="Intestazione"
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase build
 <span class="go">...</span>
 
-<span class="go">[helloworld] Creato build\helloworld\windows\app\src\Toga Test.exe</span>
+<span class="go">[helloworld] Built build\helloworld\windows\app\src\Hello World.exe</span>
 </code></pre></div>
 <p>Infine, eseguire l'applicazione:</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase run
@@ -1981,49 +2015,49 @@ aria-label="Intestazione"
 <span class="go">...</span>
 <span class="go">[helloworld] Compilazione completata: build/helloworld/android/gradle/app/build/outputs/apk/debug/app-debug.apk</span>
 </code></pre></div>
-<p>Infine, eseguire l'applicazione (selezionando un simulatore quando richiesto):</p>
+<p>Infine, eseguire l'applicazione:</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>android
 
 <span class="go">[helloworld] Di seguito l'output del log del dispositivo (premere CTRL-C per interrompere il log)...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>Tuttavia, quando l'applicazione viene eseguita, viene visualizzato un errore nella console:</p>
-<div class="highlight"><pre><span></span><code><span class="go">--------- inizio dell'errore</span>
-<span class="go">E/AndroidRuntime: ECCEZIONE FATALE: main</span>
-<span class="go">E/AndroidRuntime: Processo: com.example.helloworld, PID: 8289</span>
-<span class="go">E/AndroidRuntime: java.lang.RuntimeException: Impossibile avviare l'attività ComponentInfo{com.example.helloworld/org.beeware.android.MainActivity}: com.chaquo.python.PyException: ModuleNotFoundError: Nessun modulo denominato 'faker'</span>
-<span class="go">E/AndroidRuntime:   in android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3635)</span>
-<span class="go">E/AndroidRuntime:   in android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3792)</span>
-<span class="go">E/AndroidRuntime:   in android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)</span>
-<span class="go">E/AndroidRuntime:   in android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)</span>
-<span class="go">E/AndroidRuntime:   in android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)</span>
-<span class="go">E/AndroidRuntime:   in android.app.ActivityThread$H.handleMessage(ActivityThread.java:2210)</span>
-<span class="go">E/AndroidRuntime:   in android.os.Handler.dispatchMessage(Handler.java:106)</span>
-<span class="go">E/AndroidRuntime:   in android.os.Looper.loopOnce(Looper.java:201)</span>
-<span class="go">E/AndroidRuntime:   in android.os.Looper.loop(Looper.java:288)</span>
-<span class="go">E/AndroidRuntime:   in android.app.ActivityThread.main(ActivityThread.java:7839)</span>
-<span class="go">E/AndroidRuntime:   in java.lang.reflect.Method.invoke(Metodo nativo)</span>
-<span class="go">E/AndroidRuntime:   in com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)</span>
-<span class="go">E/AndroidRuntime:   in com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1003)</span>
-<span class="go">E/AndroidRuntime: Causato da: com.chaquo.python.PyException: ModuleNotFoundError: Nessun modulo denominato 'faker'</span>
-<span class="go">E/AndroidRuntime:   in &lt;python&gt;.helloworld.app.&lt;module&gt;(app.py:8)</span>
-<span class="go">E/AndroidRuntime:   in &lt;python&gt;.java.chaquopy.import_override(import.pxi:60)</span>
-<span class="go">E/AndroidRuntime:   in &lt;python&gt;.__main__.&lt;module&gt;(__main__.py:1)</span>
-<span class="go">E/AndroidRuntime:   in &lt;python&gt;.runpy._run_code(&lt;frozen runpy&gt;:88)</span>
-<span class="go">E/AndroidRuntime:   in &lt;python&gt;.runpy._run_module_code(&lt;frozen runpy&gt;:98)</span>
-<span class="go">E/AndroidRuntime:   in &lt;python&gt;.runpy.run_module(&lt;frozen runpy&gt;:226)</span>
-<span class="go">E/AndroidRuntime:   in &lt;python&gt;.chaquopy_java.call(chaquopy_java.pyx:352)</span>
-<span class="go">E/AndroidRuntime:   in &lt;python&gt;.chaquopy_java.Java_com_chaquo_python_PyObject_callAttrThrowsNative(chaquopy_java.pyx:324)</span>
-<span class="go">E/AndroidRuntime:   in com.chaquo.python.PyObject.callAttrThrowsNative(Metodo nativo)</span>
-<span class="go">E/AndroidRuntime:   in com.chaquo.python.PyObject.callAttrThrows(PyObject.java:232)</span>
-<span class="go">E/AndroidRuntime:   in com.chaquo.python.PyObject.callAttr(PyObject.java:221)</span>
-<span class="go">E/AndroidRuntime:   in org.beeware.android.MainActivity.onCreate(MainActivity.java:85)</span>
-<span class="go">E/AndroidRuntime:   in android.app.Activity.performCreate(Activity.java:8051)</span>
-<span class="go">E/AndroidRuntime:   in android.app.Activity.performCreate(Activity.java:8031)</span>
-<span class="go">E/AndroidRuntime:   in android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1329)</span>
-<span class="go">E/AndroidRuntime:   in android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3608)</span>
-<span class="go">E/AndroidRuntime:   ... altri 12</span>
-<span class="go">I/Process : Invio del segnale. PID: 8289 SIG: 9</span>
+<div class="highlight"><pre><span></span><code><span class="go">--------- beginning of crash</span>
+<span class="go">E/AndroidRuntime: FATAL EXCEPTION: main</span>
+<span class="go">E/AndroidRuntime: Process: com.example.helloworld, PID: 8289</span>
+<span class="go">E/AndroidRuntime: java.lang.RuntimeException: Unable to start activity ComponentInfo{com.example.helloworld/org.beeware.android.MainActivity}: com.chaquo.python.PyException: ModuleNotFoundError: No module named 'faker'</span>
+<span class="go">E/AndroidRuntime:   at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3635)</span>
+<span class="go">E/AndroidRuntime:   at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3792)</span>
+<span class="go">E/AndroidRuntime:   at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)</span>
+<span class="go">E/AndroidRuntime:   at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)</span>
+<span class="go">E/AndroidRuntime:   at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)</span>
+<span class="go">E/AndroidRuntime:   at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2210)</span>
+<span class="go">E/AndroidRuntime:   at android.os.Handler.dispatchMessage(Handler.java:106)</span>
+<span class="go">E/AndroidRuntime:   at android.os.Looper.loopOnce(Looper.java:201)</span>
+<span class="go">E/AndroidRuntime:   at android.os.Looper.loop(Looper.java:288)</span>
+<span class="go">E/AndroidRuntime:   at android.app.ActivityThread.main(ActivityThread.java:7839)</span>
+<span class="go">E/AndroidRuntime:   at java.lang.reflect.Method.invoke(Native Method)</span>
+<span class="go">E/AndroidRuntime:   at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)</span>
+<span class="go">E/AndroidRuntime:   at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1003)</span>
+<span class="go">E/AndroidRuntime: Caused by: com.chaquo.python.PyException: ModuleNotFoundError: No module named 'faker'</span>
+<span class="go">E/AndroidRuntime:   at &lt;python&gt;.helloworld.app.&lt;module&gt;(app.py:5)</span>
+<span class="go">E/AndroidRuntime:   at &lt;python&gt;.java.chaquopy.import_override(import.pxi:60)</span>
+<span class="go">E/AndroidRuntime:   at &lt;python&gt;.__main__.&lt;module&gt;(__main__.py:1)</span>
+<span class="go">E/AndroidRuntime:   at &lt;python&gt;.runpy._run_code(&lt;frozen runpy&gt;:88)</span>
+<span class="go">E/AndroidRuntime:   at &lt;python&gt;.runpy._run_module_code(&lt;frozen runpy&gt;:98)</span>
+<span class="go">E/AndroidRuntime:   at &lt;python&gt;.runpy.run_module(&lt;frozen runpy&gt;:226)</span>
+<span class="go">E/AndroidRuntime:   at &lt;python&gt;.chaquopy_java.call(chaquopy_java.pyx:352)</span>
+<span class="go">E/AndroidRuntime:   at &lt;python&gt;.chaquopy_java.Java_com_chaquo_python_PyObject_callAttrThrowsNative(chaquopy_java.pyx:324)</span>
+<span class="go">E/AndroidRuntime:   at com.chaquo.python.PyObject.callAttrThrowsNative(Native Method)</span>
+<span class="go">E/AndroidRuntime:   at com.chaquo.python.PyObject.callAttrThrows(PyObject.java:232)</span>
+<span class="go">E/AndroidRuntime:   at com.chaquo.python.PyObject.callAttr(PyObject.java:221)</span>
+<span class="go">E/AndroidRuntime:   at org.beeware.android.MainActivity.onCreate(MainActivity.java:85)</span>
+<span class="go">E/AndroidRuntime:   at android.app.Activity.performCreate(Activity.java:8051)</span>
+<span class="go">E/AndroidRuntime:   at android.app.Activity.performCreate(Activity.java:8031)</span>
+<span class="go">E/AndroidRuntime:   at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1329)</span>
+<span class="go">E/AndroidRuntime:   at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3608)</span>
+<span class="go">E/AndroidRuntime:   ... 12 more</span>
+<span class="go">I/Process : Sending signal. PID: 8289 SIG: 9</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -2037,12 +2071,13 @@ aria-label="Intestazione"
 </code></pre></div>
 <p>Ricostruire l'applicazione:</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>build<span class="w"> </span>iOS
+<span class="go">Automatically selected iPhone 17e simulator on iOS 27.2</span>
 
-<span class="go">[helloworld] Aggiornamento dei metadati dell'app...</span>
+<span class="go">[helloworld] Updating app metadata...</span>
 <span class="go">...</span>
-<span class="go">[helloworld] Creata build/helloworld/ios/xcode/build/Debug-iphonesimulator/Hello World.app</span>
+<span class="go">[helloworld] Built build/helloworld/ios/xcode/build/Debug-iphonesimulator/Hello World.app</span>
 </code></pre></div>
-<p>Infine, eseguire l'applicazione (selezionando un simulatore quando richiesto):</p>
+<p>Infine, eseguire l'applicazione:</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>iOS
 
 <span class="go">...</span>
@@ -2050,14 +2085,15 @@ aria-label="Intestazione"
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>Tuttavia, quando l'applicazione viene eseguita, viene visualizzato un errore nella console:</p>
-<div class="highlight"><pre><span></span><code><span class="go">L'applicazione si è bloccata!</span>
+<div class="highlight"><pre><span></span><code><span class="go">Application quit abnormally (Exit code 0)!</span>
+<span class="go">Application has crashed!</span>
 <span class="go">========================</span>
-<span class="go">Traceback (ultima chiamata più recente):</span>
-<span class="go">  File "/Users/rkm/Library/Developer/CoreSimulator/Devices/FD7EA28A-6D72-4064-9D8A-53CC8308BB6F/data/Containers/Bundle/Application/D9DD590B-DA32-4EE1-8F78-78658379CAB7/Hello World.app/app/helloworld/__main__.py", riga 1, in &lt;modulo&gt;</span>
-<span class="go">    da helloworld.app import main</span>
-<span class="go">  File "/Users/rkm/Library/Developer/CoreSimulator/Devices/FD7EA28A-6D72-4064-9D8A-53CC8308BB6F/data/Containers/Bundle/Application/D9DD590B-DA32-4EE1-8F78-78658379CAB7/Hello World.app/app/helloworld/app.py", riga 8, in &lt;modulo&gt;</span>
+<span class="go">Traceback (most recent call last):</span>
+<span class="go">  File "/Users/rkm/Library/Developer/CoreSimulator/Devices/FD7EA28A-6D72-4064-9D8A-53CC8308BB6F/data/Containers/Bundle/Application/D9DD590B-DA32-4EE1-8F78-78658379CAB7/Hello World.app/app/helloworld/__main__.py", line 1, in &lt;module&gt;</span>
+<span class="go">    from helloworld.app import main</span>
+<span class="go">  File "/Users/rkm/Library/Developer/CoreSimulator/Devices/FD7EA28A-6D72-4064-9D8A-53CC8308BB6F/data/Containers/Bundle/Application/D9DD590B-DA32-4EE1-8F78-78658379CAB7/Hello World.app/app/helloworld/app.py", line 5, in &lt;module&gt;</span>
 <span class="go">    import faker</span>
-<span class="go">ModuleNotFoundError: Nessun modulo denominato 'faker'</span>
+<span class="go">ModuleNotFoundError: No module named 'faker'</span>
 </code></pre></div>
 </div>
 </div>
@@ -2069,64 +2105,65 @@ aria-label="Intestazione"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>update<span class="w"> </span>-r
 
-<span class="go">[helloworld] Aggiornamento del codice dell'applicazione...</span>
-<span class="go">Installazione di src/hello_world...</span>
+<span class="go">[helloworld] Updating application code...</span>
+<span class="go">Installing src/helloworld... done</span>
+<span class="go">Recreating virtual environment (venv-macOS-arm64)... done</span>
 
-<span class="go">[helloworld] Aggiornamento dei requisiti...</span>
-<span class="go">Raccolta di faker</span>
-<span class="go">  Utilizzo di faker-37.3.0-py3-none-any.whl.metadata (15 kB) memorizzato nella cache</span>
+<span class="go">[helloworld] Updating requirements...</span>
+<span class="go">Installing app requirements for arm64...</span>
+<span class="go">Collecting faker</span>
 <span class="go">...</span>
-<span class="go">Installazione dei pacchetti raccolti: tzdata, travertino, std-nslog, rubicon-objc, fonttools, toga-core, faker, toga-cocoa</span>
-<span class="go">Installazione completata con successo di faker-37.3.0 fonttools-4.58.1 rubicon-objc-0.5.1 std-nslog-1.0.3 toga-cocoa-0.5.1 toga-core-0.5.1 travertino-0.5.1 tzdata-2025.2</span>
-
-<span class="go">[helloworld] Rimozione dei contenuti non necessari dell'app...</span>
+<span class="go">Installing collected packages: travertino, std-nslog, rubicon-objc, platformdirs, packaging, fonttools, faker, toga-core, toga-cocoa</span>
+<span class="go">Successfully installed faker-40.69.0 fonttools-4.69.1 packaging-26.4 platformdirs-4.14.10 rubicon-objc-0.6.0 std-nslog-2.0.0 toga-cocoa-0.6.0 toga-core-0.6.0 travertino-0.6.0</span>
+<span class="go">Installing app requirements for arm64... done</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Applicazione aggiornata.</span>
+<span class="go">[helloworld] Removing unneeded app content...</span>
+<span class="go">...</span>
+
+<span class="go">[helloworld] Application updated.</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>update<span class="w"> </span>-r
 
-<span class="go">[helloworld] Completamento della configurazione dell'applicazione...</span>
-<span class="go">Destinazione ubuntu:jammy (base Debian del fornitore)</span>
-<span class="go">Determinazione della versione glibc... fatto</span>
-<span class="go">Destinazione glibc 2.35</span>
-<span class="go">Destinazione Python3.13</span>
+<span class="go">[helloworld] Finalizing application configuration...</span>
+<span class="go">Targeting ubuntu:noble (Vendor base debian)</span>
+<span class="go">Determining glibc version... done</span>
+<span class="go">Targeting glibc 2.39</span>
+<span class="go">Targeting Python3.12</span>
 
-<span class="go">[helloworld] Aggiornamento del codice dell'applicazione...</span>
-<span class="go">Installazione di src/hello_world...</span>
+<span class="go">[helloworld] Updating application code...</span>
+<span class="go">Installing src/helloworld... done</span>
 
-<span class="go">[helloworld] Aggiornamento dei requisiti...</span>
-<span class="go">Raccolta di faker</span>
-<span class="go">  Utilizzo di faker-37.3.0-py3-none-any.whl.metadata (15 kB) memorizzato nella cache</span>
+<span class="go">[helloworld] Updating requirements...</span>
+<span class="go">Collecting faker</span>
 <span class="go">...</span>
-<span class="go">Installazione dei pacchetti raccolti: tzdata, travertino, std-nslog, rubicon-objc, fonttools, toga-core, faker, toga-cocoa</span>
-<span class="go">Installazione completata con successo di faker-37.3.0 fonttools-4.58.1 rubicon-objc-0.5.1 std-nslog-1.0.3 toga-cocoa-0.5.1 toga-core-0.5.1 travertino-0.5.1 tzdata-2025.2</span>
+<span class="go">Installing collected packages: ..., faker, toga-core, toga-gtk</span>
+<span class="go">Successfully installed faker-40.69.0 ... toga-core-0.6.0 toga-gtk-0.6.0 travertino-0.6.0</span>
 
-<span class="go">[helloworld] Rimozione dei contenuti non necessari dell'app...</span>
+<span class="go">[helloworld] Removing unneeded app content...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Applicazione aggiornata.</span>
+<span class="go">[helloworld] Application updated.</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase update -r
 
-<span class="go">[helloworld] Aggiornamento del codice dell'applicazione...</span>
-<span class="go">Installazione di src/helloworld...</span>
+<span class="go">[helloworld] Updating application code...</span>
+<span class="go">Installing src/helloworld... done</span>
 
-<span class="go">[helloworld] Aggiornamento dei requisiti...</span>
-<span class="go">Raccolta di faker</span>
-<span class="go">  Utilizzo di faker-37.3.0-py3-none-any.whl.metadata (15 kB) memorizzato nella cache</span>
+<span class="go">[helloworld] Updating requirements...</span>
+<span class="go">Collecting faker</span>
 <span class="go">...</span>
-<span class="go">Installazione dei pacchetti raccolti: tzdata, travertino, std-nslog, rubicon-objc, fonttools, toga-core, faker, toga-cocoa</span>
-<span class="go">Installazione completata con successo di faker-37.3.0 fonttools-4.58.1 rubicon-objc-0.5.1 std-nslog-1.0.3 toga-cocoa-0.5.1 toga-core-0.5.1 travertino-0.5.1 tzdata-2025.2</span>
+<span class="go">Installing collected packages: ..., faker, toga-core, toga-winforms</span>
+<span class="go">Successfully installed faker-40.69.0 ... toga-core-0.6.0 toga-winforms-0.6.0 travertino-0.6.0</span>
 
-<span class="go">[helloworld] Rimozione dei contenuti non necessari dell'app...</span>
+<span class="go">[helloworld] Removing unneeded app content...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Applicazione aggiornata.</span>
+<span class="go">[helloworld] Application updated.</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -2147,21 +2184,22 @@ aria-label="Intestazione"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>update<span class="w"> </span>iOS<span class="w"> </span>-r
 
-<span class="go">[helloworld] Aggiornamento del codice dell'applicazione...</span>
-<span class="go">Installazione di src/helloworld... completata</span>
+<span class="go">[helloworld] Updating application code...</span>
+<span class="go">Installing src/helloworld... done</span>
 
-<span class="go">[helloworld] Aggiornamento dei requisiti...</span>
-<span class="go">Ricerca negli indici: https://pypi.org/simple, https://pypi.anaconda.org/beeware/simple</span>
-<span class="go">Raccolta di faker</span>
-<span class="go">  Utilizzo di faker-37.4.0-py3-none-any.whl.metadata (15 kB) memorizzato nella cache</span>
+<span class="go">[helloworld] Updating requirements...</span>
+<span class="go">Installing app requirements for iPhone device...</span>
+<span class="go">Looking in indexes: https://pypi.org/simple, https://pypi.anaconda.org/beeware/simple</span>
+<span class="go">Collecting faker</span>
 <span class="go">...</span>
+<span class="go">Installing app requirements for iPhone device... done</span>
+<span class="go">...</span>
+<span class="go">Installing app requirements for iPhone simulator... done</span>
 
-<span class="go">Installazione dei requisiti dell'app per il simulatore iPhone... fatto</span>
+<span class="go">[helloworld] Removing unneeded app content...</span>
+<span class="go">Removing unneeded app bundle content... done</span>
 
-<span class="go">[helloworld] Rimozione dei contenuti non necessari dell'app...</span>
-<span class="go">Rimozione dei contenuti non necessari del bundle dell'app... fatto</span>
-
-<span class="go">[helloworld] Applicazione aggiornata.</span>
+<span class="go">[helloworld] Application updated.</span>
 </code></pre></div>
 </div>
 </div>
@@ -2175,7 +2213,7 @@ aria-label="Intestazione"
 <p>Faker è solo un esempio di pacchetto Python di terze parti, ovvero una raccolta di codice che non fa parte di ciò che Python fornisce in partenza. Questi pacchetti di terze parti sono comunemente distribuiti tramite <a href="https://pypi.org">Python Package Index (PyPI)</a> e installati nell'ambiente virtuale locale. In questo tutorial abbiamo usato <code>pip</code>, ma ci sono altre opzioni.</p>
 <p>Sulle piattaforme desktop (macOS, Windows, Linux), praticamente qualsiasi pacchetto su PyPI può essere installato nel tuo ambiente virtuale o aggiunto ai requisiti della tua app. Tuttavia, quando crei un'app per piattaforme mobili o web, <a href="https://briefcase.beeware.org/en/latest/about/faq#can-i-use-third-party-python-packages-in-my-app">le tue opzioni sono leggermente limitate</a>.</p>
 <p>In breve, qualsiasi pacchetto <em>pure Python</em> (cioè qualsiasi pacchetto creato da un progetto scritto <em>solo</em> in Python) può essere utilizzato senza problemi. Alcuni pacchetti, tuttavia, sono creati da progetti che contengono sia Python che altri linguaggi (ad esempio C, C++, Rust, ecc.). Il codice scritto in questi linguaggi deve essere compilato in moduli binari specifici per la piattaforma prima di poter essere utilizzato e questi moduli binari precompilati sono disponibili solo su piattaforme specifiche. Le piattaforme mobili e web hanno requisiti molto diversi dalle piattaforme desktop "standard". Al momento, la maggior parte dei pacchetti Python non fornisce binari precompilati per le piattaforme mobili e web.</p>
-<p>Su PyPI, i pacchetti sono spesso forniti in un formato di distribuzione precostituito chiamato <em>wheels</em>. Per verificare se un pacchetto è puro Python, guardate la pagina dei download di PyPI per il progetto. Se le ruote fornite hanno il suffisso <code>-py3-none-any.whl</code> (per esempio, <a href="https://pypi.org/project/Faker/37.3.0/#files">Faker</a>), allora sono ruote Python pure. Tuttavia, se le ruote hanno estensioni specifiche per versione e piattaforma (per esempio, <a href="https://pypi.org/project/pillow/11.2.1/#files">Pillow</a>, che ha ruote con suffissi come <code>-cp313-cp313-macosx_11_0_arm64.whl</code> e <code>-cp39-cp39-win_amd64.whl</code>), allora la ruota <em>contiene un componente binario</em>. Questo pacchetto non può essere installato su piattaforme mobili o web, a meno che non sia stata fornita una versione compatibile con tali piattaforme.</p>
+<p>On PyPI, packages are often provided in a pre-built distribution format called <em>wheels</em>. To check whether a package is pure Python, look at the PyPI downloads page for the project. If the wheels provided have a <code>-py3-none-any.whl</code> suffix (e.g., <a href="https://pypi.org/project/Faker/40.69.0/#files">Faker</a>), then they are pure Python wheels. However, if the wheels have version and platform-specific extensions (e.g., <a href="https://pypi.org/project/pillow/13.0.0/#files">Pillow</a>, which has wheels with suffixes like <code>-cp313-cp313-macosx_11_0_arm64.whl</code> and <code>-cp311-cp311-win_amd64.whl</code>), then the wheel <em>contains a binary component</em>. That package cannot be installed on mobile or web platforms unless a wheel compatible with those platforms has been provided.</p>
 <p>Al momento, <em>la maggior parte</em> dei pacchetti binari su PyPI non fornisce ruote compatibili con i cellulari o il web. Per colmare questa lacuna, BeeWare fornisce i binari per alcuni moduli binari popolari (tra cui <code>numpy</code>, <code>pandas</code> e <code>cryptography</code>). Questi binari non sono distribuiti su PyPI, ma Briefcase li installerà se sono disponibili.</p>
 <p>BeeWare può fornire binari per alcuni moduli binari popolari (tra cui <code>numpy</code>, <code>pandas</code> e <code>cryptography</code>). È <em>di solito</em> possibile compilare pacchetti per le piattaforme mobili, ma non è facile da configurare, il che esula dallo scopo di un tutorial introduttivo come questo.</p>
 <h2 id="prossimi-passi">Prossimi passi<a class="headerlink" href="#prossimi-passi" title="Permanent link">&para;</a></h2>

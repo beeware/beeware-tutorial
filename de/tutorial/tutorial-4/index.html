@@ -1638,12 +1638,12 @@ aria-label="Kopfzeile"
 <p>Unsere Anwendung gibt derzeit eine Meldung auf der Konsole aus, wenn Sie die Schaltfläche drücken. GUI-Anwendungen sollten jedoch nicht wirklich die Konsole für die Ausgabe verwenden. Sie müssen Dialoge verwenden, um mit Benutzern zu kommunizieren.</p>
 <p>Fügen wir ein Dialogfeld hinzu, um Hallo zu sagen, anstatt in die Konsole zu schreiben. Ändern Sie den <code>say_hello</code> Callback so, dass er wie folgt aussieht:</p>
 <div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">say_hello</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">):</span>
-    <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
- <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
- <span class="sa">f</span><span class="s2">"Hallo, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
- <span class="s2">"Hallo!"</span><span class="p">,</span>
- <span class="p">)</span>
-    <span class="p">)</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
+            <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Hello, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"Hi there!"</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
 </code></pre></div>
 <p>Wir müssen die Methode <code>async</code> so gestalten, dass der Rest der Anwendung weiterläuft, wenn wir den Dialog anzeigen. Kümmern Sie sich jetzt nicht zu sehr um dieses Detail - wir werden in <a href="../tutorial-8/">Tutorial 8</a> eine ausführlichere Erklärung geben.</p>
 <p>Dadurch wird Toga angewiesen, ein modales Dialogfeld zu öffnen, wenn die Schaltfläche gedrückt wird.</p>
@@ -1690,20 +1690,20 @@ aria-label="Kopfzeile"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>update
 
-<span class="go">[helloworld] Anwendungskonfiguration wird abgeschlossen...</span>
-<span class="go">Zielplattform: ubuntu:jammy (Vendor-Base-Debian)</span>
-<span class="go">Glibc-Version wird ermittelt... fertig</span>
-<span class="go">Glibc 2.35 wird verwendet</span>
-<span class="go">Python 3.10 wird verwendet</span>
+<span class="go">[helloworld] Finalizing application configuration...</span>
+<span class="go">Targeting ubuntu:noble (Vendor base debian)</span>
+<span class="go">Determining glibc version... done</span>
+<span class="go">Targeting glibc 2.39</span>
+<span class="go">Targeting Python3.12</span>
 
-<span class="go">[helloworld] Anwendungscode wird aktualisiert...</span>
-<span class="go">Installiere src/helloworld... fertig</span>
+<span class="go">[helloworld] Updating application code...</span>
+<span class="go">Installing src/helloworld... done</span>
 
-<span class="go">[helloworld] Entferne nicht benötigte App-Inhalte...</span>
-<span class="go">Entferne nicht benötigte App-Bundle-Inhalte... fertig</span>
+<span class="go">[helloworld] Removing unneeded app content...</span>
+<span class="go">Removing unneeded app bundle content... done</span>
 
 
-<span class="go">[helloworld] Anwendung aktualisiert.</span>
+<span class="go">[helloworld] Application updated.</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -1738,12 +1738,12 @@ aria-label="Kopfzeile"
 </code></pre></div>
 <p>Ändern Sie dann den "say_hello"-Callback, um diese neue Dienstprogramm-Methode zu verwenden:</p>
 <div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">say_hello</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">):</span>
-    <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
- <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
- <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
- <span class="s2">"Hallo!"</span><span class="p">,</span>
- <span class="p">)</span>
-    <span class="p">)</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
+            <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
+                <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
+                <span class="s2">"Hi there!"</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
 </code></pre></div>
 <p>Führen Sie Ihre Anwendung im Entwicklungsmodus aus (mit <code>briefcase dev</code>), um zu bestätigen, dass die neue Logik funktioniert; dann aktualisieren, bauen und starten Sie die Anwendung mit einem Befehl:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">macOS</label><label for="__tabbed_3_2">Linux</label><label for="__tabbed_3_3">Windows</label></div>
@@ -1751,45 +1751,47 @@ aria-label="Kopfzeile"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>-u
 
-<span class="go">[helloworld] Anwendungscode wird aktualisiert...</span>
-<span class="go">src/helloworld wird installiert... fertig</span>
+<span class="go">[helloworld] Updating application code...</span>
+<span class="go">Installing src/helloworld... done</span>
 
-<span class="go">[helloworld] Nicht benötigte App-Inhalte werden entfernt...</span>
-<span class="go">Entfernen nicht benötigter App-Bundle-Inhalte... fertig</span>
+<span class="go">[helloworld] Removing unneeded app content...</span>
+<span class="go">Removing unneeded app bundle content... done</span>
 
-<span class="go">[helloworld] Anwendung aktualisiert.</span>
+<span class="go">[helloworld] Application updated.</span>
 
-<span class="go">[helloworld] Erstellen der Anwendung...</span>
+<span class="go">[helloworld] Building App...</span>
+
+<span class="go">[helloworld] Ad-hoc signing app...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Erstellte build/helloworld/macos/app/Hello World.app</span>
+<span class="go">[helloworld] Built build/helloworld/macos/app/Hello World.app</span>
 
-<span class="go">[helloworld] Starten der App...</span>
+<span class="go">[helloworld] Starting app...</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>-u
 
-<span class="go">[helloworld] Anwendungskonfiguration wird fertiggestellt...</span>
-<span class="go">Ziel: ubuntu:jammy (Vendor-Basis Debian)</span>
-<span class="go">Glibc-Version ermitteln... fertig</span>
-<span class="go">Ziel: glibc 2.35</span>
-<span class="go">Ziel: Python 3.10</span>
+<span class="go">[helloworld] Finalizing application configuration...</span>
+<span class="go">Targeting ubuntu:noble (Vendor base debian)</span>
+<span class="go">Determining glibc version... done</span>
+<span class="go">Targeting glibc 2.39</span>
+<span class="go">Targeting Python3.12</span>
 
-<span class="go">[helloworld] Anwendungscode aktualisieren...</span>
-<span class="go">Installation von src/helloworld... fertig</span>
+<span class="go">[helloworld] Updating application code...</span>
+<span class="go">Installing src/helloworld... done</span>
 
-<span class="go">[helloworld] Nicht benötigte App-Inhalte entfernen...</span>
-<span class="go">Entfernen nicht benötigter App-Bundle-Inhalte... fertig</span>
+<span class="go">[helloworld] Removing unneeded app content...</span>
+<span class="go">Removing unneeded app bundle content... done</span>
 
-<span class="go">[helloworld] Anwendung aktualisiert.</span>
+<span class="go">[helloworld] Application updated.</span>
 
-<span class="go">[helloworld] Erstellen der Anwendung...</span>
+<span class="go">[helloworld] Building application...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Erstellt: build/helloworld/linux/ubuntu/jammy/helloworld-0.0.1/usr/bin/helloworld</span>
+<span class="go">[helloworld] Built build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/bin/helloworld</span>
 
-<span class="go">[helloworld] Starten der App...</span>
+<span class="go">[helloworld] Starting app...</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
