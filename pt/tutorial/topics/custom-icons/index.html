@@ -1932,7 +1932,7 @@ aria-label="Cabeçalho"
 <p>Ao executar a aplicação no iOS ou Android, além da alteração do ícone, também deve notar que o ecrã inicial incorpora o novo ícone. No entanto, o fundo azul claro do ícone parece um pouco deslocado em relação ao fundo branco do ecrã inicial. Podemos corrigir isso personalizando a cor de fundo do ecrã inicial. Adicione a seguinte definição ao seu <code>pyproject.toml</code>, logo após a definição <code>icon</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="n">splash_background_color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#D3E6F5"</span>
 </code></pre></div>
-<p>O Briefcase não consegue aplicar essa alteração a um projeto já gerado, pois isso exige modificações em um dos arquivos gerados durante a chamada original de <code>briefcase create</code>. Para aplicar essa alteração, é necessário recriar o aplicativo.</p>
+<p>O Briefcase não consegue aplicar essa alteração a um projeto já gerado, pois exige modificações num dos ficheiros gerados durante a chamada original de <code>briefcase create</code>. Para aplicar essa alteração, é necessário recriar a aplicação.</p>
 <p>O Briefcase detectará isso para você. Se você executar <code>briefcase build</code> ou <code>briefcase run</code> após fazer essa alteração, o Briefcase informará sobre a mudança na configuração e perguntará se você deseja regenerar o modelo do aplicativo:</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>iOS
 <span class="go">O valor de 'splash_background_color' foi alterado (antes era indefinido; agora é '#D3E6F5')</span>
