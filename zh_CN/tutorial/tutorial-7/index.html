@@ -1686,13 +1686,13 @@ aria-label="页眉"
 </code></pre></div>
 <p>然后修改 <code>say_hello()</code> 回调，使其看起来像这样:</p>
 <div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">say_hello</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">widget</span><span class="p">):</span>
-        <span class="n">fake</span> <span class="o">=</span> <span class="n">faker</span><span class="o">.</span><span class="n">Faker</span><span class="p">()</span>
+ <span class="n">fake</span> <span class="o">=</span> <span class="n">faker</span><span class="o">.</span><span class="n">Faker</span><span class="p">()</span>
         <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
-            <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
-                <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
-                <span class="sa">f</span><span class="s2">"A message from </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">text</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
-            <span class="p">)</span>
-        <span class="p">)</span>
+ <span class="n">toga</span><span class="o">.</span><span class="n">InfoDialog</span><span class="p">(</span>
+ <span class="n">greeting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name_input</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
+ <span class="sa">f</span><span class="s2">"来自 </span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">name</span><span class="p">()</span><span class="si">}</span><span class="s2"> 的消息：</span><span class="si">{</span><span class="n">fake</span><span class="o">.</span><span class="n">text</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+ <span class="p">)</span>
+ <span class="p">)</span>
 </code></pre></div>
 <p>让我们在 Briefcase 开发者模式下运行更新后的应用程序，检查我们的更改是否有效。</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:5"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><input id="__tabbed_1_5" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">macOS</label><label for="__tabbed_1_2">Linux</label><label for="__tabbed_1_3">Windows</label><label for="__tabbed_1_4">Android</label><label for="__tabbed_1_5">iOS</label></div>
@@ -1700,67 +1700,67 @@ aria-label="页眉"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev
 
-<span class="go">[helloworld] Activating dev environment...</span>
+<span class="go">[helloworld] 正在激活开发环境...</span>
 
-<span class="go">[helloworld] Starting in dev mode...</span>
+<span class="go">[helloworld] 正在以开发模式启动...</span>
 <span class="go">===========================================================================</span>
-<span class="go">Traceback (most recent call last):</span>
-<span class="go">  File "&lt;string&gt;", line 1, in &lt;module&gt;</span>
-<span class="go">    import runpy, sys;sys.path.pop(0);sys.argv.extend([]);runpy.run_module("helloworld", run_name="__main__", alter_sys=True)</span>
-<span class="go">  File "&lt;frozen runpy&gt;", line 231, in run_module</span>
-<span class="go">  File "&lt;frozen runpy&gt;", line 98, in _run_module_code</span>
-<span class="go">  File "&lt;frozen runpy&gt;", line 88, in _run_code</span>
-<span class="go">  File "/Users/brutus/beeware-tutorial/helloworld/src/helloworld/__main__.py", line 1, in &lt;module&gt;</span>
+<span class="go">Traceback (最近一次调用在后):</span>
+<span class="go">  文件 "&lt;string&gt;", 第 1 行, 在 &lt;module&gt; 中</span>
+<span class="go">    import runpy, sys; sys.path.pop(0); sys.argv.extend([]); runpy.run_module("helloworld", run_name="__main__", alter_sys=True)</span>
+<span class="go">  文件 "&lt;frozen runpy&gt;", 第 231 行, 在 run_module 中</span>
+<span class="go">  文件 "&lt;frozen runpy&gt;", 第 98 行, 在 _run_module_code 中</span>
+<span class="go">  文件 "&lt;frozen runpy&gt;" 第 88 行，在 _run_code 中</span>
+<span class="go">  文件 "/Users/brutus/beeware-tutorial/helloworld/src/helloworld/__main__.py" 第 1 行，在 &lt;module&gt; 中</span>
 <span class="go">    from helloworld.app import main</span>
-<span class="go">  File "/Users/brutus/beeware-tutorial/helloworld/src/helloworld/app.py", line 5, in &lt;module&gt;</span>
+<span class="go">  文件 "/Users/brutus/beeware-tutorial/helloworld/src/helloworld/app.py" 的第 5 行，在 &lt;module&gt; 中</span>
 <span class="go">    import faker</span>
-<span class="go">ModuleNotFoundError: No module named 'faker'</span>
+<span class="go">ModuleNotFoundError: 没有名为 'faker' 的模块</span>
 
-<span class="go">Problem running app helloworld (return code 1).</span>
+<span class="go">运行 app helloworld 时出错（返回码 1）。</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev
 
-<span class="go">[helloworld] Activating dev environment...</span>
+<span class="go">[helloworld] 正在激活开发环境...</span>
 
-<span class="go">[helloworld] Starting in dev mode...</span>
+<span class="go">[helloworld] 正在以开发模式启动...</span>
 <span class="go">===========================================================================</span>
-<span class="go">Traceback (most recent call last):</span>
-<span class="go">  File "&lt;string&gt;", line 1, in &lt;module&gt;</span>
-<span class="go">    import runpy, sys;sys.path.pop(0);sys.argv.extend([]);runpy.run_module("helloworld", run_name="__main__", alter_sys=True)</span>
-<span class="go">  File "&lt;frozen runpy&gt;", line 231, in run_module</span>
-<span class="go">  File "&lt;frozen runpy&gt;", line 98, in _run_module_code</span>
-<span class="go">  File "&lt;frozen runpy&gt;", line 88, in _run_code</span>
-<span class="go">  File "/home/brutus/beeware-tutorial/helloworld/src/helloworld/__main__.py", line 1, in &lt;module&gt;</span>
+<span class="go">Traceback (最近一次调用在后):</span>
+<span class="go">  文件 "&lt;string&gt;", 第 1 行, 在 &lt;module&gt; 中</span>
+<span class="go">    import runpy, sys; sys.path.pop(0); sys.argv.extend([]); runpy.run_module("helloworld", run_name="__main__", alter_sys=True)</span>
+<span class="go">  文件 "&lt;frozen runpy&gt;", 第 231 行, 在 run_module 中</span>
+<span class="go">  文件 "&lt;frozen runpy&gt;", 第 98 行, 在 _run_module_code 中</span>
+<span class="go">  文件 "&lt;frozen runpy&gt;" 第 88 行，在 _run_code 中</span>
+<span class="go">  文件 "/home/brutus/beeware-tutorial/helloworld/src/helloworld/__main__.py" 第 1 行，在 &lt;module&gt; 中</span>
 <span class="go">    from helloworld.app import main</span>
-<span class="go">  File "/home/brutus/beeware-tutorial/helloworld/src/helloworld/app.py", line 5, in &lt;module&gt;</span>
+<span class="go">  文件 "/home/brutus/beeware-tutorial/helloworld/src/helloworld/app.py" 的第 5 行，在 &lt;module&gt; 中</span>
 <span class="go">    import faker</span>
-<span class="go">ModuleNotFoundError: No module named 'faker'</span>
+<span class="go">ModuleNotFoundError: 没有名为 'faker' 的模块</span>
 
-<span class="go">Problem running app helloworld (return code 1).</span>
+<span class="go">运行 app helloworld 时出错（返回码 1）。</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase dev
 
-<span class="go">[helloworld] Activating dev environment...</span>
+<span class="go">[helloworld] 正在激活开发环境...</span>
 
-<span class="go">[helloworld] Starting in dev mode...</span>
+<span class="go">[helloworld] 正在以开发模式启动...</span>
 <span class="go">===========================================================================</span>
-<span class="go">Traceback (most recent call last):</span>
-<span class="gp">  File "&lt;string&gt;</span><span class="s2">", line 1, in &lt;module&gt;</span>
-<span class="go">    import runpy, sys;sys.path.pop(0);sys.argv.extend([]);runpy.run_module("helloworld", run_name="__main__", alter_sys=True)</span>
-<span class="gp">  File "&lt;frozen runpy&gt;</span><span class="s2">", line 231, in run_module</span>
-<span class="gp">  File "&lt;frozen runpy&gt;</span><span class="s2">", line 98, in _run_module_code</span>
-<span class="gp">  File "&lt;frozen runpy&gt;</span><span class="s2">", line 88, in _run_code</span>
-<span class="gp">  File "C:\Users\brutus\beeware-tutorial\helloworld\src\helloworld\__main__.py", line 1, in &lt;module&gt;</span>
+<span class="go">Traceback (最近一次调用在后):</span>
+<span class="gp">  文件 "&lt;string&gt;</span><span class="s2">", 第 1 行, 在 &lt;module&gt; 中</span>
+<span class="go">    import runpy, sys; sys.path.pop(0); sys.argv.extend([]); runpy.run_module("helloworld", run_name="__main__", alter_sys=True)</span>
+<span class="gp">  文件 "&lt;frozen runpy&gt;</span><span class="s2">" 第 231 行，在 run_module 中</span>
+<span class="gp">  文件 "&lt;frozen runpy&gt;</span><span class="s2">" 第 98 行，在 _run_module_code 中</span>
+<span class="gp">  文件 "&lt;frozen runpy&gt;</span><span class="s2">" 第 88 行，在 _run_code 中</span>
+<span class="gp">  文件 "C:\Users\brutus\beeware-tutorial\helloworld\src\helloworld\__main__.py" 第 1 行，在 &lt;module&gt;</span> 中
 <span class="go">    from helloworld.app import main</span>
-<span class="gp">  File "C:\Users\brutus\beeware-tutorial\helloworld\src\helloworld\app.py", line 5, in &lt;module&gt;</span>
+<span class="gp">  文件 "C:\Users\brutus\beeware-tutorial\helloworld\src\helloworld\app.py" 第 5 行，在 &lt;module&gt;</span> 中
 <span class="go">    import faker</span>
-<span class="go">ModuleNotFoundError: No module named 'faker'</span>
+<span class="go">ModuleNotFoundError: 没有名为 'faker' 的模块</span>
 
-<span class="go">Problem running app helloworld (return code 1).</span>
+<span class="go">运行 app helloworld 时出错（返回码 1）。</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -1779,8 +1779,8 @@ aria-label="页眉"
 <p>pyproject.toml "分为多个部分，其中一部分描述了应用程序的设置：：</p>
 <div class="highlight"><pre><span></span><code><span class="k">[tool.briefcase.app.helloworld]</span>
 <span class="n">formal_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Hello World"</span>
-<span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"My first application"</span>
-<span class="n">long_description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"""More details about the app should go here.</span>
+<span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"我的第一个应用程序"</span>
+<span class="n">long_description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"""此处应填写有关该应用程序的更多详细信息。</span>
 <span class="s2">"""</span>
 <span class="n">sources</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="s2">"src/helloworld"</span><span class="p">,</span>
@@ -1803,8 +1803,8 @@ aria-label="页眉"
 </code></pre></div>
 <p>通过添加此设置，我们告诉 Briefcase "当你构建我的应用程序时，运行 <code>pip install httpx</code> 到应用程序捆绑包中"。任何可以合法输入到 <code>pip install</code> 的内容都可以在这里使用&ndash;因此，你可以指定：</p>
 <ul>
-<li>A specific library version (e.g., <code>"faker==40.69.0"</code>);</li>
-<li>A range of library versions (e.g., <code>"faker&gt;=40"</code>);</li>
+<li>特定的库版本（例如，<code>"faker==40.69.0"</code>);</li>
+<li>一系列库版本（例如，<code>"faker&gt;=40"</code>);</li>
 <li>指向 git 仓库的路径（例如，<code>"git+https://github.com/encode/httpx"</code>）；或</li>
 <li>本地文件路径（不过需要注意的是：如果你把代码交给别人，这个路径很可能不存在于他们的机器上！）</li>
 </ul>
@@ -1816,14 +1816,14 @@ aria-label="页眉"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev<span class="w"> </span>-r
 
-<span class="go">[helloworld] Activating dev environment...</span>
+<span class="go">[helloworld] 正在激活开发环境...</span>
 <span class="go">...</span>
-<span class="go">Recreating virtual environment (venv-dev.cpython-313-darwin)... done</span>
+<span class="go">正在重建虚拟环境 (venv-dev.cpython-313-darwin)... 完成</span>
 
-<span class="go">[helloworld] Installing requirements...</span>
+<span class="go">[helloworld] 正在安装依赖项...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Starting in dev mode...</span>
+<span class="go">[helloworld] 正在以开发模式启动...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>输入名称并按下按钮后，您会看到一个类似如下的对话框：</p>
@@ -1835,14 +1835,14 @@ aria-label="页眉"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>dev<span class="w"> </span>-r
 
-<span class="go">[helloworld] Activating dev environment...</span>
+<span class="go">[helloworld] 正在激活开发环境...</span>
 <span class="go">...</span>
-<span class="go">Recreating virtual environment (venv-dev.cpython-313-x86_64-linux-gnu)... done</span>
+<span class="go">正在重新创建虚拟环境 (venv-dev.cpython-313-x86_64-linux-gnu)... 完成</span>
 
-<span class="go">[helloworld] Installing requirements...</span>
+<span class="go">[helloworld] 安装依赖项...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Starting in dev mode...</span>
+<span class="go">[helloworld] 进入开发模式...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>输入名称并按下按钮后，您会看到一个类似如下的对话框：</p>
@@ -1854,14 +1854,14 @@ aria-label="页眉"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase dev -r
 
-<span class="go">[helloworld] Activating dev environment...</span>
+<span class="go">[helloworld] 正在激活开发环境...</span>
 <span class="go">...</span>
-<span class="go">Recreating virtual environment (venv-dev.cp313-win_amd64)... done</span>
+<span class="go">正在重建虚拟环境 (venv-dev.cp313-win_amd64)... 完成</span>
 
-<span class="go">[helloworld] Installing requirements...</span>
+<span class="go">[helloworld] 正在安装依赖项...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Starting in dev mode...</span>
+<span class="go">[helloworld] 正在以开发模式启动...</span>
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>输入名称并按下按钮后，您会看到一个类似如下的对话框：</p>
@@ -1904,11 +1904,11 @@ aria-label="页眉"
 <p>重建应用程序：</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>build
 
-<span class="go">[helloworld] Building App...</span>
+<span class="go">[helloworld] 正在构建应用程序...</span>
 
-<span class="go">[helloworld] Ad-hoc signing app...</span>
+<span class="go">[helloworld] 正在对应用程序进行临时签名...</span>
 
-<span class="go">[helloworld] Built build/helloworld/macos/app/Hello World.app</span>
+<span class="go">[helloworld] 已构建 build/helloworld/macos/app/Hello World.app</span>
 </code></pre></div>
 <p>最后，运行应用程序：</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run
@@ -1917,15 +1917,15 @@ aria-label="页眉"
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>但是，当应用程序运行时，您会在控制台中看到一个错误：</p>
-<div class="highlight"><pre><span></span><code><span class="go">Application quit abnormally!</span>
-<span class="go">Traceback (most recent call last):</span>
-<span class="go">  File "Hello World.app/Contents/Resources/app/helloworld/__main__.py", line 1, in &lt;module&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="go">应用程序异常退出！</span>
+<span class="go">回溯（最近的调用在最后）：</span>
+<span class="go">  文件 "Hello World.app/Contents/Resources/app/helloworld/__main__.py"，第 1 行，位于 &lt;module&gt;</span>
 <span class="go">    from helloworld.app import main</span>
-<span class="go">  File "Hello World.app/Contents/Resources/app/helloworld/app.py", line 5, in &lt;module&gt;</span>
+<span class="go">  文件 "Hello World.app/Contents/Resources/app/helloworld/app.py" 第 5 行，位于 &lt;module&gt; 中</span>
 <span class="go">    import faker</span>
-<span class="go">ModuleNotFoundError: No module named 'faker'</span>
+<span class="go">ModuleNotFoundError: 没有名为 'faker' 的模块</span>
 </code></pre></div>
-<p>plus a crash dialog:</p>
+<p>此外还有一个崩溃对话框：</p>
 <figure>
 <p>你好世界教程 7》应用程序崩溃，在 macOS 上](../images/macOS/tutorial-7-crash.png)。</p>
 <figcaption></figcaption>
@@ -1943,13 +1943,13 @@ aria-label="页眉"
 <p>重建应用程序：</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>build
 
-<span class="go">[helloworld] Finalizing application configuration...</span>
+<span class="go">[helloworld] 正在完成应用程序配置...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Building application...</span>
+<span class="go">[helloworld] 正在构建应用程序...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Built build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/bin/helloworld</span>
+<span class="go">[helloworld] 已构建 build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/bin/helloworld</span>
 </code></pre></div>
 <p>最后，运行应用程序：</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run
@@ -1958,18 +1958,18 @@ aria-label="页眉"
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>但是，当应用程序运行时，您会在控制台中看到一个错误：</p>
-<div class="highlight"><pre><span></span><code><span class="go">Traceback (most recent call last):</span>
-<span class="go">  File "/usr/lib/python3.12/runpy.py", line 198, in _run_module_as_main</span>
+<div class="highlight"><pre><span></span><code><span class="go">回溯（最近的调用在最后）：</span>
+<span class="go">  文件 "/usr/lib/python3.12/runpy.py"，第 198 行，在 _run_module_as_main 中</span>
 <span class="go">    return _run_code(code, main_globals, None,</span>
-<span class="go">  File "/usr/lib/python3.12/runpy.py", line 88, in _run_code</span>
+<span class="go">  文件 "/usr/lib/python3.12/runpy.py" 第 88 行，在 _run_code 中</span>
 <span class="go">    exec(code, run_globals)</span>
-<span class="go">  File "/home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/lib/helloworld/app/helloworld/__main__.py", line 1, in &lt;module&gt;</span>
+<span class="go">  文件 "/home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/lib/helloworld/app/helloworld/__main__.py" 第 1 行，在 &lt;module&gt; 中</span>
 <span class="go">    from helloworld.app import main</span>
-<span class="go">  File "/home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/lib/helloworld/app/helloworld/app.py", line 5, in &lt;module&gt;</span>
+<span class="go">  文件 "/home/brutus/beeware-tutorial/helloworld/build/helloworld/linux/ubuntu/noble/helloworld-0.0.1/usr/lib/helloworld/app/helloworld/app.py", 第 5 行，在 &lt;module&gt; 中</span>
 <span class="go">    import faker</span>
-<span class="go">ModuleNotFoundError: No module named 'faker'</span>
+<span class="go">ModuleNotFoundError: 没有名为 'faker' 的模块</span>
 
-<span class="go">Unable to start app helloworld.</span>
+<span class="go">无法启动应用程序 helloworld。</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -1985,7 +1985,7 @@ aria-label="页眉"
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase build
 <span class="go">...</span>
 
-<span class="go">[helloworld] Built build\helloworld\windows\app\src\Hello World.exe</span>
+<span class="go">[helloworld] 已构建 build\helloworld\windows\app\src\Hello World.exe</span>
 </code></pre></div>
 <p>最后，运行应用程序：</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase run
@@ -2022,42 +2022,42 @@ aria-label="页眉"
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>但是，当应用程序运行时，您会在控制台中看到一个错误：</p>
-<div class="highlight"><pre><span></span><code><span class="go">--------- beginning of crash</span>
-<span class="go">E/AndroidRuntime: FATAL EXCEPTION: main</span>
-<span class="go">E/AndroidRuntime: Process: com.example.helloworld, PID: 8289</span>
-<span class="go">E/AndroidRuntime: java.lang.RuntimeException: Unable to start activity ComponentInfo{com.example.helloworld/org.beeware.android.MainActivity}: com.chaquo.python.PyException: ModuleNotFoundError: No module named 'faker'</span>
-<span class="go">E/AndroidRuntime:   at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3635)</span>
-<span class="go">E/AndroidRuntime:   at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3792)</span>
-<span class="go">E/AndroidRuntime:   at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)</span>
-<span class="go">E/AndroidRuntime:   at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)</span>
-<span class="go">E/AndroidRuntime:   at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)</span>
-<span class="go">E/AndroidRuntime:   at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2210)</span>
-<span class="go">E/AndroidRuntime:   at android.os.Handler.dispatchMessage(Handler.java:106)</span>
-<span class="go">E/AndroidRuntime:   at android.os.Looper.loopOnce(Looper.java:201)</span>
-<span class="go">E/AndroidRuntime:   at android.os.Looper.loop(Looper.java:288)</span>
-<span class="go">E/AndroidRuntime:   at android.app.ActivityThread.main(ActivityThread.java:7839)</span>
-<span class="go">E/AndroidRuntime:   at java.lang.reflect.Method.invoke(Native Method)</span>
-<span class="go">E/AndroidRuntime:   at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)</span>
-<span class="go">E/AndroidRuntime:   at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1003)</span>
-<span class="go">E/AndroidRuntime: Caused by: com.chaquo.python.PyException: ModuleNotFoundError: No module named 'faker'</span>
-<span class="go">E/AndroidRuntime:   at &lt;python&gt;.helloworld.app.&lt;module&gt;(app.py:5)</span>
-<span class="go">E/AndroidRuntime:   at &lt;python&gt;.java.chaquopy.import_override(import.pxi:60)</span>
-<span class="go">E/AndroidRuntime:   at &lt;python&gt;.__main__.&lt;module&gt;(__main__.py:1)</span>
-<span class="go">E/AndroidRuntime:   at &lt;python&gt;.runpy._run_code(&lt;frozen runpy&gt;:88)</span>
-<span class="go">E/AndroidRuntime:   at &lt;python&gt;.runpy._run_module_code(&lt;frozen runpy&gt;:98)</span>
-<span class="go">E/AndroidRuntime:   at &lt;python&gt;.runpy.run_module(&lt;frozen runpy&gt;:226)</span>
-<span class="go">E/AndroidRuntime:   at &lt;python&gt;.chaquopy_java.call(chaquopy_java.pyx:352)</span>
-<span class="go">E/AndroidRuntime:   at &lt;python&gt;.chaquopy_java.Java_com_chaquo_python_PyObject_callAttrThrowsNative(chaquopy_java.pyx:324)</span>
-<span class="go">E/AndroidRuntime:   at com.chaquo.python.PyObject.callAttrThrowsNative(Native Method)</span>
-<span class="go">E/AndroidRuntime:   at com.chaquo.python.PyObject.callAttrThrows(PyObject.java:232)</span>
-<span class="go">E/AndroidRuntime:   at com.chaquo.python.PyObject.callAttr(PyObject.java:221)</span>
-<span class="go">E/AndroidRuntime:   at org.beeware.android.MainActivity.onCreate(MainActivity.java:85)</span>
-<span class="go">E/AndroidRuntime:   at android.app.Activity.performCreate(Activity.java:8051)</span>
-<span class="go">E/AndroidRuntime:   at android.app.Activity.performCreate(Activity.java:8031)</span>
-<span class="go">E/AndroidRuntime:   at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1329)</span>
-<span class="go">E/AndroidRuntime:   at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3608)</span>
-<span class="go">E/AndroidRuntime:   ... 12 more</span>
-<span class="go">I/Process : Sending signal. PID: 8289 SIG: 9</span>
+<div class="highlight"><pre><span></span><code><span class="go">--------- 崩溃开始</span>
+<span class="go">E/AndroidRuntime: 致命异常：main</span>
+<span class="go">E/AndroidRuntime: 进程：com.example.helloworld，PID：8289</span>
+<span class="go">E/AndroidRuntime: java.lang.RuntimeException: 无法启动 Activity ComponentInfo{com.example.helloworld/org.beeware.android.MainActivity}: com.chaquo.python.PyException: ModuleNotFoundError: 找不到名为 'faker' 的模块</span>
+<span class="go">E/AndroidRuntime：   位于 android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3635)</span>
+<span class="go">E/AndroidRuntime:   位于 android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3792)</span>
+<span class="go">E/AndroidRuntime:   位于 android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)</span>
+<span class="go">E/AndroidRuntime:   位于 android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)</span>
+<span class="go">E/AndroidRuntime:   在 android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)</span>
+<span class="go">E/AndroidRuntime:   在 android.app.ActivityThread$H.handleMessage(ActivityThread.java:2210)</span>
+<span class="go">E/AndroidRuntime：   位于 android.os.Handler.dispatchMessage(Handler.java:106)</span>
+<span class="go">E/AndroidRuntime：   位于 android.os.Looper.loopOnce(Looper.java:201)</span>
+<span class="go">E/AndroidRuntime:   在 android.os.Looper.loop(Looper.java:288)</span>
+<span class="go">E/AndroidRuntime:   在 android.app.ActivityThread.main(ActivityThread.java:7839)</span>
+<span class="go">E/AndroidRuntime:   在 java.lang.reflect.Method.invoke(本机方法)</span>
+<span class="go">E/AndroidRuntime:   在 com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)</span>
+<span class="go">E/AndroidRuntime:   位于 com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1003)</span>
+<span class="go">E/AndroidRuntime: 由以下原因引起：com.chaquo.python.PyException: ModuleNotFoundError: 找不到名为 'faker' 的模块</span>
+<span class="go">E/AndroidRuntime:   位于 &lt;python&gt;.helloworld.app.&lt;module&gt;(app.py:5)</span>
+<span class="go">E/AndroidRuntime：   位于 &lt;python&gt;.java.chaquopy.import_override(import.pxi:60)</span>
+<span class="go">E/AndroidRuntime：   位于 &lt;python&gt;.__main__.&lt;module&gt;(__main__.py:1)</span>
+<span class="go">E/AndroidRuntime：位于 &lt;python&gt;.runpy._run_code(&lt;frozen runpy&gt;:88)</span>
+<span class="go">E/AndroidRuntime：位于 &lt;python&gt;.runpy._run_module_code(&lt;frozen runpy&gt;:98)</span>
+<span class="go">E/AndroidRuntime:   位于 &lt;python&gt;.runpy.run_module(&lt;frozen runpy&gt;:226)</span>
+<span class="go">E/AndroidRuntime:   位于 &lt;python&gt;.chaquopy_java.call(chaquopy_java.pyx:352)</span>
+<span class="go">E/AndroidRuntime:   位于 &lt;python&gt;.chaquopy_java.Java_com_chaquo_python_PyObject_callAttrThrowsNative(chaquopy_java.pyx:324)</span>
+<span class="go">E/AndroidRuntime:   位于 com.chaquo.python.PyObject.callAttrThrowsNative（本机方法）</span>
+<span class="go">E/AndroidRuntime:   位于 com.chaquo.python.PyObject.callAttrThrows（PyObject.java:232）</span>
+<span class="go">E/AndroidRuntime:   在 com.chaquo.python.PyObject.callAttr(PyObject.java:221)</span>
+<span class="go">E/AndroidRuntime:   在 org.beeware.android.MainActivity.onCreate(MainActivity.java:85)</span>
+<span class="go">E/AndroidRuntime:   在 android.app.Activity.performCreate(Activity.java:8051)</span>
+<span class="go">E/AndroidRuntime:   在 android.app.Activity.performCreate(Activity.java:8031)</span>
+<span class="go">E/AndroidRuntime:   在 android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1329)</span>
+<span class="go">E/AndroidRuntime:   在 android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3608)</span>
+<span class="go">E/AndroidRuntime:   ... 还有 12 条</span>
+<span class="go">I/Process : 发送信号。PID：8289 SIG：9</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -2071,11 +2071,11 @@ aria-label="页眉"
 </code></pre></div>
 <p>重建应用程序：</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>build<span class="w"> </span>iOS
-<span class="go">Automatically selected iPhone 17e simulator on iOS 27.2</span>
+<span class="go">已自动选择运行 iOS 27.2 系统的 iPhone 17e 模拟器</span>
 
-<span class="go">[helloworld] Updating app metadata...</span>
+<span class="go">[helloworld] 正在更新应用元数据...</span>
 <span class="go">...</span>
-<span class="go">[helloworld] Built build/helloworld/ios/xcode/build/Debug-iphonesimulator/Hello World.app</span>
+<span class="go">[helloworld] 已构建 build/helloworld/ios/xcode/build/Debug-iphonesimulator/Hello World.app</span>
 </code></pre></div>
 <p>最后，运行应用程序：</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>iOS
@@ -2085,15 +2085,15 @@ aria-label="页眉"
 <span class="go">===========================================================================</span>
 </code></pre></div>
 <p>但是，当应用程序运行时，您会在控制台中看到一个错误：</p>
-<div class="highlight"><pre><span></span><code><span class="go">Application quit abnormally (Exit code 0)!</span>
-<span class="go">Application has crashed!</span>
+<div class="highlight"><pre><span></span><code><span class="go">应用程序异常退出（退出代码 0）！</span>
+<span class="go">应用程序已崩溃！</span>
 <span class="go">========================</span>
-<span class="go">Traceback (most recent call last):</span>
-<span class="go">  File "/Users/rkm/Library/Developer/CoreSimulator/Devices/FD7EA28A-6D72-4064-9D8A-53CC8308BB6F/data/Containers/Bundle/Application/D9DD590B-DA32-4EE1-8F78-78658379CAB7/Hello World.app/app/helloworld/__main__.py", line 1, in &lt;module&gt;</span>
+<span class="go">回溯（最近的调用在最后）：</span>
+<span class="go">  文件 "/Users/rkm/Library/Developer/CoreSimulator/Devices/FD7EA28A-6D72-4064-9D8A-53CC8308BB6F/data/Containers/Bundle/Application/D9DD590B-DA32-4EE1-8F78-78658379CAB7/Hello World.app/app/helloworld/__main__.py", 第 1 行，在 &lt;module&gt; 中</span>
 <span class="go">    from helloworld.app import main</span>
-<span class="go">  File "/Users/rkm/Library/Developer/CoreSimulator/Devices/FD7EA28A-6D72-4064-9D8A-53CC8308BB6F/data/Containers/Bundle/Application/D9DD590B-DA32-4EE1-8F78-78658379CAB7/Hello World.app/app/helloworld/app.py", line 5, in &lt;module&gt;</span>
+<span class="go">  文件 "/Users/rkm/Library/Developer/CoreSimulator/Devices/FD7EA28A-6D72-4064-9D8A-53CC8308BB6F/data/Containers/Bundle/Application/D9DD590B-DA32-4EE1-8F78-78658379CAB7/Hello World.app/app/helloworld/app.py", 第 5 行，位于 &lt;module&gt; 中</span>
 <span class="go">    import faker</span>
-<span class="go">ModuleNotFoundError: No module named 'faker'</span>
+<span class="go">ModuleNotFoundError：没有名为 'faker' 的模块</span>
 </code></pre></div>
 </div>
 </div>
@@ -2105,65 +2105,65 @@ aria-label="页眉"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>update<span class="w"> </span>-r
 
-<span class="go">[helloworld] Updating application code...</span>
-<span class="go">Installing src/helloworld... done</span>
-<span class="go">Recreating virtual environment (venv-macOS-arm64)... done</span>
+<span class="go">[helloworld] 正在更新应用程序代码...</span>
+<span class="go">正在安装 src/helloworld... 完成</span>
+<span class="go">正在重建虚拟环境 (venv-macOS-arm64)... 完成</span>
 
-<span class="go">[helloworld] Updating requirements...</span>
-<span class="go">Installing app requirements for arm64...</span>
-<span class="go">Collecting faker</span>
+<span class="go">[helloworld] 正在更新依赖项...</span>
+<span class="go">正在为 arm64 安装应用依赖项...</span>
+<span class="go">收集 faker</span>
 <span class="go">...</span>
-<span class="go">Installing collected packages: travertino, std-nslog, rubicon-objc, platformdirs, packaging, fonttools, faker, toga-core, toga-cocoa</span>
-<span class="go">Successfully installed faker-40.69.0 fonttools-4.69.1 packaging-26.4 platformdirs-4.14.10 rubicon-objc-0.6.0 std-nslog-2.0.0 toga-cocoa-0.6.0 toga-core-0.6.0 travertino-0.6.0</span>
-<span class="go">Installing app requirements for arm64... done</span>
-<span class="go">...</span>
+<span class="go">安装已收集的包：travertino、std-nslog、rubicon-objc、platformdirs、packaging、fonttools、faker、toga-core、toga-cocoa</span>
+<span class="go">已成功安装 faker-40.69.0 fonttools-4.69.1 packaging-26.4 platformdirs-4.14.10 rubicon-objc-0.6.0 std-nslog-2.0.0 toga-cocoa-0.6.0 toga-core-0.6.0 travertino-0.6.0</span>
+<span class="go">正在为 arm64 安装应用所需组件……完成</span>
+<span class="go">……</span>
 
-<span class="go">[helloworld] Removing unneeded app content...</span>
-<span class="go">...</span>
+<span class="go">[helloworld] 正在删除不需要的应用内容……</span>
+<span class="go">……</span>
 
-<span class="go">[helloworld] Application updated.</span>
+<span class="go">[helloworld] 应用已更新。</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>update<span class="w"> </span>-r
 
-<span class="go">[helloworld] Finalizing application configuration...</span>
-<span class="go">Targeting ubuntu:noble (Vendor base debian)</span>
-<span class="go">Determining glibc version... done</span>
-<span class="go">Targeting glibc 2.39</span>
-<span class="go">Targeting Python3.12</span>
+<span class="go">[helloworld] 正在完成应用程序配置...</span>
+<span class="go">目标系统：ubuntu:noble（基于 Debian 的供应商系统）</span>
+<span class="go">正在确定 glibc 版本... 完成</span>
+<span class="go">目标 glibc 版本为 2.39</span>
+<span class="go">目标 Python 3.12</span>
 
-<span class="go">[helloworld] Updating application code...</span>
-<span class="go">Installing src/helloworld... done</span>
+<span class="go">[helloworld] 更新应用程序代码...</span>
+<span class="go">安装 src/helloworld... 完成</span>
 
-<span class="go">[helloworld] Updating requirements...</span>
-<span class="go">Collecting faker</span>
+<span class="go">[helloworld] 更新依赖项...</span>
+<span class="go">收集 faker</span>
 <span class="go">...</span>
-<span class="go">Installing collected packages: ..., faker, toga-core, toga-gtk</span>
-<span class="go">Successfully installed faker-40.69.0 ... toga-core-0.6.0 toga-gtk-0.6.0 travertino-0.6.0</span>
+<span class="go">正在安装已收集的软件包：...、faker、toga-core、toga-gtk</span>
+<span class="go">已成功安装 faker-40.69.0 ... toga-core-0.6.0 toga-gtk-0.6.0 travertino-0.6.0</span>
 
-<span class="go">[helloworld] Removing unneeded app content...</span>
+<span class="go">[helloworld] 正在移除不需要的应用程序内容...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Application updated.</span>
+<span class="go">[helloworld] 应用程序已更新。</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">C:\...&gt;</span>briefcase update -r
 
-<span class="go">[helloworld] Updating application code...</span>
-<span class="go">Installing src/helloworld... done</span>
+<span class="go">[helloworld] 正在更新应用程序代码...</span>
+<span class="go">正在安装 src/helloworld... 已完成</span>
 
-<span class="go">[helloworld] Updating requirements...</span>
-<span class="go">Collecting faker</span>
+<span class="go">[helloworld] 正在更新依赖项...</span>
+<span class="go">正在收集 faker</span>
 <span class="go">...</span>
-<span class="go">Installing collected packages: ..., faker, toga-core, toga-winforms</span>
-<span class="go">Successfully installed faker-40.69.0 ... toga-core-0.6.0 toga-winforms-0.6.0 travertino-0.6.0</span>
+<span class="go">正在安装已收集的包：...、faker、toga-core、toga-winforms</span>
+<span class="go">已成功安装 faker-40.69.0 ... toga-core-0.6.0 toga-winforms-0.6.0 travertino-0.6.0</span>
 
-<span class="go">[helloworld] Removing unneeded app content...</span>
+<span class="go">[helloworld] 正在移除不需要的应用程序内容...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Application updated.</span>
+<span class="go">[helloworld] 应用程序已更新。</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -2184,22 +2184,22 @@ aria-label="页眉"
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>update<span class="w"> </span>iOS<span class="w"> </span>-r
 
-<span class="go">[helloworld] Updating application code...</span>
-<span class="go">Installing src/helloworld... done</span>
+<span class="go">[helloworld] 正在更新应用程序代码...</span>
+<span class="go">正在安装 src/helloworld... 完成</span>
 
-<span class="go">[helloworld] Updating requirements...</span>
-<span class="go">Installing app requirements for iPhone device...</span>
-<span class="go">Looking in indexes: https://pypi.org/simple, https://pypi.anaconda.org/beeware/simple</span>
-<span class="go">Collecting faker</span>
+<span class="go">[helloworld] 正在更新依赖项...</span>
+<span class="go">正在为 iPhone 设备安装应用依赖项...</span>
+<span class="go">正在检索索引：https://pypi.org/simple、https://pypi.anaconda.org/beeware/simple</span>
+<span class="go">收集 faker</span>
 <span class="go">...</span>
-<span class="go">Installing app requirements for iPhone device... done</span>
+<span class="go">正在为 iPhone 设备安装应用依赖项... 完成</span>
 <span class="go">...</span>
-<span class="go">Installing app requirements for iPhone simulator... done</span>
+<span class="go">正在为 iPhone 模拟器安装应用依赖项... 完成</span>
 
-<span class="go">[helloworld] Removing unneeded app content...</span>
-<span class="go">Removing unneeded app bundle content... done</span>
+<span class="go">[helloworld] 正在移除不需要的应用内容...</span>
+<span class="go">正在移除不需要的应用包内容... 完成</span>
 
-<span class="go">[helloworld] Application updated.</span>
+<span class="go">[helloworld] 应用程序已更新。</span>
 </code></pre></div>
 </div>
 </div>
@@ -2213,7 +2213,7 @@ aria-label="页眉"
 <p>Faker 只是第三方 Python 软件包的一个例子，它是 Python 开箱即用之外的代码集合。这些第三方软件包通常使用 <a href="https://pypi.org">Python Package Index (PyPI)</a> 发布，并安装到本地虚拟环境中。我们在本教程中使用了 <code>pip</code>，但也有其他选择。</p>
 <p>在桌面平台（macOS、Windows、Linux）上，基本上任何PyPI上的软件包都可以安装到虚拟环境中，或添加到应用程序的要求中。然而，当为移动或网络平台构建应用程序时，<a href="https://briefcase.beeware.org/en/latest/about/faq#can-i-use-third-party-python-packages-in-my-app">您的选择会受到些许限制</a>。</p>
 <p>简而言之，任何<em>纯 Python</em> 包（即从<em>仅</em>用 Python 编写的项目中创建的包）都可以毫无困难地使用。不过，有些软件包是由包含 Python 和其他语言（如 C、C++、Rust 等）的项目创建的。使用这些语言编写的代码需要编译成特定平台的二进制模块才能使用，而这些预编译的二进制模块只能在特定平台上使用。移动平台和网络平台的要求与 "标准 "桌面平台截然不同。目前，大多数 Python 软件包都没有为移动平台和网络平台提供预编译二进制文件。</p>
-<p>On PyPI, packages are often provided in a pre-built distribution format called <em>wheels</em>. To check whether a package is pure Python, look at the PyPI downloads page for the project. If the wheels provided have a <code>-py3-none-any.whl</code> suffix (e.g., <a href="https://pypi.org/project/Faker/40.69.0/#files">Faker</a>), then they are pure Python wheels. However, if the wheels have version and platform-specific extensions (e.g., <a href="https://pypi.org/project/pillow/13.0.0/#files">Pillow</a>, which has wheels with suffixes like <code>-cp313-cp313-macosx_11_0_arm64.whl</code> and <code>-cp311-cp311-win_amd64.whl</code>), then the wheel <em>contains a binary component</em>. That package cannot be installed on mobile or web platforms unless a wheel compatible with those platforms has been provided.</p>
+<p>在 PyPI 上，包通常以一种称为 <em>wheels</em> 的预编译发行格式提供。 要检查一个包是否是纯 Python 包，请查看该项目的 PyPI 下载页面。如果提供的 wheels 文件名后缀为 <code>-py3-none-any.whl</code>（例如 <a href="https://pypi.org/project/Faker/40.69.0/#files">Faker</a>），则它们是纯 Python wheels。 但是，如果 wheels 带有版本号和特定平台的后缀（例如 <a href="https://pypi.org/project/pillow/13.0.0/#files">Pillow</a>，其 wheels 后缀包括 <code>-cp313-cp313-macosx_11_0_arm64.whl</code> 和 <code>-cp311-cp311-win_amd64.whl</code> 等），则该 wheel <em>包含二进制组件</em>。 除非提供了与这些平台兼容的Wheels文件，否则该包无法安装在移动或Web平台上。</p>
 <p>目前，PyPI上<strong>多的二进制包都没有提供移动或网络兼容的轮子。为了填补这一空白，BeeWare 为一些流行的二进制模块（包括 <code>numpy</code>、<code>pandas</code> 和 <code>cryptography</code>）提供了二进制文件。这些轮子</strong>没有发布在 PyPI 上，但如果这些轮子可用，Briefcase 会安装它们。</p>
 <p><em>通常</em>\ 可以为移动平台编译二进制软件包，但是不容易设置，且远超出了本教程这样的入门教程涵盖的范围。</p>
 <h2 id="_4">下一步<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>

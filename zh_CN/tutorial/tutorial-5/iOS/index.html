@@ -1595,89 +1595,89 @@ aria-label="页眉"
 <p>将应用程序部署到 iOS 的过程与部署桌面应用程序的过程非常相似。首先，运行 <code>create</code> 命令，但这次我们指定要创建一个 iOS 应用程序：</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>create<span class="w"> </span>iOS
 
-<span class="go">[helloworld] Generating application template...</span>
-<span class="go">Using app template: https://github.com/beeware/briefcase-iOS-Xcode-template.git, branch v0.4.8</span>
+<span class="go">[helloworld] 正在生成应用程序模板...</span>
+<span class="go">使用应用程序模板：https://github.com/beeware/briefcase-iOS-Xcode-template.git，分支 v0.4.8</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Installing support package...</span>
+<span class="go">[helloworld] 安装支持包...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Installing application code...</span>
-<span class="go">Installing src/helloworld... done</span>
+<span class="go">[helloworld] 安装应用程序代码...</span>
+<span class="go">安装 src/helloworld... 完成</span>
 
-<span class="go">[helloworld] Installing requirements...</span>
+<span class="go">[helloworld] 安装依赖项...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Installing application resources...</span>
+<span class="go">[helloworld] 正在安装应用程序资源...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Removing unneeded app content...</span>
+<span class="go">[helloworld] 正在移除不需要的应用程序内容...</span>
 <span class="go">...</span>
 
-<span class="go">[helloworld] Created build/helloworld/ios/xcode</span>
+<span class="go">[helloworld] 已创建 build/helloworld/ios/xcode</span>
 </code></pre></div>
 <p>完成此操作后，我们将拥有一个包含 Xcode 项目、支持库和应用程序所需应用程序代码的 <code>build/helloworld/ios/xcode</code> 目录。</p>
 <p>然后，您可以使用 <code>briefcase build iOS</code> 来编译应用程序：</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>build<span class="w"> </span>iOS
-<span class="go">Automatically selected iPhone 17e simulator on iOS 27.2</span>
+<span class="go">已自动选择运行 iOS 27.2 系统的 iPhone 17e 模拟器</span>
 
-<span class="go">[helloworld] Updating app metadata...</span>
-<span class="go">Setting main module... done</span>
+<span class="go">[helloworld] 正在更新应用元数据...</span>
+<span class="go">设置主模块... 完成</span>
 
-<span class="go">[helloworld] Building Xcode project...</span>
+<span class="go">[helloworld] 构建 Xcode 项目...</span>
 <span class="go">...</span>
-<span class="go">Building... done</span>
+<span class="go">构建中... 完成</span>
 
-<span class="go">[helloworld] Built build/helloworld/ios/xcode/build/Debug-iphonesimulator/Hello World.app</span>
+<span class="go">[helloworld] 已构建 build/helloworld/ios/xcode/build/Debug-iphonesimulator/Hello World.app</span>
 </code></pre></div>
-<p>We're now ready to run our application, using <code>briefcase run iOS</code>. This will start the iOS simulator, install your app, and start it.</p>
+<p>现在，我们可以使用 <code>briefcase run iOS</code> 来运行我们的应用程序了。这将启动 iOS 模拟器，安装您的应用，并启动它。</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>iOS
-<span class="go">Automatically selected iPhone 17e simulator on iOS 27.2</span>
+<span class="go">已自动选择运行 iOS 27.2 系统的 iPhone 17e 模拟器</span>
 
-<span class="go">[helloworld] Starting app on an iPhone 17e simulator running iOS 27.2 (device UDID 5A720FFD-BA16-4FF3-9B51-CA8FC7717449)</span>
-<span class="go">Device Hub has been started. You may need to select an iPhone 17e simulator running iOS 27.2 in the GUI.</span>
-<span class="go">Opening simulator... done</span>
+<span class="go">[helloworld] 正在运行 iOS 27.2 的 iPhone 17e 模拟器上启动应用（设备 UDID：5A720FFD-BA16-4FF3-9B51-CA8FC7717449）</span>
+<span class="go">设备中心已启动。您可能需要在图形界面中选择运行 iOS 27.2 的 iPhone 17e 模拟器。</span>
+<span class="go">正在打开模拟器……完成</span>
 
-<span class="go">[helloworld] Installing app...</span>
-<span class="go">Uninstalling any existing app version... done</span>
-<span class="go">Installing new app version... done</span>
+<span class="go">[helloworld] 正在安装应用……</span>
+<span class="go">正在卸载现有应用版本……完成</span>
+<span class="go">正在安装新应用版本……完成</span>
 
-<span class="go">[helloworld] Starting app...</span>
-<span class="go">Launching app... done</span>
+<span class="go">[helloworld] 启动应用……</span>
+<span class="go">正在启动应用……完成</span>
 
-<span class="go">[helloworld] Following simulator log output (type CTRL-C to stop log)...</span>
+<span class="go">[helloworld] 以下是模拟器的日志输出（按 CTRL-C 可停止日志）……</span>
 <span class="go">===========================================================================</span>
-<span class="go">...</span>
+<span class="go">……</span>
 </code></pre></div>
-<p>You may need to select the device from the sidebar of the Xcode Device Hub; once you do, you should see your iOS application:</p>
+<p>您可能需要从 Xcode 设备中心（Device Hub）的侧边栏中选择该设备；选择后，您应该就能看到您的 iOS 应用程序：</p>
 <figure>
 <p><img alt="Hello World 教程 5 窗口，在 iOS 上" src="../../../images/iOS/tutorial-5.png" />。</p>
 <figcaption></figcaption>
 </figure>
-<p>While the app is running, you'll see a series of Simulator log output messages in the console. Typing Ctrl+C into the terminal will halt the messages in the console, and terminate the app in the simulator.</p>
-<p>Briefcase will deploy to an "SE-class" device (e.g., an iPhone 17e) by default. If you want to test your app on a different type of device (e.g., an iPhone Pro, iPad, or iPhone Duo), you can run <code>briefcase run iOS -d</code>. This will display a menu that allows you to select the type of device to simulate. If you've got simulators for multiple iOS SDK versions installed, you will first be asked which iOS version you want to target:</p>
+<p>在应用程序运行期间，您会在控制台中看到一系列模拟器日志输出消息。在终端中按下 Ctrl+C 可停止控制台中的消息输出，并终止模拟器中的应用程序。</p>
+<p>Briefcase 默认会部署到“SE 级”设备（例如 iPhone 17e）上。如果您想在其他类型的设备（例如 iPhone Pro、iPad 或 iPhone Duo）上测试您的应用，可以运行 <code>briefcase run iOS -d</code>。 这将显示一个菜单，允许您选择要模拟的设备类型。如果您安装了多个 iOS SDK 版本的模拟器，系统会首先询问您要针对哪个 iOS 版本进行开发：</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>iOS<span class="w"> </span>-d
 
-<span class="go">-- iOS Version ---------------------------------------------------------------</span>
+<span class="go">-- iOS 版本 ---------------------------------------------------------------</span>
 
-<span class="go">Select iOS version:</span>
+<span class="go">请选择 iOS 版本：</span>
 
 <span class="go">  1) iOS 26.5</span>
 <span class="go">  2) iOS 27.0</span>
 <span class="go">  3) iOS 27.2</span>
-<span class="go">  4) Physical devices</span>
+<span class="go">  4) 实体设备</span>
 
-<span class="go">iOS Version: 3</span>
+<span class="go">iOS 版本：3</span>
 
-<span class="go">-- Simulator -----------------------------------------------------------------</span>
+<span class="go">-- 模拟器 -----------------------------------------------------------------</span>
 
-<span class="go">Select simulator device to use:</span>
+<span class="go">请选择要使用的模拟器设备：</span>
 
 <span class="go">  1) iPad (A16)</span>
-<span class="go">  2) iPad Air 11-inch (M4)</span>
-<span class="go">  3) iPad Air 13-inch (M4)</span>
-<span class="go">  4) iPad Pro 11-inch (M5)</span>
-<span class="go">  5) iPad Pro 13-inch (M5)</span>
+<span class="go">  2) 11 英寸 iPad Air (M4)</span>
+<span class="go">  3) 13 英寸 iPad Air (M4)</span>
+<span class="go">  4) 11 英寸 iPad Pro (M5)</span>
+<span class="go">  5) 13 英寸 iPad Pro (M5)</span>
 <span class="go">  6) iPad mini (A20 Pro)</span>
 <span class="go">  7) iPhone 17</span>
 <span class="go">  8) iPhone 17e</span>
@@ -1686,10 +1686,10 @@ aria-label="页眉"
 <span class="go">  11) iPhone Air</span>
 <span class="go">  12) iPhone Duo</span>
 
-<span class="go">Simulator:</span>
+<span class="go">模拟器：</span>
 </code></pre></div>
-<p>The options you are shown may differ from the options shown in this output, depending on the version of Xcode you have installed, and the simulators you have downloaded.</p>
-<p>If you know ahead of time which iOS simulator you want to target, you can tell Briefcase to use that simulator by providing a <code>-d</code> (or <code>--device</code>) option, using the name of the device:</p>
+<p>根据您安装的 Xcode 版本以及下载的模拟器不同，您看到的选项可能与本输出中显示的选项有所不同。</p>
+<p>如果您事先知道要针对哪个 iOS 模拟器，可以通过提供 <code>-d</code>（或 <code>--device</code>）选项并指定设备名称，来让 Briefcase 使用该模拟器：</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(beeware-venv)</span> <span class="gp">$ </span>briefcase<span class="w"> </span>run<span class="w"> </span>iOS<span class="w"> </span>-d<span class="w"> </span><span class="s2">"iPhone 17"</span>
 </code></pre></div>
 <p>如果你有多个 iOS 版本，Briefcase 会选择最高的 iOS 版本；如果你想选择某个 iOS 版本，你可以告诉它使用该特定版本：</p>
