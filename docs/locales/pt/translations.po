@@ -1,18 +1,6 @@
 #
 msgid ""
-msgstr ""
-"Project-Id-Version: BeeWare 0.1\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 22:52+0000\n"
-"PO-Revision-Date: 2026-12-15 22:51+0000\n"
-"Last-Translator: Américo Monteiro <a-monteiro@users.noreply.hosted.weblate.org>\n"
-"Language-Team: Portuguese <https://hosted.weblate.org/projects/beeware/tutorial/pt/>\n"
-"Language: pt\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Translate Toolkit 3.21.2\n"
+msgstr "Project-Id-Version: BeeWare 0.1\nReport-Msgid-Bugs-To: \nPOT-Creation-Date: 2026-12-15 22:52+0000\nPO-Revision-Date: 2026-12-16 22:51+0000\nLast-Translator: Américo Monteiro <a-monteiro@users.noreply.hosted.weblate.org>\nLanguage-Team: Portuguese <https://hosted.weblate.org/projects/beeware/tutorial/pt/>\nLanguage: pt\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n > 1;\nX-Generator: Weblate 2027.1.0.dev0\n"
 
 #: docs/en/SUMMARY.md:5
 msgid "[Tutorial 0 - Let's get set up!]{1}"
@@ -1101,12 +1089,10 @@ msgstr ""
 "..."
 
 #: docs/en/tutorial/topics/custom-icons.md:391
-#, fuzzy
 msgid "Alternatively, you can explicitly re-create the app by re-running `briefcase create`. When we do this, we'll be prompted to confirm that we want to overwrite the existing project:"
-msgstr "Como alternativa, você pode recriar explicitamente o aplicativo executando novamente `briefcase create`. Ao fazer isso, será solicitado que você confirme se deseja sobrescrever o projeto existente:"
+msgstr "Como alternativa, você pode recriar explicitamente a aplicação executando novamente `briefcase create`. Ao fazer isso, vai-lhe ser pedido que confirme se deseja sobrescrever o projeto existente:"
 
 #: docs/en/tutorial/topics/custom-icons.md:395
-#, fuzzy
 msgid ""
 "(beeware-venv) $ briefcase create\n"
 "\n"
@@ -1118,20 +1104,9 @@ msgid ""
 "...\n"
 "\n"
 "[helloworld] Created build/helloworld/macos/app"
-msgstr ""
-"(beeware-venv) $ briefcase create\n"
-"\n"
-"O diretório build/helloworld/macos/app já existe; deseja sobrescrever [y/N]? y\n"
-"\n"
-"[helloworld] Removendo o modelo antigo do aplicativo...\n"
-"\n"
-"[helloworld] Gerando o modelo do aplicativo...\n"
-"...\n"
-"\n"
-"[helloworld] Criado build/helloworld/macos/app"
+msgstr "(beeware-venv) $ briefcase create\n\nO diretório build/helloworld/macos/app já existe; deseja sobrescrever [s/N]? y\n\n[helloworld] A remover o modelo antigo da aplicação...\n\n[helloworld] A gerar modelo da aplicação...\n...\n\n[helloworld] Criado build/helloworld/macos/app"
 
 #: docs/en/tutorial/topics/custom-icons.md:412
-#, fuzzy
 msgid ""
 "(beeware-venv) $ briefcase create\n"
 "\n"
@@ -1143,20 +1118,9 @@ msgid ""
 "...\n"
 "\n"
 "[helloworld] Created build/helloworld/linux/ubuntu/noble"
-msgstr ""
-"(beeware-venv) $ briefcase create\n"
-"\n"
-"O diretório build/helloworld/linux/ubuntu/noble já existe; deseja sobrescrever [y/N]? y\n"
-"\n"
-"[helloworld] Removendo modelo de aplicativo antigo...\n"
-"\n"
-"[helloworld] Gerando modelo de aplicativo...\n"
-"...\n"
-"\n"
-"[helloworld] Criado build/helloworld/linux/ubuntu/noble"
+msgstr "(beeware-venv) $ briefcase create\n\nO diretório build/helloworld/linux/ubuntu/noble já existe; deseja sobrescrever [s/N]? y\n\n[helloworld] A remover modelo da aplicação antigo...\n\n[helloworld] A gerar modelo da aplicação...\n...\n\n[helloworld] Criado build/helloworld/linux/ubuntu/noble"
 
 #: docs/en/tutorial/topics/custom-icons.md:429
-#, fuzzy
 msgid ""
 "(beeware-venv) C:\\...>briefcase create\n"
 "\n"
@@ -1168,20 +1132,9 @@ msgid ""
 "...\n"
 "\n"
 "[helloworld] Created build\\helloworld\\windows\\app"
-msgstr ""
-"(beeware-venv) C:\\...>briefcase create\n"
-"\n"
-"O diretório build\\helloworld\\windows\\app já existe; deseja sobrescrever [y/N]? y\n"
-"\n"
-"[helloworld] Removendo o modelo de aplicativo antigo...\n"
-"\n"
-"[helloworld] Gerando modelo de aplicativo...\n"
-"...\n"
-"\n"
-"[helloworld] Criado build\\helloworld\\windows\\app"
+msgstr "(beeware-venv) C:\\...>briefcase create\n\nO diretório build\\helloworld\\windows\\app já existe; deseja sobrescrever [s/N]? y\n\n[helloworld] A remover o modelo da aplicação antigo...\n\n[helloworld] A gerar modelo da aplicação...\n...\n\n[helloworld] Criado build\\helloworld\\windows\\app"
 
 #: docs/en/tutorial/topics/custom-icons.md:446
-#, fuzzy
 msgid ""
 "(beeware-venv) $ briefcase create android\n"
 "\n"
@@ -1192,19 +1145,9 @@ msgid ""
 "[helloworld] Generating application template...\n"
 "...\n"
 "[helloworld] Created build/helloworld/android/gradle"
-msgstr ""
-"(beeware-venv) $ briefcase create android\n"
-"\n"
-"O diretório build/helloworld/android/gradle já existe; deseja sobrescrever [y/N]? y\n"
-"\n"
-"[helloworld] Removendo o modelo de aplicativo antigo...\n"
-"\n"
-"[helloworld] Gerando modelo de aplicativo...\n"
-"...\n"
-"[helloworld] Criado build/helloworld/android/gradle"
+msgstr "(beeware-venv) $ briefcase create android\n\nO diretório build/helloworld/android/gradle já existe; deseja sobrescrever [s/N]? y\n\n[helloworld] A remover o modelo da aplicação antigo...\n\n[helloworld] A gerar modelo da aplicação...\n...\n[helloworld] Criado build/helloworld/android/gradle"
 
 #: docs/en/tutorial/topics/custom-icons.md:462
-#, fuzzy
 msgid ""
 "(beeware-venv) $ briefcase create iOS\n"
 "\n"
@@ -1215,25 +1158,15 @@ msgid ""
 "[helloworld] Generating application template...\n"
 "...\n"
 "[helloworld] Created build/helloworld/ios/xcode"
-msgstr ""
-"(beeware-venv) $ briefcase create iOS\n"
-"\n"
-"O diretório build/helloworld/ios/xcode já existe; deseja sobrescrever [y/N]? y\n"
-"\n"
-"[helloworld] Removendo o modelo de aplicativo antigo...\n"
-"\n"
-"[helloworld] Gerando modelo de aplicativo...\n"
-"...\n"
-"[helloworld] Criado build/helloworld/ios/xcode"
+msgstr "(beeware-venv) $ briefcase create iOS\n\nO diretório build/helloworld/ios/xcode já existe; deseja sobrescrever [s/N]? y\n\n[helloworld] A remover o modelo da aplicação antigo...\n\n[helloworld] A gerar modelo da aplicação...\n...\n[helloworld] Criado build/helloworld/ios/xcode"
 
 #: docs/en/tutorial/topics/custom-icons.md:476
 msgid "You can then re-build and re-run the app using `briefcase run`. You won't notice any changes to the desktop app; but the Android or iOS apps should now have a light blue splash screen background."
 msgstr "Depois pode recompilar e executar novamente a aplicação usando o `briefcase run`. Não vai notar nenhuma alteração na aplicação para ambiente de trabalho, mas as aplicações para Android ou iOS agora devem ter um fundo de ecrã inicial azul claro."
 
 #: docs/en/tutorial/topics/custom-icons.md:478
-#, fuzzy
 msgid "You'll need to re-create the app like this whenever you make a change to your `pyproject.toml` that doesn't relate to source code or dependencies. Any change to descriptions, version numbers, colors, or permissions will require a re-create step. Briefcase will warn you when this is required. Because of this, while you are developing your project, you shouldn't make any manual changes to the contents of the `build` folder, and you shouldn't add the `build` folder to your version control system. The `build` folder should be considered entirely ephemeral - an output of the build system that can be recreated as needed to reflect the current configuration of your project."
-msgstr "Você precisará recriar o aplicativo dessa forma sempre que fizer uma alteração na pasta `pyproject.toml` que não esteja relacionada ao código-fonte ou às dependências. Qualquer alteração em descrições, números de versão, cores ou permissões exigirá uma etapa de recriação. O Briefcase avisará quando isso for necessário. Por isso, enquanto estiver desenvolvendo seu projeto, você não deve fazer nenhuma alteração manual no conteúdo da pasta `build`, nem adicioná-la ao seu sistema de controle de versão. A pasta `build` deve ser considerada totalmente efêmera — um resultado do sistema de compilação que pode ser recriada conforme necessário para refletir a configuração atual do seu projeto."
+msgstr "Você vai precisar de re-criar a aplicação desta forma sempre que fizer uma alteração na sua `pyproject.toml` que não esteja relacionada ao código-fonte ou dependências. Qualquer alteração em descrições, números de versão, cores ou permissões vai exigir um passo de re-criação. O Briefcase vai avisar quando isso for necessário. Por isso, enquanto estiver a desenvolver o seu projeto, não deve fazer nenhuma alteração manual no conteúdo da pasta `build`, nem adicioná-la ao seu sistema de controle de versão. A pasta `build` deve ser considerada totalmente efémera — um resultado do sistema de compilação que pode ser re-criado conforme necessário para refletir a configuração atual do seu projeto."
 
 #: docs/en/tutorial/topics/custom-icons.md:480
 msgid "Adding a runtime icon"
@@ -1348,24 +1281,19 @@ msgid "It turns out the project from the core tutorial already has a test suite!
 msgstr "Acontece que nosso projeto já tem um conjunto de testes! Quando geramos nosso projeto originalmente, foram gerados dois diretórios de nível superior: `src` e `tests`. A pasta `src` contém o código da nossa aplicação; a pasta `tests` contém nosso conjunto de testes. Dentro da pasta `tests` há um ficheiro chamado `test_app.py` com o seguinte conteúdo:"
 
 #: docs/en/tutorial/topics/testing.md:9
-#, fuzzy
 msgid ""
 "def test_first():\n"
 "    \"\"\"An initial test for the app.\"\"\"\n"
 "    assert 1 + 1 == 2"
-msgstr ""
-"def test_first():\n"
-"    \"\"\"Um teste inicial para o aplicativo.\"\"\"\n"
-"    assert 1 + 1 == 2"
+msgstr "def test_first():\n    \"\"\"Um teste inicial para a aplicação.\"\"\"\n    assert 1 + 1 == 2"
 
 #: docs/en/tutorial/topics/testing.md:15
 msgid "This is a [Pytest]{1} *test case* - a block of code that can be executed to verify some behavior of your app. In this case, the test is a placeholder, and doesn't test anything about our app - but it is a test that we can perform."
 msgstr "Este é um [Pytest]{1} *caso de teste* - um bloco de código que pode ser executado para verificar algum comportamento da sua aplicação. Nesse caso, o teste é um espaço reservado e não testa nada sobre a nossa aplicação, mas é um teste que podemos executar."
 
 #: docs/en/tutorial/topics/testing.md:17
-#, fuzzy
 msgid "We can run this test suite using the `--test` option to `briefcase dev`. The development environment that Briefcase creates includes the app's test requirements (such as `pytest`), so they were installed the first time you ran `briefcase dev`. However, if you've changed your test requirements since then, you'll need to pass in the `-r` option to ensure that the development environment is updated. We'll include `-r` here to be safe:"
-msgstr "Podemos executar esse conjunto de testes usando a opção `--test` do `briefcase dev`. O ambiente de desenvolvimento criado pelo Briefcase inclui os requisitos de teste do aplicativo (como `pytest`), portanto, eles foram instalados na primeira vez que você executou o `briefcase dev`. No entanto, se você alterou seus requisitos de teste desde então, será necessário passar a opção `-r` para garantir que o ambiente de desenvolvimento seja atualizado. Incluiremos `-r` aqui por precaução:"
+msgstr "Podemos executar este conjunto de testes usando a opção `--test` do `briefcase dev`. O ambiente de desenvolvimento criado pelo Briefcase inclui os requisitos de teste da aplicação (como `pytest`), portanto, eles foram instalados na primeira vez que você executou o `briefcase dev`. No entanto, se alterou os seus requisitos de teste desde isso, vai ser necessário passar a opção `-r` para garantir que o ambiente de desenvolvimento seja atualizado. Vamos incluir `-r` aqui por precaução:"
 
 #: docs/en/tutorial/topics/testing.md:21
 #, fuzzy
